@@ -1,25 +1,60 @@
 import "../css/dashboard.css";
 import db from "../code/dashboard.mock.json";
 
-const state = {
-  credits: db.credits,
-  project: 0,
-  likes: new Set([0, 2]),
-  messages: [],
-  uploads: [],
-  step: 0,
-  room: 0,
-  style: 0,
-  photo: null,
-  plan: null,
-  results: [],
-  pair: [0, 1],
-  annual: false,
-  tier: 1,
-  booking: null,
-  read: false,
-};
+const initialProjects = db.projects.length;
+function fresh() {
+  return {
+    profile: { ...db.profile, name: "" },
+    prefs: { design: true, meeting: true, billing: true },
+    events: [
+      {
+        target: "results",
+        label: ["Your designs are ready", "طرح‌های شما آماده‌اند"],
+      },
+      {
+        target: "invoices",
+        label: ["Your invoice is available", "فاکتور شما آماده است"],
+      },
+    ],
+    sessions: [],
+    editing: null,
+    order: null,
+    attempts: new Map(),
+    discount: 0,
+    ledger: [
+      {
+        id: 1001,
+        tier: 1,
+        annual: false,
+        total: 19,
+        discount: 0,
+        date: "2026-12-01",
+      },
+    ],
+    credits: db.credits,
+    project: 0,
+    likes: new Set([0, 2]),
+    messages: [],
+    uploads: [],
+    step: 0,
+    room: 0,
+    style: 0,
+    photo: null,
+    plan: null,
+    results: [],
+    pair: [0, 1],
+    annual: false,
+    tier: 1,
+  };
+}
+const state = fresh();
 const paths = {
+  profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+  settings: "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
+  transactions: "M3 7h18l-4-4M21 17H3l4 4",
+  invoices: "M5 2h14v20l-4-3-3 3-3-3-4 3zM9 8h6M9 12h6",
+  referral:
+    "M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21a7 7 0 0 1 14 0M18 7v8m-4-4h8",
   overview: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   projects: "M2 6q0-2 2-2h6l2 3h8q2 0 2 2v10H2z",
   designs: "M4 5h16v15H4zM4 17l5-6 4 4 3-3 4 5M15 9h1",
@@ -72,14 +107,55 @@ export function mount(main, lang) {
   const btn = (act, text, cls = "d-btn") =>
     `<button type="button" class="${cls}" data-action="${act}">${text}</button>`;
   const pic = (d, alt = "") => `<img src="${img(d)}" alt="${alt}">`;
-  const group = (a, b, name) =>
-    `<div class="d-group"><small>${name}</small>${navKeys
-      .slice(a, b)
-      .map(
-        (k) =>
-          `<a href="${href(k)}" ${tab === k ? 'aria-current="page"' : ""}>${icon(k)}${title(k)}</a>`,
-      )
-      .join("")}</div>`;
+  const current =
+    {
+      "change-password": "settings",
+      checkout: "pricing",
+      "payment-result": "pricing",
+      "project-details": "projects",
+    }[tab] || tab;
+  const group = (key, label, keys) => {
+    const active = keys.includes(current);
+    const item = (k) =>
+      `<a href="${href(k)}" ${current === k ? 'aria-current="page"' : ""}>${icon({ notifications: "bell", "my-consultations": "consultation" }[k] || k)}${title(k)}</a>`;
+    if (keys.length === 1) return item(keys[0]);
+    return `<details class="d-group" ${active || key === "overview" || key === "projects" ? "open" : ""}><summary>${label}</summary>${keys.map(item).join("")}</details>`;
+  };
+  const name = () => esc(s.profile.name || l(db.user));
+  const unread = () => s.events.some((e) => !e.read);
+  const notify = (kind, target, en, fa) => {
+    if (s.prefs[kind]) s.events.unshift({ target, label: [en, fa] });
+  };
+  const money = (v) => `<bdi dir="ltr">$${Number(v).toFixed(2)}</bdi>`;
+  const product = (o) =>
+    o.pack
+      ? n(db.pack.credits) + t(" design credits", " اعتبار طراحی")
+      : l(db.plans[o.tier].name) +
+        " · " +
+        (o.annual ? t("Annual", "سالانه") : t("Monthly", "ماهانه"));
+  const price = (o) =>
+    o.pack ? db.pack.price : db.plans[o.tier][o.annual ? "yearly" : "monthly"];
+  const total = () => Math.round(price(s.order) * (100 - s.discount)) / 100;
+  const date = (v) =>
+    new Date(v + "T12:00:00Z").toLocaleDateString(fa ? "fa-IR" : "en-GB", {
+      dateStyle: "medium",
+      timeZone: "Asia/Tehran",
+    });
+  const tomorrow = () =>
+    new Date(Date.now() + 86400000).toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Tehran",
+    });
+  const invite =
+    location.origin + location.pathname + "#/register?ref=ASMA-NIKA";
+  const row = (a, b) =>
+    `<div class="d-row"><div>${a}</div><div>${b}</div></div>`;
+  const submit = (label) =>
+    `<button class="d-btn" type="submit">${label}</button>`;
+  const save = submit(t("Save changes", "ذخیره تغییرات"));
+  const input = (key, label, type = "text", extra = "") =>
+    `<label>${label}<input type="${type}" name="${key}" value="${esc(s.profile[key] || "")}" maxlength="120" ${extra}></label>`;
+  const receipt = (o) =>
+    `<h2>ASMA · #${o.id}</h2><p>${t("Sample invoice", "فاکتور نمونه")} · ${date(o.date)}</p>${row(product(o), money(price(o)))}${row(t("Discount", "تخفیف"), n(o.discount) + t("%", "٪"))}${row(t("Total", "جمع کل"), money(o.total))}`;
   const author = () =>
     `<div class="d-person"><img src="/images/profile-image-nine.webp" alt=""><div><strong>${l(db.architect)}</strong><small>${t("Project architect", "معمار پروژه")}</small></div></div>`;
   const empty = (msg) => `<p class="d-empty">${msg}</p>`;
@@ -117,6 +193,51 @@ export function mount(main, lang) {
       ? `<p>${esc(s[k].name)} ${btn("remove:" + k, icon("close"), "d-text")}</p>`
       : "";
   const latest = () => [...new Set([...s.results, ...ids])];
+  function paymentResult() {
+    // Only show attempts created by this demo. A URL never changes billing state.
+    const ref = new URLSearchParams(location.hash.split("?")[1]).get("ref");
+    const attempt = s.attempts.get(ref);
+    if (!attempt) {
+      return `<section class="d-box d-payment">
+        <h2>${t("Payment result unavailable", "نتیجه پرداخت در دسترس نیست")}</h2>
+        <p>${t("This demo keeps results only until the page reloads.", "نتیجه‌های آزمایشی فقط تا زمان بارگذاری مجدد صفحه در دسترس‌اند.")}</p>
+        ${link(s.order ? "checkout" : "pricing")}
+      </section>`;
+    }
+    const { order, paid, source } = attempt;
+    const invoice = s.ledger.indexOf(order);
+    const retry = !paid && s.order === source;
+    const message = paid
+      ? order.pack
+        ? t("Your demo balance increased by ", "اعتبار آزمایشی شما به میزان ") + n(db.pack.credits) + t(" credits.", " واحد افزایش یافت.")
+        : t("The selected plan was activated in this demo.", "اشتراک انتخابی در نسخه نمایشی فعال شد.")
+      : retry
+        ? t("Your order and discount are saved for another attempt.", "سفارش و تخفیف شما برای تلاش دوباره حفظ شده‌اند.")
+        : t("This attempt did not change your balance.", "این تلاش تغییری در اعتبار شما ایجاد نکرد.");
+    return `<section class="d-box d-payment ${paid ? "is-paid" : "is-failed"}">
+      <svg class="d-payment-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="${paid ? "M6 16l7 7L26 9" : "M9 9l14 14M23 9L9 23"}"/>
+      </svg>
+      <h2>${paid ? t("Payment successful", "پرداخت موفق بود") : t("Payment failed", "پرداخت ناموفق بود")}</h2>
+      <p>${message}</p>
+      <small>${t("Simulation only · No money was charged", "پرداخت آزمایشی است و مبلغی کسر نشده است.")}</small>
+      <div class="d-receipt">
+        ${row(t("Order", "سفارش"), product(order))}
+        ${row(t("Reference", "کد پیگیری"), `<bdi dir="ltr">${esc(ref)}</bdi>`)}
+        ${row(t("Date", "تاریخ"), date(order.date))}
+        ${paid ? row(t("Invoice number", "شماره فاکتور"), `<bdi>#${order.id}</bdi>`) : ""}
+        ${order.discount ? row(t("Discount", "تخفیف"), n(order.discount) + t("%","٪")) : ""}
+        ${row(t("Order total", "مبلغ سفارش"), money(order.total))}
+      </div>
+      <div class="d-payment-actions">
+        ${paid ? btn("invoice:" + invoice, t("View invoice", "مشاهده فاکتور"))
+          : retry ? link("checkout", t("Try again", "تلاش دوباره")) : link("pricing")}
+        ${link("transactions", title("transactions"), "d-text")}
+        ${link("overview", t("Back to dashboard", "بازگشت به داشبورد"), "d-text")}
+      </div>
+    </section>`;
+  }
+
   function content() {
     switch (tab) {
       case "overview":
@@ -160,9 +281,49 @@ export function mount(main, lang) {
           )
           .join("")}</div>${messageForm()}</div>`;
       case "pricing":
-        return `<div class="d-line"><p>${t("Sample USD pricing. No payments.", "قیمت‌ها نمونه و به دلار هستند. پرداختی انجام نمی‌شود.")}</p>${btn("annual", s.annual ? t("Switch to monthly", "نمایش ماهانه") : t("Switch to annual", "نمایش سالانه"), "d-text")}</div><div class="d-grid d-sub">${db.plans.map((plan, i) => `<div class="d-box"><h2>${l(plan.name)}</h2><strong>$${n(s.annual ? plan.yearly : plan.monthly)} / ${s.annual ? t("year", "سال") : t("month", "ماه")}</strong><p>${n(plan.credits)} ${t("credits per month", "اعتبار در ماه")}</p>${i === s.tier && s.annual === !!s.paidAnnual ? icon("check") + t("Current sample plan", "اشتراک نمونه فعلی") : btn("tier:" + i, t("Try plan", "انتخاب آزمایشی"))}</div>`).join("")}</div>`;
-      case "consultation":
-        return `<div class="d-box">${author()}<p>${t("Sample availability · Tehran time. No real reservation.", "زمان‌های نمونه به وقت تهران هستند. رزرو واقعی انجام نمی‌شود.")}</p>${s.booking ? `<p>${esc(s.booking)}</p>${btn("cancel", t("Cancel sample appointment", "لغو وقت نمونه"))}` : `<form data-form="book"><label>${t("Date", "تاریخ")}<input type="date" name="date" min="${new Date(Date.now() + 86400000).toLocaleDateString("sv-SE", { timeZone: "Asia/Tehran" })}" required></label><label>${t("Time", "ساعت")}<select name="time"><option>10:00</option><option>14:00</option><option>17:30</option></select></label><button class="d-btn">${t("Preview booking", "ثبت وقت نمونه")}</button></form>`}</div>`;
+        return `<div class="d-line d-box"><strong>${n(s.credits)} ${t("credits available", "اعتبار باقی‌مانده")}</strong>${btn("pack", t("Buy credits", "خرید اعتبار") + " · " + n(db.pack.credits) + " / " + money(db.pack.price))}</div><div class="d-line"><p>${t("Sample USD pricing. No payments.", "قیمت‌ها نمونه و به دلار هستند. پرداختی انجام نمی‌شود.")}</p>${btn("annual", s.annual ? t("Switch to monthly", "نمایش ماهانه") : t("Switch to annual", "نمایش سالانه"), "d-text")}</div><div class="d-grid d-sub">${db.plans.map((plan, i) => `<div class="d-box"><h2>${l(plan.name)}</h2><strong>$${n(s.annual ? plan.yearly : plan.monthly)} / ${s.annual ? t("year", "سال") : t("month", "ماه")}</strong><p>${n(plan.credits)} ${t("credits per month", "اعتبار در ماه")}</p>${i === s.tier && s.annual === !!s.paidAnnual ? icon("check") + t("Current sample plan", "اشتراک نمونه فعلی") : btn("tier:" + i, title("checkout"))}</div>`).join("")}</div>`;
+      case "profile":
+        return `<div class="d-feature"><form class="d-box d-fields" data-form="profile">
+${input("name", t("Full name", "نام و نام خانوادگی"), "text", 'required pattern=".*[^ ]+.*"').replace('value=""', 'value="' + name() + '"')}
+${input("email", t("Email", "ایمیل"), "email", "required dir=ltr")}
+${input("phone", t("Phone", "شماره تماس"), "tel", "dir=ltr")}
+${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${balance()}<div class="d-box">${link("settings")}</div></div></div>`;
+      case "settings":
+        return `<div class="d-box"><h2>${title("notifications")}</h2><form data-form="prefs">${Object.keys(
+          s.prefs,
+        )
+          .map(
+            (k, i) =>
+              `<label class="d-row">${[title("results"), title("my-consultations"), title("invoices")][i]}<input type="checkbox" name="${k}" ${s.prefs[k] ? "checked" : ""}></label>`,
+          )
+          .join(
+            "",
+          )}${save}</form>${row(t("Language", "زبان"), btn("language", fa ? "English" : "فارسی", "d-text"))}${row(t("Account security", "امنیت حساب"), link("change-password", title("change-password"), "d-text"))}</div>`;
+      case "change-password":
+        return `<form class="d-box d-fields" data-form="password" autocomplete="off"><p>${t("Demo validation only. Use dummy values. Nothing is saved or sent.", "فقط برای تست فرم از رمز ساختگی استفاده کنید. رمزی ذخیره یا ارسال نمی‌شود.")}</p>${input("current", t("Current password", "رمز فعلی"), "password", "required autocomplete=off")}${input("next", t("New password (8+ characters)", "رمز جدید (حداقل ۸ کاراکتر)"), "password", "required minlength=8 autocomplete=new-password")}${input("confirm", t("Repeat password", "تکرار رمز جدید"), "password", "required autocomplete=new-password")}${submit(t("Check password", "بررسی رمز"))} ${link("settings", title("settings"), "d-text")}</form>`;
+      case "notifications":
+        return `<div class="d-box">${row(t("Inbox", "صندوق اعلان‌ها"), btn("all", t("Mark all as read", "خواندن همه"), "d-text"))}${s.events.map((e, i) => row(`<strong>${e.read ? "" : "● "}${l(e.label)}</strong><br>${link(e.target, title(e.target), "d-text")}`, btn("read:" + i, e.read ? t("Mark unread", "علامت‌گذاری به‌عنوان خوانده‌نشده") : t("Mark read", "خواندم"), "d-text"))).join("")}</div>`;
+      case "project-details": {
+        const p = db.projects[s.project];
+        return `<div class="d-feature"><div class="d-box">${pic(p)}<h2>${l(p.name)}</h2><p>${n(p.size)} ${t("m²", "متر مربع")} · ${l(db.stages[p.stage])}</p>${author()}</div><div class="d-box">${field("project", db.projects)}${db.stages.map((v, j) => row(l(v), j < p.stage ? icon("check") : j === p.stage ? t("Current", "مرحله فعلی") : "○")).join("")}${link("messages")} ${link("projects", title("projects"), "d-text")}</div></div>`;
+      }
+      case "payment-result":
+        return paymentResult();
+      case "checkout":
+        return !s.order
+          ? `<div class="d-box"><p>${t("Choose credits or a plan first.", "اول بسته اعتبار یا اشتراک را انتخاب کنید.")}</p>${link("pricing")}</div>`
+          : `<div class="d-feature"><div class="d-box"><h2>${product(s.order)}</h2>${row(t("Subtotal", "مبلغ اولیه"), money(price(s.order)))}${row(t("Discount", "تخفیف"), n(s.discount) + "%")}${row(t("Total", "مبلغ پرداختی"), money(total()))}<p>${t("Simulation only. No charge.", "پرداخت نمایشی است. مبلغی کسر نمی‌شود.")}</p><div class="d-payment-actions">${btn("pay", t("Simulate success", "تست پرداخت موفق"))}${btn("fail", t("Simulate failure", "تست پرداخت ناموفق"), "d-text")}</div></div><form class="d-box d-fields" data-form="coupon">${input("coupon", t("Discount code", "کد تخفیف"), "text", "dir=ltr")}<p>${t("Try", "کد نمونه")} ${db.coupon.code}</p>${submit(t("Apply code", "اعمال کد"))} ${link("pricing", title("pricing"), "d-text")}</form></div>`;
+      case "transactions":
+      case "invoices":
+        return `<div class="d-box">${row(t("Demo records · USD", "سوابق آزمایشی · دلار"), link(tab === "transactions" ? "invoices" : "transactions", undefined, "d-text"))}${s.ledger.map((o, i) => row(`<bdi>#${o.id}</bdi> · ${product(o)}<small>${date(o.date)} · ${t("Simulated payment", "پرداخت آزمایشی")}</small>`, money(o.total) + " " + btn("invoice:" + i, t("View invoice", "مشاهده فاکتور"), "d-text"))).join("")}</div>`;
+      case "referral":
+        return `<div class="d-box"><h2>${t("Your invitation link", "لینک دعوت شما")}</h2><p>${t("Sample link. Rewards are illustrative.", "لینک و اعتبارهای هدیه نمایشی هستند.")}</p>${row('<bdi dir="ltr">' + esc(invite) + "</bdi>", btn("copy", t("Copy link", "کپی لینک")))}<h2>${t("Invitation history", "تاریخچه دعوت‌ها")}</h2>${db.invites.map((a) => row(l(a), a[2] ? "+" + n(a[2]) + t(" credits", " اعتبار هدیه") : t("Pending", "در انتظار"))).join("")}</div>`;
+      case "consultation": {
+        const old = s.sessions[s.editing];
+        return `<div class="d-box">${author()}<p>${t("Sample times in Tehran. No real reservation.", "ساعت‌ها به وقت تهران هستند. رزرو آزمایشی است.")}</p><form class="d-fields" data-form="book"><label>${t("Date", "تاریخ")}<input type="date" name="date" min="${tomorrow()}" value="${old?.date || ""}" required></label><label>${t("Time", "ساعت")}<select name="time">${["10:00", "14:00", "17:30"].map((v) => `<option ${old?.time === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>${submit(old ? t("Reschedule", "تغییر زمان") : t("Book sample appointment", "رزرو آزمایشی"))} ${old ? btn("abortEdit", t("Cancel edit", "انصراف"), "d-text") : link("my-consultations", undefined, "d-text")}</form></div>`;
+      }
+      case "my-consultations":
+        return `<div class="d-box">${row(author(), btn("bookNew", title("consultation")))}${s.sessions.map((v, i) => row(date(v.date) + " · <bdi>" + v.time + "</bdi>", v.cancelled ? t("Cancelled", "لغوشده") : btn("reschedule:" + i, t("Reschedule", "تغییر زمان"), "d-text") + " " + btn("cancel:" + i, t("Cancel", "لغو جلسه"), "d-text"))).join("") || empty(t("No appointments yet.", "هنوز جلسه‌ای رزرو نکرده‌اید."))}</div>`;
     }
   }
   function messageForm(i) {
@@ -170,18 +331,33 @@ export function mount(main, lang) {
   }
   let stop = () => {};
   function draw() {
+    const pos = root.querySelector(".d-nav")?.scrollTop;
     stop();
     root.innerHTML = `<aside class="d-nav" id="customer-nav">
- <a class="d-logo" dir="ltr" href="#/home-one"><svg width="30" height="36" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 38V17a16 16 0 0 1 32 0v21H2ZM9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/></svg>ASMA</a>
- ${group(0, 6, t("Workspace", "حساب من"))}${group(6, 11, t("Design tools", "ابزارهای طراحی"))}${group(11, 13, t("Services", "خدمات"))}
- <a class="d-home" href="#/home-one">${icon("home")}${t("Back to site", "بازگشت به سایت")}</a></aside>
+ <a class="d-logo" dir="ltr" href="#/home"><svg width="30" height="36" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 38V17a16 16 0 0 1 32 0v21H2ZM9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/></svg>ASMA</a>
+ ${group("overview", t("Overview", "نمای کلی"), ["overview", "notifications"])}
+ ${group("projects", title("projects"), ["projects", "designs", "favorites", "files"])}
+ ${group("studio", title("studio"), ["studio", "questionnaire", "results", "comparison", "tour"])}
+ ${group("consultation", t("Consultations", "مشاوره"), ["consultation", "my-consultations", "messages"])}
+ ${group("pricing", t("Billing", "امور مالی"), ["pricing", "transactions", "invoices"])}
+ ${group("referral", "", ["referral"])}
+ ${group("profile", t("Account", "حساب کاربری"), ["profile", "settings"])}
+ ${btn("logout", t("Exit demo", "خروج از نسخه نمایشی"), "d-text d-exit")}
+ <a class="d-home" href="#/home">${icon("home")}${t("Back to site", "بازگشت به سایت")}</a></aside>
  <button class="d-shade" data-action="menu" aria-label="${t("Close", "بستن")}"></button>
  <div class="d-main"><header class="d-top"><button class="d-menu" data-action="menu" aria-label="${t("Menu", "منو")}" aria-controls="customer-nav" aria-expanded="false">${icon("menu")}</button>
  <strong>${title(tab)}</strong><small>${t("Preview", "نمایشی")}</small><button id="language">${fa ? "EN" : "فارسی"}</button>
- <button class="d-bell" data-action="bell" aria-label="${t("Notifications", "اعلان‌ها")}">${icon("bell")}${s.read ? "" : "<i></i>"}</button><span class="d-avatar">${l(db.user)[0]}</span></header>
- <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("Welcome back, Nika", "خوش برگشتی، نیکا") : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("New project", "پروژه جدید"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("New design", "طراحی جدید"), "d-btn d-new") : ""}</div>
+ <button class="d-bell" data-action="bell" aria-label="${t("Notifications", "اعلان‌ها")}">${icon("bell")}${unread() ? "<i></i>" : ""}</button><a class="d-avatar" href="${href("profile")}" aria-label="${title("profile")}">${esc((s.profile.name || l(db.user))[0])}</a></header>
+ <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("Welcome back, ", "خوش برگشتی، ") + name() : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("New project", "پروژه جدید"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("New design", "طراحی جدید"), "d-btn d-new") : ""}</div>
  ${content()}<p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p></section></div>
  <dialog class="d-modal"></dialog>`;
+    document.title = "ASMA — " + root.querySelector("h1").textContent;
+    const rail = root.querySelector(".d-nav");
+    if (pos != null) rail.scrollTop = pos;
+    else
+      rail
+        .querySelector("[aria-current]")
+        ?.scrollIntoView({ block: "nearest" });
     if (tab === "tour") stop = panorama(root, s.tour);
   }
   function modal(html) {
@@ -189,9 +365,18 @@ export function mount(main, lang) {
     el.innerHTML = `<button data-action="close" class="d-close" aria-label="${t("Close", "بستن")}">${icon("close")}</button>${html}`;
     el.showModal();
   }
-  const feedback = (msg) =>
-    (root.querySelector(".d-feedback").textContent = msg);
-  root.onclick = (e) => {
+  function feedback(msg) {
+    const status = root.querySelector(".d-feedback");
+    status.textContent = msg;
+    status.getAnimations().forEach((animation) => {
+      animation.currentTime = 0;
+    });
+  }
+  root.onclick = async (e) => {
+    if (e.target.closest(".d-nav a")) {
+      root.classList.remove("open");
+      root.querySelector(".d-menu").setAttribute("aria-expanded", "false");
+    }
     const b = e.target.closest("[data-action]");
     if (!b) return;
     const [a, k] = b.dataset.action.split(":"),
@@ -208,16 +393,115 @@ export function mount(main, lang) {
         root
           .querySelector(".d-menu")
           .setAttribute("aria-expanded", root.classList.toggle("open"));
+        if (root.classList.contains("open"))
+          root
+            .querySelector(".d-nav [aria-current]")
+            ?.scrollIntoView({ block: "nearest" });
         return;
       case "close":
         root.querySelector("dialog").close();
         return;
-      case "bell":
-        s.read = true;
-        root.querySelector(".d-bell i")?.remove();
+      case "language":
+        root.querySelector("#language").click();
+        return;
+      case "logout":
         modal(
-          `<h2>${t("Notifications", "اعلان‌ها")}</h2><p>${t("Sample designs are ready to review.", "طرح‌های نمونه آماده‌ی بررسی هستند.")}</p>${link("results")}`,
+          `<h2>${t("Exit demo?", "خروج از نسخه نمایشی؟")}</h2><p>${t("This clears all demo changes.", "همه تغییرات آزمایشی پاک می‌شوند.")}</p>${btn("exit", t("Exit", "خروج"))}`,
         );
+        return;
+      case "exit":
+        db.projects.splice(initialProjects);
+        Object.assign(s, fresh(), { tour: null, paidAnnual: false });
+        location.hash = "#/login";
+        return;
+      case "bell":
+        location.hash = href("notifications");
+        return;
+      case "all":
+        s.events.forEach((v) => (v.read = true));
+        break;
+      case "read":
+        s.events[i].read = !s.events[i].read;
+        break;
+      case "copy":
+        try {
+          await navigator.clipboard.writeText(invite);
+          feedback(t("Link copied", "لینک کپی شد"));
+        } catch {
+          modal(`<textarea readonly dir="ltr">${esc(invite)}</textarea>`);
+          root.querySelector("dialog textarea").select();
+        }
+        return;
+      case "invoice":
+        modal(
+          receipt(s.ledger[i]) +
+            btn("print", t("Print / Save PDF", "چاپ یا ذخیره PDF")),
+        );
+        return;
+      case "print":
+        window.print();
+        return;
+      case "tier":
+      case "pack":
+        s.order = a === "pack" ? { pack: true } : { tier: i, annual: s.annual };
+        s.discount = 0;
+        location.hash = href("checkout");
+        return;
+      case "fail":
+      case "pay": {
+        if (!s.order) return;
+        const order = {
+          ...s.order,
+          date: new Date().toLocaleDateString("sv-SE", {
+            timeZone: "Asia/Tehran",
+          }),
+          total: total(),
+          discount: s.discount,
+        };
+        const ref = "DEMO-" + (10001 + s.attempts.size);
+        const result = href("payment-result") + "?ref=" + ref;
+        s.attempts.set(ref, { order, paid: a === "pay", source: s.order });
+        if (a === "fail") {
+          location.hash = result;
+          return;
+        }
+        order.id = s.ledger[0].id + 1;
+        if (order.pack) s.credits += db.pack.credits;
+        else {
+          s.tier = order.tier;
+          s.paidAnnual = order.annual;
+          s.credits = db.plans[s.tier].credits;
+        }
+        s.ledger.unshift(order);
+        s.order = null;
+        s.discount = 0;
+        notify(
+          "billing",
+          "invoices",
+          "New sample invoice",
+          "فاکتور نمونه جدید",
+        );
+        location.hash = result;
+        return;
+      }
+      case "cancel":
+        s.sessions[i].cancelled = true;
+        s.editing = null;
+        notify(
+          "meeting",
+          "my-consultations",
+          "Appointment cancelled",
+          "جلسه لغو شد",
+        );
+        break;
+      case "reschedule":
+      case "bookNew":
+        s.editing = a === "reschedule" ? i : null;
+        location.hash = href("consultation");
+        return;
+      case "abortEdit":
+        s.editing = null;
+        location.hash = href("my-consultations");
         return;
       case "like":
         if (s.likes.has(i)) s.likes.delete(i);
@@ -229,12 +513,7 @@ export function mount(main, lang) {
         break;
       case "project":
         s.project = i;
-        {
-          const p = db.projects[i];
-          modal(
-            `<h2>${l(p.name)}</h2>${pic(p)}<p>${n(p.size)} ${t("m²", "متر مربع")}</p>${db.stages.map((v, j) => `<p>${j <= p.stage ? icon("check") : "○"} ${l(v)}</p>`).join("")}${link("messages")}`,
-          );
-        }
+        location.hash = href("project-details");
         return;
       case "view":
         modal(
@@ -268,20 +547,18 @@ export function mount(main, lang) {
             );
           s.pair = [s.results[0], s.results[1] ?? (s.results[0] === 0 ? 1 : 0)];
           s.step = 0;
+          notify(
+            "design",
+            "results",
+            "Your sample designs are ready",
+            "طرح‌های نمونه آماده‌اند",
+          );
           location.hash = href("results");
           return;
         }
         break;
       case "annual":
         s.annual = !s.annual;
-        break;
-      case "tier":
-        s.tier = i;
-        s.credits = db.plans[i].credits;
-        s.paidAnnual = s.annual;
-        break;
-      case "cancel":
-        s.booking = null;
         break;
       case "remove":
         s[k] = null;
@@ -378,9 +655,67 @@ export function mount(main, lang) {
         stage: 0,
         sampleCover: true,
       });
-    } else if (form.dataset.form === "book")
-      s.booking = f.get("date") + " · " + f.get("time");
-    else {
+    } else if (form.dataset.form === "book") {
+      const date = f.get("date"),
+        time = f.get("time");
+      if (
+        s.sessions.some(
+          (v, i) =>
+            !v.cancelled &&
+            i !== s.editing &&
+            v.date === date &&
+            v.time === time,
+        )
+      ) {
+        feedback(t("Time already booked", "این زمان قبلاً انتخاب شده است"));
+        return;
+      }
+      s.sessions[s.editing ?? s.sessions.length] = { date, time };
+      s.editing = null;
+      notify(
+        "meeting",
+        "my-consultations",
+        "Appointment saved",
+        "زمان جلسه ثبت شد",
+      );
+      location.hash = href("my-consultations");
+      return;
+    } else if (
+      form.dataset.form === "profile" ||
+      form.dataset.form === "prefs"
+    ) {
+      if (form.dataset.form === "profile")
+        for (const k in s.profile) s.profile[k] = f.get(k).trim();
+      else for (const k in s.prefs) s.prefs[k] = f.has(k);
+      draw();
+      feedback(t("Saved for this demo", "تغییرات در نسخه نمایشی ذخیره شد"));
+      return;
+    } else if (form.dataset.form === "password") {
+      if (f.get("next") !== f.get("confirm"))
+        feedback(t("Passwords do not match", "تکرار رمز یکسان نیست"));
+      else if (f.get("next") === f.get("current"))
+        feedback(t("Choose a different password", "رمز جدید باید متفاوت باشد"));
+      else {
+        form.reset();
+        feedback(
+          t(
+            "Valid format. Password unchanged.",
+            "فرمت معتبر است. رمز واقعی تغییر نکرد.",
+          ),
+        );
+      }
+      return;
+    } else if (form.dataset.form === "coupon") {
+      const valid = f.get("coupon").trim().toUpperCase() === db.coupon.code;
+      s.discount = valid ? db.coupon.percent : 0;
+      draw();
+      feedback(
+        valid
+          ? t("Discount applied", "تخفیف اعمال شد")
+          : t("Invalid code", "کد نامعتبر است"),
+      );
+      return;
+    } else {
       const text = f.get("text").trim();
       if (!text) return;
       s.messages.push({

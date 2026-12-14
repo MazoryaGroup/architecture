@@ -53,12 +53,12 @@ const pages = import.meta.glob(
 
 const jsPages = {
   dashboard: () => import("../pages/Dashboard.js"),
-
   login: () => import("../pages/Login.js"),
   register: () => import("../pages/Register.js"),
+  "reset-password": () => import("../pages/ForgotPassword.js"),
   "forgot-password": () => import("../pages/ForgotPassword.js"),
-
   home: () => import("../pages/Home.js"),
+
   about: () => import("../pages/About.js"),
   project: () => import("../pages/Projects.js"),
   service: () => import("../pages/Services.js"),
@@ -116,24 +116,19 @@ function getCurrentRoute() {
   const aliases = {
     home: "home",
     "home-one": "home",
-
-    about: "about",
-    service: "service",
-    projects: "project",
-    blog: "blog",
-    contact: "contact",
-
-    // Customer Dashboard
     studio: "dashboard/studio",
     pricing: "dashboard/pricing",
     consultation: "dashboard/consultation",
+    about: "about",
+    service: "service",
+    "service-one": "service",
+    projects: "project",
+    blog: "blog",
+    contact: "contact",
+   
   };
-
   if (!path) return "home";
-
-  return Object.hasOwn(aliases, path)
-    ? aliases[path]
-    : path;
+  return Object.hasOwn(aliases, path) ? aliases[path] : path;
 }
 
 // =============================================
@@ -181,21 +176,13 @@ async function render() {
   const path = getCurrentRoute();
   const lang = getLanguage();
 
-  // ===========================================
-  // DYNAMIC ROUTES
-  // ===========================================
-
+  const serviceMatch = /^service\/([a-z0-9-]+)$/.exec(path);
   const projectMatch = /^project\/([a-z0-9_-]+)$/i.exec(path);
-
   const blogMatch = /^blog-post\/([^/]+)$/.exec(path);
-
   const panel = /^dashboard(?:\/([a-z-]+))?$/.exec(path);
-
-  // ===========================================
-  // PAGE LOADER
-  // ===========================================
-
-  const jsLoader = panel
+  const jsLoader = serviceMatch
+    ? () => import("../pages/ServiceDetails.js")
+    : panel
     ? jsPages.dashboard
     : blogMatch
       ? () => import("../pages/BlogDetails.js")
@@ -223,31 +210,23 @@ async function render() {
       if (signal.aborted) return;
 
       mount = module.mount;
-
       if (module.loading) {
         headerElement.hidden = false;
-
         dispose?.();
         dispose = null;
-
         viewerElement?.close();
-
         applyDocumentLanguage();
-
         document.body.dataset.page = route;
-
         headerElement.innerHTML = header(route, fa);
         mainElement.innerHTML = module.loading(lang);
         footerElement.innerHTML = footer(fa);
-
         window.scrollTo(0, 0);
       }
 
       html = await module.default({
+        ...(path === "reset-password" ? { reset: true } : {}),
         ...(panel ? { tab: panel[1] || "overview" } : {}),
-
-        slug: blogMatch?.[1] ?? projectMatch?.[1],
-
+        slug: serviceMatch?.[1] ?? blogMatch?.[1] ?? projectMatch?.[1],
         lang,
         signal,
       });
@@ -256,7 +235,6 @@ async function render() {
     // -----------------------------------------
     // HTML PAGES
     // -----------------------------------------
-
     else if (htmlLoader) {
       html = await htmlLoader();
     }
@@ -264,7 +242,6 @@ async function render() {
     // -----------------------------------------
     // 404 PAGE
     // -----------------------------------------
-
     else {
       route = "404";
 
@@ -273,12 +250,8 @@ async function render() {
   } catch (error) {
     if (signal.aborted) return;
 
-    if (
-      (projectMatch || blogMatch || panel) &&
-      error.status === 404
-    ) {
+    if ((serviceMatch || projectMatch || blogMatch || panel) && error.status === 404) {
       route = "404";
-
       html = NotFound({ lang });
     } else {
       console.error("Page Render Error:", error);
@@ -289,7 +262,6 @@ async function render() {
   }
 
   // Prevent outdated renders
-
   if (id !== version || signal.aborted) {
     return;
   }
@@ -316,32 +288,21 @@ async function render() {
   document.body.dataset.page = route;
 
   // ===========================================
-  // STANDALONE PAGES
+  // RENDER LAYOUT
   // ===========================================
 
   const standalone =
     !hasError &&
     route !== "404" &&
-    (
-      panel ||
-      [
-        "login",
-        "register",
-        "forgot-password",
-      ].includes(route)
-    );
-
-  // ===========================================
-  // RENDER LAYOUT
-  // ===========================================
-
+    (panel || ["login", "register", "forgot-password", "reset-password"].includes(route));
   headerElement.hidden = standalone;
-
   headerElement.innerHTML = standalone
     ? ""
     : header(
         route === "404"
           ? route
+          : serviceMatch || route === "service"
+            ? "service-one"
           : blogMatch
             ? "blog-one"
             : projectMatch
@@ -352,9 +313,7 @@ async function render() {
 
   mainElement.innerHTML = html;
 
-  footerElement.innerHTML = standalone
-    ? ""
-    : footer(fa);
+  footerElement.innerHTML = standalone ? "" : footer(fa);
 
   // ===========================================
   // TRANSLATION
@@ -367,34 +326,16 @@ async function render() {
   }
 
   // ===========================================
-  // LEGACY SERVICE TRANSLATION
-  // ===========================================
-
-  if (fa && route === "service-one" && !jsLoader) {
-    const serviceTitle = mainElement.querySelector(
-      ".hero-v10 .large-text-v1",
-    );
-
-    if (serviceTitle) {
-      serviceTitle.textContent = "طراحی";
-    }
-  }
-
-  // ===========================================
   // RETRY BUTTON
   // ===========================================
 
-  mainElement
-    .querySelector("#retry")
-    ?.addEventListener("click", render);
+  mainElement.querySelector("#retry")?.addEventListener("click", render);
 
   // ===========================================
   // PAGE TITLE
   // ===========================================
 
-  const pageTitle = mainElement
-    .querySelector("h1")
-    ?.textContent?.trim();
+  const pageTitle = mainElement.querySelector("h1")?.textContent?.trim();
 
   document.title = `ASMA — ${pageTitle || route}`;
 
@@ -460,35 +401,25 @@ document.addEventListener("click", (event) => {
 
   if (!(target instanceof Element)) return;
 
-  // Contact Form
-
   if (target.closest("[data-contact-start]")) {
     const form = mainElement.querySelector("#contact-form");
-
     form?.scrollIntoView({
       block: "center",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)")
-        .matches
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
         ? "instant"
         : "smooth",
     });
-
-    form
-      ?.querySelector('[name="name"]')
-      ?.focus({ preventScroll: true });
-
+    form?.querySelector('[name="name"]')?.focus({ preventScroll: true });
     return;
   }
 
   // Language Switch
-
   if (target.closest("#language")) {
     switchLanguage();
     return;
   }
 
   // Mobile Menu
-
   if (target.closest("#menu")) {
     const nav = headerElement?.querySelector("nav");
 
@@ -504,13 +435,11 @@ document.addEventListener("click", (event) => {
   }
 
   // Close Menu
-
   if (!target.closest("summary")) {
     closeMenu();
   }
 
   // Scroll to top on current page
-
   const link = target.closest("a");
 
   if (link && link.hash === location.hash && location.hash) {

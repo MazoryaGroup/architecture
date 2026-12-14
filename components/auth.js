@@ -4,6 +4,7 @@ const words = {
   en: {
     name: "Full name",
     email: "Email address",
+    newPassword: "New password",
     password: "Password",
     confirm: "Confirm password",
     show: "Show password",
@@ -20,6 +21,7 @@ const words = {
   fa: {
     name: "نام و نام خانوادگی",
     email: "آدرس ایمیل",
+    newPassword: "رمز عبور جدید",
     password: "رمز عبور",
     confirm: "تکرار رمز عبور",
     show: "نمایش رمز عبور",
@@ -55,7 +57,7 @@ function field(key, mode, w) {
     : key === "email" && mode === "login"
       ? "username"
       : key;
-  const hint = key === "password" && mode === "register";
+  const hint = key === "password" && mode !== "login";
   return `<div class="auth-field">
     <label for="auth-${key}">${w[key]}${hint ? `<small>${w.hint}</small>` : ""}</label>
     <div class="auth-control">
@@ -66,8 +68,13 @@ function field(key, mode, w) {
   </div>`;
 }
 
+function labels(lang, reset) {
+  const w = words[lang];
+  return reset ? { ...w, password: w.newPassword } : w;
+}
+
 export function authPage({ lang, copy, mode, fields }) {
-  const w = words[lang],
+  const w = labels(lang, mode === "resetPassword"),
     fa = lang === "fa";
   return `<section class="auth-page auth-${mode}">
     <div class="auth-photo">
@@ -93,25 +100,25 @@ export function authPage({ lang, copy, mode, fields }) {
           <button type="submit" class="auth-submit" disabled>${copy.submit}${arrow}</button>
           <p class="auth-status" role="status">${w.warning}</p>
         </form>
-        <p class="auth-switch">${copy.prompt} <a href="${mode === "login" ? "#/register" : "#/login"}">${copy.link}</a></p>
+        <p class="auth-switch">${copy.prompt} <a href="${mode === "login" ? "#/register" : mode === "resetPassword" ? "#/forgot-password" : "#/login"}">${copy.link}</a></p>
       </div>
     </div>
   </section>`;
 }
 
-export function bindAuth(root, lang, result) {
+export function bindAuth(root, lang, result, onValid) {
   const form = root.querySelector(".auth-form"),
-    w = words[lang];
+    w = labels(lang, !!form.closest(".auth-resetPassword"));
   const status = form.querySelector(".auth-status");
   const inputs = [...form.querySelectorAll("input")];
-  const register = !!form.elements.namedItem("confirm");
+  const hasConfirmation = !!form.elements.namedItem("confirm");
   function validate(input) {
     const value = input.value;
     let message = "";
     if (!value.trim()) message = w.required;
     else if (input.type === "email" && input.validity.typeMismatch)
       message = w.invalid;
-    else if (register && input.name === "password" && value.length < 8)
+    else if (hasConfirmation && input.name === "password" && value.length < 8)
       message = w.short;
     else if (
       input.name === "confirm" &&
@@ -141,7 +148,7 @@ export function bindAuth(root, lang, result) {
     if (event.target.getAttribute("aria-invalid") === "true")
       validate(event.target);
     if (
-      register &&
+      hasConfirmation &&
       event.target.name === "password" &&
       form.elements.namedItem("confirm").value
     )
@@ -156,6 +163,7 @@ export function bindAuth(root, lang, result) {
     }
     // Local form demo. Never persist credentials or create a session.
     status.textContent = result;
+    onValid?.(form, status);
   });
   form.querySelector('[type="submit"]').disabled = false;
 }

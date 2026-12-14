@@ -1,0 +1,54 @@
+{
+  "space-planning": {
+    "key": "planning", "image": "feature-image-one",
+    "en": {
+      "intro": "A dining chair needs room to slide back. A hallway needs space for two people to pass. We test those everyday movements before settling on a floor plan.",
+      "steps": ["Mark fixed walls, windows and access points on the measured plan.", "Compare two layouts using the dimensions of your furniture.", "Walk through the preferred layout and adjust clearances at doors and storage."],
+      "items": ["Zoning diagram", "Two furniture layouts", "Dimensioned floor plan"]
+    },
+    "fa": {
+      "intro": "وقتی صندلی میز غذاخوری را عقب می‌کشید، هنوز جایی برای عبور هست؟ پیش از نهایی کردن پلان، حرکت‌های روزمره را با ابعاد واقعی مبلمان بررسی می‌کنیم.",
+      "steps": ["دیوارهای ثابت، پنجره‌ها و ورودی‌ها را روی نقشه وضع موجود مشخص می‌کنیم.", "با ابعاد مبلمان شما دو چیدمان را کنار هم مقایسه می‌کنیم.", "در چیدمان منتخب، فضای باز شدن درها و دسترسی به کمدها را بررسی و اصلاح می‌کنیم."],
+      "items": ["نقشه تقسیم‌بندی فضا", "دو پیشنهاد چیدمان مبلمان", "پلان نهایی با اندازه‌گذاری"]
+    }
+  },
+  "residential-interior": {
+    "key": "residential", "image": "hero-image-v1",
+    "en": {
+      "intro": "From a quiet reading corner to a table that seats the whole family, we shape each room around the way you spend time at home.",
+      "steps": ["List the furniture you want to keep and the activities each room needs to support.", "Review fabric, timber and paint samples in daylight and evening light.", "Place furniture and lighting together, then check the views between rooms."],
+      "items": ["Room layouts", "Material and colour palette", "Furniture and lighting schedule"]
+    },
+    "fa": {
+      "intro": "از گوشه‌ای آرام برای مطالعه تا میزی که همه خانواده دور آن جمع می‌شوند، طراحی هر اتاق را از عادت‌های روزمره شما شروع می‌کنیم.",
+      "steps": ["کاربرد هر اتاق و وسایلی را که می‌خواهید نگه دارید مشخص می‌کنیم.", "نمونه‌های پارچه، چوب و رنگ را در نور روز و روشنایی شب کنار هم می‌بینیم.", "جای مبلمان و چراغ‌ها را تعیین می‌کنیم و دید بین اتاق‌ها را می‌سنجیم."],
+      "items": ["پلان چیدمان اتاق‌ها", "پالت رنگ و متریال", "فهرست مبلمان و چراغ‌ها"]
+    }
+  },
+  "commercial-interior": {
+    "key": "commercial", "image": "about-main-image",
+    "en": {
+      "intro": "We follow the visitor from the entrance to the first point of contact, then plan the staff routes that keep the space running throughout the day.",
+      "steps": ["Map arrivals, queues and staff movement at the busiest time of day.", "Test sightlines to reception and separate service routes from waiting areas.", "Coordinate signage, lighting and durable finishes with your brand."],
+      "items": ["Customer flow map", "Reception and work area plan", "Finishes and signage guide"]
+    },
+    "fa": {
+      "intro": "مسیر مراجعه‌کننده را از ورودی تا اولین برخورد با کارکنان دنبال می‌کنیم. بعد مسیرهای کاری تیم را طوری می‌چینیم که در ساعت‌های شلوغ هم رفت‌وآمد روان بماند.",
+      "steps": ["مسیر ورود، محل تشکیل صف و رفت‌وآمد کارکنان را در شلوغ‌ترین ساعت روز بررسی می‌کنیم.", "دید به پذیرش را می‌سنجیم و مسیر خدمات را از فضای انتظار جدا می‌کنیم.", "تابلوها، نورپردازی و مصالح بادوام را با هویت برند هماهنگ می‌کنیم."],
+      "items": ["نقشه حرکت مشتریان", "پلان پذیرش و فضای کار", "راهنمای مصالح و تابلوها"]
+    }
+  },
+  "modular-kitchen": {
+    "key": "kitchen", "image": "minimalist-interior-design-91jyv",
+    "en": {
+      "intro": "We plan the route from the fridge to the worktop, sink and hob. Each cabinet has a purpose, down to the drawer you reach for while cooking.",
+      "steps": ["Record appliance sizes, plumbing points and the position of windows.", "Arrange cabinet modules and test how doors and drawers open together.", "Choose fronts, handles and worktops, then review each cabinet elevation."],
+      "items": ["Cabinet layout", "Dimensioned wall elevations", "Hardware and finish schedule"]
+    },
+    "fa": {
+      "intro": "مسیر یخچال تا سطح کار، سینک و اجاق را با توجه به روش آشپزی شما طراحی می‌کنیم. حتی جای کشویی که حین پخت‌وپز بیشتر سراغش می‌روید از ابتدا مشخص می‌شود.",
+      "steps": ["ابعاد لوازم، محل لوله‌کشی و موقعیت پنجره‌ها را ثبت می‌کنیم.", "یونیت‌های کابینت را می‌چینیم و باز شدن هم‌زمان درها و کشوها را بررسی می‌کنیم.", "جنس درها، دستگیره‌ها و صفحه کار را انتخاب و نمای هر دیوار را مرور می‌کنیم."],
+      "items": ["پلان جانمایی کابینت‌ها", "نمای اندازه‌گذاری‌شده دیوارها", "فهرست یراق‌آلات و متریال"]
+    }
+  }
+}

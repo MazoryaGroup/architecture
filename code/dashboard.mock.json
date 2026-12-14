@@ -90,7 +90,12 @@
       "monthly": 19,
       "yearly": 190
     },
-    { "name": ["Pro", "حرفه‌ای"], "credits": 80, "monthly": 39, "yearly": 390 }
+    {
+      "name": ["Pro", "حرفه‌ای"],
+      "credits": 80,
+      "monthly": 39,
+      "yearly": 390
+    }
   ],
   "nav": {
     "overview": ["Overview", "داشبورد"],
@@ -105,6 +110,34 @@
     "comparison": ["Compare designs", "مقایسه طرح‌ها"],
     "tour": ["360° tour", "تور مجازی ۳۶۰ درجه"],
     "consultation": ["Book consultation", "رزرو مشاوره"],
-    "pricing": ["Plans & credits", "تعرفه و اشتراک"]
-  }
+    "pricing": ["Plans & credits", "تعرفه و اشتراک"],
+    "profile": ["Profile", "پروفایل"],
+    "settings": ["Settings", "تنظیمات"],
+    "change-password": ["Change password", "تغییر رمز عبور"],
+    "notifications": ["Notifications", "اعلان‌ها"],
+    "transactions": ["Transactions", "تراکنش‌ها"],
+    "invoices": ["Invoices", "فاکتورها"],
+    "payment-result": ["Payment result", "نتیجه پرداخت"],
+    "checkout": ["Checkout", "پرداخت"],
+    "referral": ["Invite friends", "معرفی دوستان"],
+    "project-details": ["Project details", "جزئیات پروژه"],
+    "my-consultations": ["My consultations", "جلسات من"]
+  },
+  "profile": {
+    "email": "nika@example.com",
+    "phone": "",
+    "city": ""
+  },
+  "pack": {
+    "credits": 10,
+    "price": 7
+  },
+  "coupon": {
+    "code": "ASMA10",
+    "percent": 10
+  },
+  "invites": [
+    ["Mina", "مینا", 5],
+    ["Aria", "آریا", 0]
+  ]
 }

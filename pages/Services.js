@@ -77,7 +77,7 @@ export default async function Services({ lang = "en", signal } = {}) {
           <p class="gap-off hero-v7-description description-width-change"> ${copy.description} </p>
         </div>
         <div>
-          <a class="button-v1 radius-xs overflow-hidden ui-inline-block" href="#/contact-three">
+          <a class="button-v1 radius-xs overflow-hidden ui-inline-block" href="#/contact">
             <div class="vflex button-v1-icon-wrapper overflow-hidden">
               <img alt="" class="button-arrow-v1" loading="lazy" src="/images/button-arrow.svg" />
               <img alt="" class="button-arrow-v2" loading="lazy" src="/images/arrow.svg" />
@@ -200,7 +200,7 @@ export default async function Services({ lang = "en", signal } = {}) {
     </div>
     <div class="hflex service-v6-bottom-wrapper">
       <div class="vflex service-v6-right-wrapper">
-        <a class="service-wrapper ui-inline-block" href="#/service-one">
+        <a class="service-wrapper ui-inline-block" href="#/service/space-planning">
           <div class="text-color-white">${number(1)}</div>
           <div class="service-title-wrapper">
             <div class="h3-heading text-color-white"> ${copy.planning}</div>
@@ -211,7 +211,7 @@ export default async function Services({ lang = "en", signal } = {}) {
             </div>
           </div>
         </a>
-        <a class="service-wrapper ui-inline-block" href="#/service-one">
+        <a class="service-wrapper ui-inline-block" href="#/service/residential-interior">
           <div class="text-color-white">${number(2)}</div>
           <div class="service-title-wrapper">
             <div class="h3-heading text-color-white"> ${copy.residential}</div>
@@ -222,7 +222,7 @@ export default async function Services({ lang = "en", signal } = {}) {
             </div>
           </div>
         </a>
-        <a class="service-wrapper ui-inline-block" href="#/service-one">
+        <a class="service-wrapper ui-inline-block" href="#/service/commercial-interior">
           <div class="text-color-white">${number(3)}</div>
           <div class="service-title-wrapper">
             <div class="h3-heading text-color-white"> ${copy.commercial}</div>
@@ -233,7 +233,7 @@ export default async function Services({ lang = "en", signal } = {}) {
             </div>
           </div>
         </a>
-        <a class="service-wrapper ui-inline-block" href="#/service-one">
+        <a class="service-wrapper ui-inline-block" href="#/service/modular-kitchen">
           <div class="text-color-white">${number(4)}</div>
           <div class="service-title-wrapper">
             <div class="h3-heading text-color-white"> ${copy.kitchen}</div>

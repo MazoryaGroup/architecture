@@ -677,3 +677,195 @@ html[lang="fa"] .d-project-name {
     padding: 10px 0;
   }
 }
+.dash .d-group {
+  padding: 7px 0;
+}
+.dash .d-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 9px 14px;
+  list-style: none;
+}
+.d-group summary::-webkit-details-marker {
+  display: none;
+}
+.d-group summary:after {
+  content: "+";
+  color: var(--forest);
+  font-size: 17px;
+}
+.d-group[open] summary:after {
+  content: "−";
+}
+.dash .d-group a:not(.d-logo) {
+  padding-block: 5px;
+  font-size: 13px;
+}
+.dash .d-exit {
+  margin: 16px 14px;
+}
+.dash .d-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.d-row > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dash
+  :is(
+    .d-box,
+    .d-heading,
+    .d-row > div,
+    .d-project-name,
+    .d-modal,
+    .d-top strong
+  ) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dash :is(.d-fields, .d-modal form) label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.dash :is(.d-fields, .d-modal form) :is(input, select) {
+  display: block;
+  font: inherit;
+  width: 100%;
+  margin-top: 7px;
+  min-height: 48px;
+  background: #fafaf7;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d5d5c9;
+  color: inherit;
+}
+.dash .d-fields .d-text {
+  margin: 10px 14px;
+}
+.dash .d-row input[type="checkbox"] {
+  appearance: auto;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--forest);
+}
+.dash .d-box > img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.dash .d-feedback:not(:empty) {
+  position: fixed;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  bottom: 24px;
+  padding: 12px 22px;
+  background: #25291b;
+  color: white;
+  border-radius: 9px;
+  z-index: 11;
+  width: max-content;
+  max-width: 90vw;
+  pointer-events: none;
+  animation: dashNotice 4s forwards;
+  left: 50%;
+  right: auto;
+}
+@keyframes dashNotice {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.dash .d-line {
+  flex-wrap: wrap;
+}
+.dash .d-body .d-box select {
+  max-width: 100%;
+}
+.dash .d-body .d-box .d-person img {
+  flex: none;
+}
+.dash .d-top strong {
+  line-height: 1.45;
+}
+.dash .d-top button {
+  flex-shrink: 0;
+}
+.dash[data-tab="pricing"] .d-body > .d-line {
+  margin-bottom: 20px;
+}
+@media print {
+  body:has(.d-modal[open]) :is(.d-nav, .d-main, .d-modal button, .d-shade) {
+    display: none !important;
+  }
+  .dash .d-modal[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .d-modal::backdrop {
+    background: transparent;
+  }
+}
+
+/* Checkout and payment result */
+.d-payment-actions {
+  display: flex;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dash .d-payment {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  padding: clamp(18px, 3vw, 42px);
+}
+.d-payment .d-payment-icon {
+  display: block;
+  width: 68px;
+  height: 68px;
+  padding: 16px;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  background: #edf1d9;
+  color: var(--forest);
+}
+.d-payment.is-failed .d-payment-icon {
+  background: #faeae3;
+  color: #983e25;
+}
+.dash .d-payment h2 {font-size: clamp(23px, 3vw, 34px); line-height: 1.5}
+.d-payment small {color: var(--muted)}
+.d-payment .d-receipt {
+  margin-block: 22px;
+  border-block: 1px dashed #c9cbbd;
+  text-align: start;
+}
+.d-receipt .d-row:last-child {font-weight: 700}
+.d-payment .d-payment-actions {justify-content: center}
+@media (max-width: 540px) {
+  .d-payment-actions .d-btn {width: 100%}
+  .d-payment-actions {justify-content: center}
+  .d-receipt .d-row {gap: 8px; flex-wrap: wrap}
+}

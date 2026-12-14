@@ -1,0 +1,58 @@
+.sd {
+  width: min(92.6%, 1600px);
+  margin: auto;
+  padding: clamp(110px, 9vw, 155px) 0 6vw;
+  color: #202216;
+  text-align: start;
+}
+.sd-hero, .sd-block {
+  display: grid;
+  grid-template-columns: minmax(0, .87fr) minmax(0, 1fr);
+  gap: 5vw;
+}
+.sd-hero {align-items: center; margin-bottom: 6vw}
+.sd-photo {width: 100%; height: clamp(440px, 42vw, 710px); object-fit: cover; border-radius: 6px}
+.sd a {text-decoration: none; color: inherit; transition: color .2s, background .2s}
+.sd a:focus-visible {outline: 2px solid var(--olive); outline-offset: 5px}
+.sd a.sd-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--olive);
+  font-size: 15px;
+}
+.sd-index img {filter: brightness(.35)}
+.sd-index:hover {text-decoration: underline}
+html[lang] .sd :is(h1,h2) {color: inherit; margin: 0; font-size: clamp(32px,3.8vw,64px); text-wrap: balance}
+html[lang] .sd h1 {font-size: clamp(48px,6.6vw,112px); margin: 3vw 0 1.6vw}
+html[lang="en"] .sd :is(h1,h2) {font-family: var(--display); line-height: .99}
+html[lang="fa"] .sd :is(h1,h2) {line-height: 1.5; font-weight: 450; font-size: clamp(25px,2.7vw,46px)}
+html[lang="fa"] .sd h1 {font-size: clamp(34px,4.4vw,76px)}
+.sd p, .sd li {font-size: clamp(16px,1.22vw,21px); line-height: 1.85; color: #515247; margin: 0}
+.sd p {max-width: 46ch}
+.sd a.sd-cta {
+  display: inline-flex; gap: 26px; align-items: center;
+  background: var(--olive); color: white; padding: 16px 23px;
+  border-radius: 40px; margin-top: 32px; font-size: 16px;
+}
+.sd a.sd-cta:hover {background: #222515}
+[dir="rtl"] .sd svg {transform: scaleX(-1)}
+.sd-block {border-top: 1px solid #c9c8b9; padding: 4vw 0}
+.sd-block :is(ul,ol) {list-style: none; margin: 0; padding: 0}
+.sd-block li, .sd-block a {display: flex; align-items: baseline; gap: 24px; padding: 19px 0}
+.sd-block :is(li,a):first-child {padding-top: 0}
+.sd-block :is(li,a) + :is(li,a) {border-top: 1px solid #e1e0d7}
+.sd-block li span {color: var(--olive); font-size: 14px}
+.sd-block ul li::before {content: ""; flex: 0 0 8px; height: 8px; background: var(--olive); transform: rotate(45deg)}
+.sd-block a {font-size: clamp(19px,1.8vw,30px); justify-content: space-between; align-items: center; line-height: 1.6}
+.sd-block a:hover {color: var(--olive); background: #f7f7f1}
+@media (max-width:760px) {
+  .sd {width: 89%}
+  .sd-hero, .sd-block {grid-template-columns: 1fr; gap: 26px}
+  .sd-photo {height: 82vw}
+  html[lang] .sd h1 {margin: 22px 0 16px}
+  .sd-block {padding: 32px 0}
+  .sd-block li {gap: 16px}
+}
+.sd a.sd-index {white-space: nowrap; width: max-content}
+.sd-index img {width: 17px; height: 17px; flex: none}

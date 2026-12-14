@@ -2,7 +2,7 @@ import "../css/header.css";
 
 const links = [
   ["home", "Home", "خانه"],
-  ["about", "Studio", "درباره ما"],
+  ["about", "About", "درباره ما"],
   ["service", "Services", "خدمات"],
   ["project", "Projects", "پروژه‌ها"],
   ["blog", "Journal", "مجله"],
@@ -21,7 +21,7 @@ export function header(route, fa = false) {
   };
   const moreActive = extras.some(([path]) => path === current);
   return `
-    <a class="asma-brand" href="#/home-one" dir="ltr" aria-label="${t("ASMA home", "خانه اسما")}">
+    <a class="asma-brand" href="#/home" dir="ltr" aria-label="${t("ASMA home", "خانه اسما")}">
       <svg viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <path d="M2 38V17a16 16 0 0 1 32 0v21H2Z"/>
         <path d="M9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/>
