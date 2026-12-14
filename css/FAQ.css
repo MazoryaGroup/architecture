@@ -1,0 +1,22 @@
+[data-page="faq"] .faq-item-top {
+  cursor: pointer;
+}
+[data-page="faq"] .faq-item-top:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+[data-page="faq"] .faq-item-icon-wrapper {
+  flex-shrink: 0;
+}
+[data-page="faq"] .faq-item-top[aria-expanded="true"] .plus-icon,
+[data-page="faq"] .faq-item-text[hidden] {
+  display: none;
+}
+[data-page="faq"] :is(.faq-v4-top-question, .faq-para) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-page="faq"] .page-error {
+  padding: 130px 6vw 64px;
+  text-align: center;
+}

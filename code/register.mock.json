@@ -1,0 +1,20 @@
+{
+  "fa": {
+    "title": "ساخت حساب کاربری",
+    "intro": "پروژه‌ها و ایده‌های طراحی خود را یک‌جا نگه دارید.",
+    "submit": "ثبت‌نام",
+    "prompt": "قبلاً ثبت‌نام کرده‌اید؟",
+    "link": "وارد شوید",
+    "forgot": "",
+    "result": "این فرم نمایشی است. حسابی ساخته نشد."
+  },
+  "en": {
+    "title": "Create an account",
+    "intro": "Keep your projects and design ideas in one place.",
+    "submit": "Create account",
+    "prompt": "Already have an account?",
+    "link": "Sign in",
+    "forgot": "",
+    "result": "Preview only. No account was created."
+  }
+}

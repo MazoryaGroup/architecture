@@ -1,0 +1,20 @@
+{
+  "fa": {
+    "title": "خوش برگشتید",
+    "intro": "برای دیدن پروژه‌ها و طرح‌های ذخیره‌شده وارد حساب خود شوید.",
+    "submit": "ورود به حساب",
+    "prompt": "حساب کاربری ندارید؟",
+    "link": "ثبت‌نام کنید",
+    "forgot": "رمز عبور را فراموش کرده‌اید؟",
+    "result": "این فرم نمایشی است. ورود به حساب انجام نشد."
+  },
+  "en": {
+    "title": "Welcome back",
+    "intro": "Sign in to view your projects and saved designs.",
+    "submit": "Sign in",
+    "prompt": "New to ASMA?",
+    "link": "Create an account",
+    "forgot": "Forgot password?",
+    "result": "Preview only. You have not been signed in."
+  }
+}

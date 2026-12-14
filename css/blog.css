@@ -1,0 +1,28 @@
+[data-page="blog-one"] .blog-v4-bottom > *,
+[data-page="blog-one"] .blog-v4-bottom-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-page="blog-one"] .blog-v4-card-top {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+[data-page="blog-one"] .blog-state {
+  text-align: center;
+  padding-block: 24px;
+}
+[data-page="blog-one"] .blog-state button {
+  margin-top: 16px;
+}
+[data-page="blog-one"] .blog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 32px;
+}
+[data-page="blog-one"] .blog-pagination a {
+  padding: 10px 12px;
+  color: var(--olive);
+  text-decoration: underline;
+}

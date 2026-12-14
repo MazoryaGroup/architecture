@@ -1,0 +1,679 @@
+.dash {
+  --forest: #48510a;
+  --hair: #e6e5dc;
+  --muted: #696b61;
+  --rail: 246px;
+  color: #23261c;
+  background: #f8f8f4;
+  min-height: 100vh;
+  font: 500 14px/1.6 var(--body);
+  letter-spacing: normal;
+}
+html[lang="fa"] .dash {
+  font-family: var(--persian);
+  line-height: 1.9;
+}
+.dash :is(a, button) {
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+}
+.dash button {
+  text-align: inherit;
+}
+.dash :focus-visible {
+  outline: 2px solid #939648;
+  outline-offset: 3px;
+}
+.dash :is(h1, h2, p) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+.dash h1 {
+  font: 600 clamp(34px, 3.2vw, 52px)/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+.dash h2 {
+  font: 600 30px/1.3 var(--display);
+}
+html[lang="fa"] .dash h1 {
+  font: 620 clamp(24px, 2.1vw, 34px)/1.6 var(--persian);
+}
+html[lang="fa"] .dash h2 {
+  font: 600 21px/1.65 var(--persian);
+}
+.dash small,
+.dash .d-demo {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dash .di {
+  flex: none;
+  vertical-align: middle;
+}
+[dir="rtl"] .dash .di-arrow {
+  transform: scaleX(-1);
+}
+.d-nav {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: white;
+  z-index: 10;
+  width: var(--rail);
+  padding: 0 18px 22px;
+  overflow: auto;
+  border-inline-end: 1px solid var(--hair);
+  scrollbar-width: thin;
+}
+.dash .d-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 85px;
+  font: 600 34px/1 var(--display);
+  letter-spacing: 0.055em;
+}
+.d-logo svg {
+  color: var(--forest);
+}
+.d-group {
+  padding: 16px 0;
+  border-top: 1px solid var(--hair);
+}
+.d-group small {
+  padding: 0 14px 8px;
+  font-weight: 650;
+}
+html[lang="en"] .d-group small {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.d-nav a:not(.d-logo) {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 40px;
+  color: #494c40;
+}
+.d-nav a:not(.d-logo):hover,
+.dash .d-option:hover {
+  background: #f5f5ee;
+}
+.d-nav a[aria-current]:not(.d-logo) {
+  background: #eff1e4;
+  color: var(--forest);
+  font-weight: 700;
+}
+.d-main {
+  margin-inline-start: var(--rail);
+}
+.d-top,
+.d-heading,
+.d-line,
+.d-person,
+.d-file {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.d-top {
+  height: 76px;
+  padding: 0 4.3%;
+  border-bottom: 1px solid var(--hair);
+  background: white;
+}
+.d-top small,
+.d-avatar {
+  background: #eeeadd;
+  color: #585136;
+  border-radius: 20px;
+  padding: 3px 11px;
+}
+.d-top #language {
+  margin-inline-start: auto;
+  font-size: 14px;
+  min-height: 42px;
+}
+.d-bell {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  text-align: center !important;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+}
+.d-bell i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--forest);
+  border-radius: 50%;
+  top: 6px;
+  right: 7px;
+}
+.d-avatar {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  padding: 0;
+  background: #dbdec4;
+  font-weight: 700;
+}
+.d-body {
+  max-width: 1450px;
+  margin: auto;
+  padding: 36px 4.3%;
+}
+.d-heading,
+.d-line {
+  justify-content: space-between;
+}
+.d-heading {
+  margin-bottom: 28px;
+}
+.dash :is(.d-btn, .d-text, .d-upload) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dash .d-btn {
+  background: var(--forest);
+  color: white;
+  padding: 11px 20px;
+  min-height: 46px;
+  border-radius: 8px;
+}
+.dash .d-btn:hover {
+  background: #313808;
+}
+.dash .d-text {
+  color: var(--forest);
+  font-size: 13px;
+}
+.dash .d-text:hover {
+  text-decoration: underline;
+}
+.d-new .di-arrow,
+.d-menu,
+.d-shade {
+  display: none;
+}
+.d-feature {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr;
+  gap: 22px;
+}
+.dash .d-project,
+.d-studio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #423d30;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 335px;
+  padding: 30px;
+  text-align: start;
+}
+.dash .d-project > img,
+.d-studio > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.5s;
+}
+.d-project:hover > img,
+.d-card:hover .d-cover img {
+  transform: scale(1.025);
+}
+.d-project:before,
+.d-studio:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 27%, #161a11de);
+}
+.d-tag {
+  position: absolute;
+  inset-inline-start: 24px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fffffff5;
+  color: var(--forest);
+  padding: 6px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+.d-tag:before {
+  content: "";
+  background: var(--forest);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.d-project-name {
+  font: 600 38px/1.4 var(--display);
+}
+html[lang="fa"] .d-project-name {
+  font: 600 26px/1.9 var(--persian);
+}
+.d-project .d-line {
+  width: 100%;
+  font-size: 13px;
+}
+.d-sidecards {
+  display: grid;
+  gap: 18px;
+}
+.d-balance,
+.d-advisor,
+.dash .d-box,
+.d-modal {
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--hair);
+  background: white;
+}
+.d-balance {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--forest);
+  color: white;
+  border: none;
+}
+.d-balance:after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -45px;
+  top: 0;
+  width: 154px;
+  height: 230px;
+  border-radius: 100px 100px 0 0;
+  background: repeating-radial-gradient(
+    ellipse at 50% 70%,
+    transparent 0 8px,
+    #fdf7cd30 9px,
+    transparent 10px
+  );
+  z-index: -1;
+}
+.d-balance b {
+  font: 600 40px/1.3 var(--display);
+}
+.d-balance progress {
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 8px;
+  display: block;
+  margin: 9px 0 19px;
+  appearance: none;
+  background: #ffffff40;
+  overflow: hidden;
+}
+.d-balance progress::-webkit-progress-bar {
+  background: transparent;
+}
+.d-balance progress::-webkit-progress-value {
+  background: #efe5ba;
+}
+.d-balance progress::-moz-progress-bar {
+  background: #efe5ba;
+}
+.d-balance .d-text {
+  color: white;
+}
+.d-advisor {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.d-person img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.d-sub {
+  margin-top: 32px;
+  margin-bottom: 18px;
+}
+.d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.d-card,
+.dash .d-option {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--hair);
+}
+.dash .d-cover {
+  width: 100%;
+  display: block;
+  padding-bottom: 16px;
+}
+.d-cover img,
+.d-option img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 14px;
+  transition: transform 0.4s;
+}
+.d-cover strong,
+.d-cover small {
+  display: block;
+  padding-inline: 18px;
+}
+.d-cover strong {
+  font-size: 16px;
+  margin-bottom: 3px;
+}
+.dash .d-like,
+.dash .d-close {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  background: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+.d-like[aria-pressed="true"] svg {
+  fill: var(--forest);
+  color: var(--forest);
+}
+.dash .d-demo {
+  margin-top: 30px;
+}
+.d-grid .d-project {
+  min-height: 285px;
+  padding: 20px;
+}
+.d-grid .d-project-name {
+  font-size: 26px;
+}
+.d-modal {
+  width: min(92vw, 570px);
+  margin: auto;
+  color: inherit;
+  max-height: 90dvh;
+}
+.d-modal::backdrop {
+  background: #14170799;
+}
+.d-modal h2 {
+  padding-inline-end: 32px;
+}
+.d-modal > img {
+  width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.dash :is(.d-box, .d-modal, .d-studio) p {
+  margin-block: 16px;
+}
+.d-studio {
+  min-height: 370px;
+  background: black;
+}
+.d-studio:before {
+  background: linear-gradient(#0002, #151608d9);
+}
+.d-studio > div {
+  max-width: 480px;
+}
+.d-studio .d-btn {
+  background: white;
+  color: var(--forest);
+}
+.dash .d-option {
+  padding-bottom: 14px;
+  text-align: center;
+}
+.dash .d-option[aria-pressed="true"] {
+  outline: 3px solid var(--forest);
+  outline-offset: 2px;
+}
+.d-box h2 {
+  margin-bottom: 22px;
+}
+.d-upload,
+.d-file {
+  border: 1px dashed var(--sand);
+  padding: 16px;
+  border-radius: 10px;
+  position: relative;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.d-upload input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.d-upload:focus-within {
+  outline: 2px solid var(--forest);
+}
+.d-file {
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 0;
+  flex-wrap: wrap;
+}
+.d-file a {
+  margin-inline-start: auto;
+  color: var(--forest);
+}
+.dash :is(select, textarea, input[type="date"]) {
+  display: block;
+  border: 1px solid #c9caba;
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 16px;
+  margin: 12px 0;
+}
+.dash textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+}
+.d-thread p {
+  padding: 13px 18px;
+  background: #f3f3ec;
+  width: fit-content;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.d-thread p + p {
+  margin-inline-start: auto;
+  background: #e8ebd9;
+}
+.d-compare {
+  position: relative;
+  --pos: 50%;
+  height: min(56vh, 480px);
+  overflow: hidden;
+  border-radius: 12px;
+}
+.d-compare img,
+.d-compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.d-compare img:nth-child(2) {
+  clip-path: inset(0 0 0 var(--pos));
+}
+.d-compare span {
+  position: absolute;
+  left: var(--pos);
+  height: 100%;
+  border-left: 3px solid white;
+}
+.d-compare span:before {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: black;
+  border-radius: 50%;
+  padding: 10px;
+}
+.d-compare input {
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+.d-compare:focus-within {
+  outline: 2px solid var(--forest);
+}
+.d-pano {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 48vh, 580px);
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+.d-empty {
+  padding: 30px;
+  background: white;
+}
+@media (max-width: 1120px) {
+  .dash {
+    --rail: 212px;
+  }
+  .d-feature {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .d-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash .d-project {
+    padding: 20px;
+  }
+}
+@media (max-width: 920px) {
+  .d-main {
+    margin: 0;
+  }
+  .d-nav {
+    display: none;
+    width: min(280px, 85vw);
+  }
+  .d-menu,
+  .dash.open .d-nav {
+    display: block;
+  }
+  .dash.open .d-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    background: #17180977;
+  }
+  .d-top {
+    height: 64px;
+    gap: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .d-feature,
+  .d-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .d-top small,
+  .d-avatar {
+    display: none;
+  }
+  .d-top strong {
+    font-size: 13px;
+  }
+  .d-body {
+    padding: 24px 4%;
+  }
+  .d-heading,
+  .d-line {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .d-heading {
+    margin-bottom: 18px;
+  }
+  .dash .d-new {
+    padding: 9px 12px;
+    min-height: 40px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .dash .d-project {
+    min-height: 250px;
+  }
+  .d-balance,
+  .d-advisor,
+  .dash .d-box {
+    padding: 18px;
+  }
+  .d-sidecards {
+    gap: 12px;
+  }
+  .d-advisor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .d-studio {
+    padding: 20px;
+  }
+  .d-line select {
+    flex: 1;
+    width: 45%;
+    font-size: 13px;
+  }
+  .d-file {
+    padding: 10px 0;
+  }
+}

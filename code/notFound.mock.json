@@ -1,0 +1,12 @@
+{
+  "en": {
+    "title": "Oops! page not found",
+    "description": "Oops! it could be you or us, there is no page here. It might have been moved or deleted.",
+    "button": "Go to home page"
+  },
+  "fa": {
+    "title": "صفحه پیدا نشد",
+    "description": "ممکن است صفحه‌ای که دنبالش هستید جابه‌جا یا حذف شده باشد.",
+    "button": "بازگشت به صفحه اصلی"
+  }
+}

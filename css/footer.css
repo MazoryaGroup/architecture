@@ -1,0 +1,138 @@
+.asma-footer {
+  background: var(--olive, #48510a);
+  color: #fff;
+  padding-inline: 5vw;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.asma-footer a {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.22s,
+    color 0.22s;
+}
+.asma-footer a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.af-grid,
+.af-copy {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.af-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 7vw;
+  align-items: center;
+  padding-block: clamp(44px, 6vw, 100px);
+}
+.af-brand {
+  gap: 12px;
+  font: 600 42px/1 var(--display);
+  letter-spacing: 0.07em;
+}
+.af-intro p {
+  margin: 24px 0 30px;
+  max-width: 26ch;
+  font: 500 clamp(28px, 2.5vw, 42px)/1.14 var(--display);
+  text-wrap: balance;
+  color: inherit;
+}
+[dir="rtl"] .af-intro p {
+  font: 450 clamp(21px, 1.85vw, 31px)/1.75 var(--persian);
+  max-width: 32ch;
+}
+.asma-footer .af-cta {
+  background: white;
+  color: var(--olive);
+  gap: 24px;
+  padding: 11px 20px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.asma-footer .af-cta:hover {
+  background: black;
+  color: white;
+}
+[dir="rtl"] .af-cta svg {
+  transform: scaleX(-1);
+}
+.af-info {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 4vw;
+}
+.af-info dt {
+  font: 600 27px/1.35 var(--display);
+  margin-bottom: 10px;
+}
+[dir="rtl"] .af-info dt {
+  font: 550 19px/1.6 var(--persian);
+}
+.af-info dd {
+  margin: 0;
+  max-width: 26ch;
+  color: #ffffffdf;
+  overflow-wrap: anywhere;
+}
+.af-info a[dir="ltr"] {
+  font-family: var(--body);
+}
+.af-info a[dir="ltr"]:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.af-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.af-social a {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  justify-content: center;
+}
+.af-social img {
+  width: 19px;
+  height: 19px;
+  filter: brightness(0) invert(1);
+}
+.af-social a:hover {
+  background: white;
+}
+.af-social a:hover img {
+  filter: brightness(0);
+}
+.af-copy {
+  border-top: 1px solid var(--sand);
+  padding-block: 22px;
+  font: 500 13px/1.6 var(--body);
+}
+@media (max-width: 940px) {
+  .af-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+  .af-intro p {
+    max-width: 36ch;
+  }
+}
+@media (max-width: 540px) {
+  .af-info {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .af-info dt {
+    margin-bottom: 4px;
+  }
+  .af-copy {
+    text-align: center;
+  }
+}

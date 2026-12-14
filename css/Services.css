@@ -1,0 +1,61 @@
+/* Shared section layouts are in layout.css. */
+[data-page="service-one"] .service-v6-box {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+[data-page="service-one"] .service-v6-box:first-child {
+  opacity: 1;
+}
+[data-page="service-one"] .service-wrapper:is(:focus-visible, :hover) {
+  opacity: 1;
+}
+[data-page="service-one"] .service-three-counter-wrapper [dir="ltr"] {
+  unicode-bidi: isolate;
+}
+[data-page="service-one"] .service-v6-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-page="service-one"] .service-v5-card > *,
+[data-page="service-one"] .service-title-wrapper {
+  min-width: 0;
+}
+@media (max-width: 479px) {
+  [data-page="service-one"] .feature-v2-bottom-list > .vflex {
+    display: contents;
+  }
+  [data-page="service-one"] .feature-v2-list-item.second-item {
+    order: 2;
+  }
+  [data-page="service-one"] .feature-v2-list-item.third-item {
+    order: 3;
+  }
+  [data-page="service-one"] .feature-v2-bottom-list > .vflex:last-child > .third-item {
+    order: 4;
+  }
+}
+[data-page="service-one"]
+  .service-v6-bottom-wrapper:has(
+    .service-wrapper:nth-child(2):is(:hover, :focus-visible)
+  )
+  .service-v6-box:nth-child(2) {
+  opacity: 1;
+  z-index: 1;
+}
+[data-page="service-one"]
+  .service-v6-bottom-wrapper:has(
+    .service-wrapper:nth-child(3):is(:hover, :focus-visible)
+  )
+  .service-v6-box:nth-child(3) {
+  opacity: 1;
+  z-index: 1;
+}
+[data-page="service-one"]
+  .service-v6-bottom-wrapper:has(
+    .service-wrapper:nth-child(4):is(:hover, :focus-visible)
+  )
+  .service-v6-box:nth-child(4) {
+  opacity: 1;
+  z-index: 1;
+}

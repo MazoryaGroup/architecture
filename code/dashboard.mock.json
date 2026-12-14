@@ -1,0 +1,110 @@
+{
+  "user": ["Nika", "نیکا"],
+  "architect": ["Ryan Cooper", "رایان کوپر"],
+  "credits": 18,
+  "quota": 30,
+  "projects": [
+    {
+      "name": ["Hillside Villa", "ویلای دامنه"],
+      "image": "home-hero-image-p-1080",
+      "stage": 2,
+      "size": 280
+    },
+    {
+      "name": ["Garden Apartment", "آپارتمان باغ"],
+      "image": "living-area-p-500",
+      "stage": 1,
+      "size": 115
+    },
+    {
+      "name": ["Stone House", "خانه سنگی"],
+      "image": "thumbnail-image-five-p-500",
+      "stage": 3,
+      "size": 195
+    }
+  ],
+  "designs": [
+    {
+      "name": ["Warm minimalism", "مینیمال گرم"],
+      "image": "about-three-hero-image-4-p-800",
+      "room": 0,
+      "style": 0
+    },
+    {
+      "name": ["Oak kitchen", "آشپزخانه بلوط"],
+      "image": "service-three-hover-image-1-p-500",
+      "room": 1,
+      "style": 1
+    },
+    {
+      "name": ["Sculpted light", "بازی نور و سنگ"],
+      "image": "thumbnail-image-five-p-500",
+      "room": 2,
+      "style": 2
+    },
+    {
+      "name": ["Sunlit lounge", "نشیمن آفتاب‌گیر"],
+      "image": "living-area-p-500",
+      "room": 0,
+      "style": 1
+    },
+    {
+      "name": ["Quiet retreat", "خلوت آرام"],
+      "image": "about-three-hero-image-6-p-500",
+      "room": 0,
+      "style": 2
+    },
+    {
+      "name": ["Courtyard villa", "ویلای حیاط‌دار"],
+      "image": "home-hero-image-p-1080",
+      "room": 2,
+      "style": 0
+    }
+  ],
+  "rooms": [
+    ["Living room", "نشیمن"],
+    ["Kitchen", "آشپزخانه"],
+    ["Exterior", "نمای بیرونی"]
+  ],
+  "styles": [
+    ["Minimal", "مینیمال"],
+    ["Contemporary", "معاصر"],
+    ["Organic", "ارگانیک"]
+  ],
+  "stages": [
+    ["Brief", "نیازسنجی"],
+    ["Concept", "طرح اولیه"],
+    ["Design review", "بررسی طرح"],
+    ["Delivered", "تحویل نهایی"]
+  ],
+  "plans": [
+    {
+      "name": ["Essential", "پایه"],
+      "credits": 10,
+      "monthly": 9,
+      "yearly": 90
+    },
+    {
+      "name": ["Studio", "استودیو"],
+      "credits": 30,
+      "monthly": 19,
+      "yearly": 190
+    },
+    { "name": ["Pro", "حرفه‌ای"], "credits": 80, "monthly": 39, "yearly": 390 }
+  ],
+  "nav": {
+    "overview": ["Overview", "داشبورد"],
+    "projects": ["My projects", "پروژه‌های من"],
+    "designs": ["Design history", "تاریخچه طرح‌ها"],
+    "favorites": ["Favorites", "علاقه‌مندی‌ها"],
+    "files": ["Files", "فایل‌ها"],
+    "messages": ["Messages", "پیام‌ها"],
+    "studio": ["AI Studio", "استودیوی طراحی"],
+    "questionnaire": ["Design brief", "پرسش‌نامه طراحی"],
+    "results": ["AI results", "نتایج طراحی"],
+    "comparison": ["Compare designs", "مقایسه طرح‌ها"],
+    "tour": ["360° tour", "تور مجازی ۳۶۰ درجه"],
+    "consultation": ["Book consultation", "رزرو مشاوره"],
+    "pricing": ["Plans & credits", "تعرفه و اشتراک"]
+  }
+}

@@ -1,0 +1,4 @@
+.auth-register {
+  --auth-image: url("/images/service-three-image-v1-p-1080.webp");
+  --auth-position: 50% 55%;
+}

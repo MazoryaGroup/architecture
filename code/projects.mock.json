@@ -1,0 +1,120 @@
+{
+  "fa": {
+    "title": "فضاهایی طراحی می‌کنیم که",
+    "middle": "زیبایی و کارایی را",
+    "last": "با سلیقه‌ی شما پیوند می‌دهند",
+    "description": "با توجه به نیازها و سلیقه‌ی شما، فضایی می‌سازیم که در آن راحتی، نوآوری و زیبایی در کنار هم به زندگی روزمره‌تان کیفیت می‌بخشند.",
+    "label": "کارهای ما",
+    "heading": "فضاهایی که",
+    "accent": "الهام می‌بخشند",
+    "closing": "و فراتر از ظاهرشان اثر می‌گذارند",
+    "projectLabel": "پروژه‌ها",
+    "projects": [
+      {
+        "slug": "coastal-luxury-lifestyle",
+        "title": "زندگی لوکس ساحلی",
+        "description": "خانه‌ای آفتاب‌گیر در کنار دریا با زیبایی ساده و بی‌تکلف",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-two.webp",
+        "srcset": "/images/thumbnail-image-two-p-500.webp 500w, /images/thumbnail-image-two-p-800.webp 800w, /images/thumbnail-image-two-p-1080.webp 1080w, /images/thumbnail-image-two-p-1600.webp 1600w, /images/thumbnail-image-two.webp 2313w"
+      },
+      {
+        "slug": "ocean-crest-living",
+        "title": "خانه‌ی اوشن کرست",
+        "description": "طراحی داخلی ظریف رو به چشم‌انداز دریا",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/modern-minimalist-living-room-wjzay.webp",
+        "srcset": "/images/modern-minimalist-living-room-wjzay-p-500.webp 500w, /images/modern-minimalist-living-room-wjzay-p-800.webp 800w, /images/modern-minimalist-living-room-wjzay-p-1080.webp 1080w, /images/modern-minimalist-living-room-wjzay-p-1600.webp 1600w, /images/modern-minimalist-living-room-wjzay-p-2000.webp 2000w, /images/modern-minimalist-living-room-wjzay.webp 2298w"
+      },
+      {
+        "slug": "azure-bay-residence",
+        "title": "اقامتگاه آزور بی",
+        "description": "آرامش ساحل در خانه‌ای مدرن",
+        "src": "/images/minimalist-interior-design-91jyv.avif"
+      },
+      {
+        "slug": "the-art-of-living",
+        "title": "هنر زندگی",
+        "description": "خانه‌ای دنج با تلفیقی از راحتی و ظرافت",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/modern-minimalist-interior-dkkzl-2-.webp",
+        "srcset": "/images/modern-minimalist-interior-dkkzl-20-2-p-500.webp 500w, /images/modern-minimalist-interior-dkkzl-20-2-p-800.webp 800w, /images/modern-minimalist-interior-dkkzl-20-2-p-1080.webp 1080w, /images/modern-minimalist-interior-dkkzl-2-.webp 1365w"
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "هارمونی",
+        "description": "تعادل میان زیبایی و آسایش",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-six.webp",
+        "srcset": "/images/thumbnail-image-six-p-500.webp 500w, /images/thumbnail-image-six-p-800.webp 800w, /images/thumbnail-image-six-p-1080.webp 1080w, /images/thumbnail-image-six-p-1600.webp 1600w, /images/thumbnail-image-six-p-2000.webp 2000w, /images/thumbnail-image-six.webp 2313w"
+      },
+      {
+        "slug": "vistara-spaces",
+        "title": "ویستارا",
+        "description": "از ایده تا طراحی فضایی برای زندگی",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-five.webp",
+        "srcset": "/images/thumbnail-image-five-p-500.webp 500w, /images/thumbnail-image-five-p-800.webp 800w, /images/thumbnail-image-five-p-1080.webp 1080w, /images/thumbnail-image-five-p-1600.webp 1600w, /images/thumbnail-image-five-p-2000.webp 2000w, /images/thumbnail-image-five.webp 2313w"
+      }
+    ]
+  },
+  "en": {
+    "title": "Crafting interiors that",
+    "middle": "combine elegance,",
+    "last": "functionality, and personal expression",
+    "description": "Transforming spaces into personalized, stylish, and functional interiors that combine comfort, innovation, and elegance, creating environments that elevate your lifestyle.",
+    "label": "Our work",
+    "heading": "Designed spaces that",
+    "accent": "inspire",
+    "closing": "beyond appearance alone",
+    "projectLabel": "Project",
+    "projects": [
+      {
+        "slug": "coastal-luxury-lifestyle",
+        "title": "Coastal luxury lifestyle",
+        "description": "Sun-drenched seaside living with effortless elegance",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-two.webp",
+        "srcset": "/images/thumbnail-image-two-p-500.webp 500w, /images/thumbnail-image-two-p-800.webp 800w, /images/thumbnail-image-two-p-1080.webp 1080w, /images/thumbnail-image-two-p-1600.webp 1600w, /images/thumbnail-image-two.webp 2313w"
+      },
+      {
+        "slug": "ocean-crest-living",
+        "title": "Ocean crest living",
+        "description": "Where ocean views meet sophisticated interior design",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/modern-minimalist-living-room-wjzay.webp",
+        "srcset": "/images/modern-minimalist-living-room-wjzay-p-500.webp 500w, /images/modern-minimalist-living-room-wjzay-p-800.webp 800w, /images/modern-minimalist-living-room-wjzay-p-1080.webp 1080w, /images/modern-minimalist-living-room-wjzay-p-1600.webp 1600w, /images/modern-minimalist-living-room-wjzay-p-2000.webp 2000w, /images/modern-minimalist-living-room-wjzay.webp 2298w"
+      },
+      {
+        "slug": "azure-bay-residence",
+        "title": "Azure bay residence",
+        "description": "Coastal elegance designed for serene modern living",
+        "src": "/images/minimalist-interior-design-91jyv.avif"
+      },
+      {
+        "slug": "the-art-of-living",
+        "title": "The art of living",
+        "description": "A refined sanctuary of comfort and elegance",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/modern-minimalist-interior-dkkzl-2-.webp",
+        "srcset": "/images/modern-minimalist-interior-dkkzl-20-2-p-500.webp 500w, /images/modern-minimalist-interior-dkkzl-20-2-p-800.webp 800w, /images/modern-minimalist-interior-dkkzl-20-2-p-1080.webp 1080w, /images/modern-minimalist-interior-dkkzl-2-.webp 1365w"
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "Harmony interiors",
+        "description": "Creating balanced spaces with elegance and comfort",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-six.webp",
+        "srcset": "/images/thumbnail-image-six-p-500.webp 500w, /images/thumbnail-image-six-p-800.webp 800w, /images/thumbnail-image-six-p-1080.webp 1080w, /images/thumbnail-image-six-p-1600.webp 1600w, /images/thumbnail-image-six-p-2000.webp 2000w, /images/thumbnail-image-six.webp 2313w"
+      },
+      {
+        "slug": "vistara-spaces",
+        "title": "Vistara spaces",
+        "description": "Where vision meets beautifully crafted living spaces",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "src": "/images/thumbnail-image-five.webp",
+        "srcset": "/images/thumbnail-image-five-p-500.webp 500w, /images/thumbnail-image-five-p-800.webp 800w, /images/thumbnail-image-five-p-1080.webp 1080w, /images/thumbnail-image-five-p-1600.webp 1600w, /images/thumbnail-image-five-p-2000.webp 2000w, /images/thumbnail-image-five.webp 2313w"
+      }
+    ]
+  }
+}

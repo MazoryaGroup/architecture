@@ -1,0 +1,15 @@
+[data-page="404"] .error-icon {
+  width: 100%;
+}
+[data-page="404"] .error-icon img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+[data-page="404"] .utility-page-content .button-v1:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 4px;
+}
+[data-page="404"] .error-text {
+  overflow-wrap: anywhere;
+}

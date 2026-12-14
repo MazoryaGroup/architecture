@@ -1,0 +1,21 @@
+[data-page^="blog-post/"]
+  :is(
+    .more-details-wrapper,
+    .more-details-right,
+    .more-details-image-one,
+    .collection-item
+  ) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-page^="blog-post/"] .blog-v3-bottom a:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+html[lang="fa"] [data-page^="blog-post/"] .ui-richtext :is(p, li) {
+  line-height: 2;
+}
+[data-page^="blog-post/"] .page-error {
+  padding: 130px 6vw 64px;
+  text-align: center;
+}

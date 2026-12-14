@@ -1,0 +1,180 @@
+{
+  "en": {
+    "label": "Blog",
+    "title": "Reach out for expert advice",
+    "button": "Design your space",
+    "postsLabel": "Blog posts",
+    "postsTitle": "Stay updated with our latest posts",
+    "posts": [
+      {
+        "slug": "how-modern-interior-design-balance-aesthetics",
+        "title": "How modern interior design balance aesthetics",
+        "author": "Marie K. Hall",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v1-1-.webp",
+        "author_image": "/images/woman-in-red-outfit-bdn7t.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+      },
+      {
+        "slug": "trending-and-innovation-in-interior-design",
+        "title": "Trending and innovation in interior design",
+        "author": "Jason Miller",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v2-1-.webp",
+        "author_image": "/images/profile-image-three-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+      },
+      {
+        "slug": "transforming-spaces-into-experiences",
+        "title": "Transforming spaces into experiences",
+        "author": "Jessica R. Medina",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v3.webp",
+        "author_image": "/images/qmryydvlprzvifriokbszkokxmwqmdathrtgsbro2c6mbo-1-3-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+      },
+      {
+        "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+        "title": "Turning spaces into inspiring lifestyle experiences",
+        "author": "Richard A. Woods",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v4.webp",
+        "author_image": "/images/contemplative-portrait-in-green-pv02b.webp",
+        "sizes": "(max-width: 767px) 100vw, 518px",
+        "srcset": "/images/contemplative-portrait-in-green-pv02b-p-500.webp 500w, /images/contemplative-portrait-in-green-pv02b.webp 518w"
+      },
+      {
+        "slug": "delivering-spaces-that-inspire-comfort-style-and-functionality",
+        "title": "Delivering spaces that inspire comfort, style, and functionality",
+        "author": "Mary M. Gardner",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v5.webp",
+        "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v5-p-500.webp 500w, /images/blog-thumbnail-image-v5-p-800.webp 800w, /images/blog-thumbnail-image-v5-p-1080.webp 1080w, /images/blog-thumbnail-image-v5.webp 1436w"
+      },
+      {
+        "slug": "redefining-interiors-through-thoughtful-inspiring-design",
+        "title": "Redefining interiors through thoughtful, inspiring design",
+        "author": "Tiffany A. Irwin",
+        "date": "May 13, 2026",
+        "image": "/images/thumbnail-image-two-5-.webp",
+        "author_image": "/images/portrait-image.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/thumbnail-20image-20two-20-5-p-500.webp 500w, /images/thumbnail-20image-20two-20-5-p-800.webp 800w, /images/thumbnail-20image-20two-20-5-p-1080.webp 1080w, /images/thumbnail-image-two-5-.webp 1438w"
+      },
+      {
+        "slug": "designing-interiors-that-reflect-comfort-and-elegance",
+        "title": "Designing interiors that reflect comfort and elegance",
+        "author": "David Turner",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v7.webp",
+        "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v7-p-500.webp 500w, /images/blog-thumbnail-image-v7-p-800.webp 800w, /images/blog-thumbnail-image-v7-p-1080.webp 1080w, /images/blog-thumbnail-image-v7.webp 1438w"
+      },
+      {
+        "slug": "building-immersive-spaces-that-inspire-connection",
+        "title": "Building immersive spaces that inspire connection",
+        "author": "Ryan Cooper",
+        "date": "May 13, 2026",
+        "image": "/images/blog-thumbnail-image-v8.webp",
+        "author_image": "/images/profile-image-nine.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v8-p-500.webp 500w, /images/blog-thumbnail-image-v8-p-800.webp 800w, /images/blog-thumbnail-image-v8-p-1080.webp 1080w, /images/blog-thumbnail-image-v8.webp 1440w"
+      }
+    ]
+  },
+  "fa": {
+    "label": "مجله",
+    "title": "برای مشاوره تخصصی با ما در تماس باشید",
+    "button": "فضای خود را طراحی کنید",
+    "postsLabel": "مقالات مجله",
+    "postsTitle": "تازه‌ترین مقالات ما را بخوانید",
+    "posts": [
+      {
+        "slug": "how-modern-interior-design-balance-aesthetics",
+        "title": "طراحی داخلی مدرن چگونه میان زیبایی و کارایی تعادل برقرار می‌کند؟",
+        "author": "ماری کی. هال",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v1-1-.webp",
+        "author_image": "/images/woman-in-red-outfit-bdn7t.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+      },
+      {
+        "slug": "trending-and-innovation-in-interior-design",
+        "title": "تازه‌ترین گرایش‌ها و نوآوری‌های طراحی داخلی",
+        "author": "جیسون میلر",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v2-1-.webp",
+        "author_image": "/images/profile-image-three-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+      },
+      {
+        "slug": "transforming-spaces-into-experiences",
+        "title": "تبدیل فضا به تجربه",
+        "author": "جسیکا آر. مدینا",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v3.webp",
+        "author_image": "/images/qmryydvlprzvifriokbszkokxmwqmdathrtgsbro2c6mbo-1-3-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+      },
+      {
+        "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+        "title": "چطور فضای خانه به سبک زندگی ما الهام می‌دهد؟",
+        "author": "ریچارد ای. وودز",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v4.webp",
+        "author_image": "/images/contemplative-portrait-in-green-pv02b.webp",
+        "sizes": "(max-width: 767px) 100vw, 518px",
+        "srcset": "/images/contemplative-portrait-in-green-pv02b-p-500.webp 500w, /images/contemplative-portrait-in-green-pv02b.webp 518w"
+      },
+      {
+        "slug": "delivering-spaces-that-inspire-comfort-style-and-functionality",
+        "title": "طراحی فضاهایی راحت، زیبا و کاربردی",
+        "author": "مری ام. گاردنر",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v5.webp",
+        "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v5-p-500.webp 500w, /images/blog-thumbnail-image-v5-p-800.webp 800w, /images/blog-thumbnail-image-v5-p-1080.webp 1080w, /images/blog-thumbnail-image-v5.webp 1436w"
+      },
+      {
+        "slug": "redefining-interiors-through-thoughtful-inspiring-design",
+        "title": "نگاهی تازه به فضای داخلی با طراحی سنجیده و الهام‌بخش",
+        "author": "تیفانی ای. اروین",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/thumbnail-image-two-5-.webp",
+        "author_image": "/images/portrait-image.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/thumbnail-20image-20two-20-5-p-500.webp 500w, /images/thumbnail-20image-20two-20-5-p-800.webp 800w, /images/thumbnail-20image-20two-20-5-p-1080.webp 1080w, /images/thumbnail-image-two-5-.webp 1438w"
+      },
+      {
+        "slug": "designing-interiors-that-reflect-comfort-and-elegance",
+        "title": "طراحی داخلی با ترکیب آسایش و ظرافت",
+        "author": "دیوید ترنر",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v7.webp",
+        "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v7-p-500.webp 500w, /images/blog-thumbnail-image-v7-p-800.webp 800w, /images/blog-thumbnail-image-v7-p-1080.webp 1080w, /images/blog-thumbnail-image-v7.webp 1438w"
+      },
+      {
+        "slug": "building-immersive-spaces-that-inspire-connection",
+        "title": "طراحی فضاهایی که افراد را به هم نزدیک‌تر می‌کنند",
+        "author": "رایان کوپر",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": "/images/blog-thumbnail-image-v8.webp",
+        "author_image": "/images/profile-image-nine.webp",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+        "srcset": "/images/blog-thumbnail-image-v8-p-500.webp 500w, /images/blog-thumbnail-image-v8-p-800.webp 800w, /images/blog-thumbnail-image-v8-p-1080.webp 1080w, /images/blog-thumbnail-image-v8.webp 1440w"
+      }
+    ]
+  }
+}

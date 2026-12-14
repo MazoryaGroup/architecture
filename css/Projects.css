@@ -1,0 +1,15 @@
+/* Preserve the template's alternating card widths from layout.css. */
+[data-page="project"] .work-list-row > *,
+[data-page="project"] .work-list-v1-list-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+[data-page="project"] .work-list-row a:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 3px;
+}
+[data-page="project"] .work-list-row img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

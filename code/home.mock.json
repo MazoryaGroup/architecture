@@ -1,0 +1,336 @@
+{
+  "en": {
+    "stats": [
+      {
+        "title": "Years of experience",
+        "description": "Proven expertise backed by years of delivering high-quality interior design solutions with trust.",
+        "value": 25,
+        "suffix": "+"
+      },
+      {
+        "title": "Work completed",
+        "description": "Diverse interior projects completed with precision, creativity, and client satisfaction.",
+        "value": 1450,
+        "suffix": "+"
+      },
+      {
+        "title": "Satisfied client",
+        "description": "Building lasting relationships by delivering exceptional interior design experiences.",
+        "value": 98,
+        "suffix": "%"
+      }
+    ],
+    "services": [
+      {
+        "title": "Consultation",
+        "images": [
+          {
+            "src": "/images/home-one-service-image.webp",
+            "srcset": "/images/home-one-service-image-p-500.webp 500w, /images/home-one-service-image.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-one-service-image-two.webp",
+            "srcset": "/images/home-one-service-image-two-p-500.webp 500w, /images/home-one-service-image-two.webp 688w",
+            "sizes": "(max-width: 688px) 100vw, 688px"
+          }
+        ]
+      },
+      {
+        "title": "Interior",
+        "images": [
+          {
+            "src": "/images/home-one-sticky-image-v4.webp",
+            "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-1-service-image.webp",
+            "srcset": "/images/home-1-service-image-p-500.webp 500w, /images/home-1-service-image.webp 734w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 734px"
+          }
+        ]
+      },
+      {
+        "title": "3d rendering",
+        "images": [
+          {
+            "src": "/images/home-blog-image.webp",
+            "srcset": "/images/home-blog-image-p-500.webp 500w, /images/home-blog-image.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-one-service-image-4d1986.webp",
+            "srcset": "/images/home-one-service-image-p-500-33fc08.webp 500w, /images/home-one-service-image-4d1986.webp 646w",
+            "sizes": "(max-width: 646px) 100vw, 646px"
+          }
+        ]
+      },
+      {
+        "title": "Space planning",
+        "images": [
+          {
+            "src": "/images/home-one-sticky-image-v3.webp",
+            "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+          },
+          {
+            "src": "/images/project-image-v1.webp",
+            "srcset": "/images/project-image-v1-p-500.webp 500w, /images/project-image-v1.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          }
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "title": "Modern interior design",
+        "description": "We create thoughtfully designed interior spaces that blend functionality, comfort, and aesthetics, tailored to modern lifestyles while reflecting personal taste and enhancing everyday living experiences.",
+        "image": {
+          "src": "/images/service-faq-image.webp",
+          "srcset": "/images/service-faq-image-p-500.webp 500w, /images/service-faq-image.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      },
+      {
+        "title": "Custom interiors design",
+        "description": "We craft bespoke interior spaces that reflect your unique personality, combining premium materials, artistic vision, and practical design to transform any room into a personalized haven of timeless elegance.",
+        "image": {
+          "src": "/images/interior-design-v1.webp",
+          "srcset": "/images/interior-design-v1-p-500.webp 500w, /images/interior-design-v1.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      },
+      {
+        "title": "Turkey interior design",
+        "description": "We bring the warmth of Turkish design traditions into modern homes, merging rich textures, ornate details, and vibrant cultural influences to create spaces that feel both elegant and timeless yet deeply soulful.",
+        "image": {
+          "src": "/images/interior-design-v2.webp",
+          "srcset": "/images/interior-design-v2-p-500.webp 500w, /images/interior-design-v2.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      }
+    ],
+    "posts": [
+      {
+        "title": "How modern interior design balance aesthetics",
+        "date": "May 13, 2026",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v1-1-.webp",
+          "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "how-modern-interior-design-balance-aesthetics"
+      },
+      {
+        "title": "Trending and innovation in interior design",
+        "date": "May 13, 2026",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v2-1-.webp",
+          "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "trending-and-innovation-in-interior-design"
+      },
+      {
+        "title": "Transforming spaces into experiences",
+        "date": "May 13, 2026",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v3.webp",
+          "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "transforming-spaces-into-experiences"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/home-one-sticky-image-v1.webp",
+        "srcset": "/images/home-one-sticky-image-v1-p-500.webp 500w, /images/home-one-sticky-image-v1-p-800.webp 800w, /images/home-one-sticky-image-v1-p-1080.webp 1080w, /images/home-one-sticky-image-v1.webp 1246w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v2.webp",
+        "srcset": "/images/home-one-sticky-image-v2-p-500.webp 500w, /images/home-one-sticky-image-v2-p-800.webp 800w, /images/home-one-sticky-image-v2-p-1080.webp 1080w, /images/home-one-sticky-image-v2.webp 1245w",
+        "sizes": "100vw"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v4.webp",
+        "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v3.webp",
+        "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+      }
+    ]
+  },
+  "fa": {
+    "stats": [
+      {
+        "title": "سال تجربه",
+        "description": "سال‌ها تجربه در طراحی فضاهای متناسب با نیاز هر مشتری.",
+        "value": 25,
+        "suffix": "+"
+      },
+      {
+        "title": "پروژه تکمیل‌شده",
+        "description": "طراحی و اجرای فضاهای متنوع مسکونی و کاری.",
+        "value": 1450,
+        "suffix": "+"
+      },
+      {
+        "title": "رضایت مشتریان",
+        "description": "اعتماد مشتریان با توجه به جزئیات و همراهی در تمام مراحل شکل می‌گیرد.",
+        "value": 98,
+        "suffix": "%"
+      }
+    ],
+    "services": [
+      {
+        "title": "مشاوره",
+        "images": [
+          {
+            "src": "/images/home-one-service-image.webp",
+            "srcset": "/images/home-one-service-image-p-500.webp 500w, /images/home-one-service-image.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-one-service-image-two.webp",
+            "srcset": "/images/home-one-service-image-two-p-500.webp 500w, /images/home-one-service-image-two.webp 688w",
+            "sizes": "(max-width: 688px) 100vw, 688px"
+          }
+        ]
+      },
+      {
+        "title": "طراحی داخلی",
+        "images": [
+          {
+            "src": "/images/home-one-sticky-image-v4.webp",
+            "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-1-service-image.webp",
+            "srcset": "/images/home-1-service-image-p-500.webp 500w, /images/home-1-service-image.webp 734w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 734px"
+          }
+        ]
+      },
+      {
+        "title": "رندر سه‌بعدی",
+        "images": [
+          {
+            "src": "/images/home-blog-image.webp",
+            "srcset": "/images/home-blog-image-p-500.webp 500w, /images/home-blog-image.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          },
+          {
+            "src": "/images/home-one-service-image-4d1986.webp",
+            "srcset": "/images/home-one-service-image-p-500-33fc08.webp 500w, /images/home-one-service-image-4d1986.webp 646w",
+            "sizes": "(max-width: 646px) 100vw, 646px"
+          }
+        ]
+      },
+      {
+        "title": "طراحی چیدمان",
+        "images": [
+          {
+            "src": "/images/home-one-sticky-image-v3.webp",
+            "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+          },
+          {
+            "src": "/images/project-image-v1.webp",
+            "srcset": "/images/project-image-v1-p-500.webp 500w, /images/project-image-v1.webp 746w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+          }
+        ]
+      }
+    ],
+    "solutions": [
+      {
+        "title": "طراحی داخلی مدرن",
+        "description": "با ترکیب فرم‌های ساده، نور طبیعی و متریال متناسب، محیطی آرام برای زندگی می‌سازیم.",
+        "image": {
+          "src": "/images/service-faq-image.webp",
+          "srcset": "/images/service-faq-image-p-500.webp 500w, /images/service-faq-image.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      },
+      {
+        "title": "طراحی داخلی اختصاصی",
+        "description": "در هر پروژه، انتخاب رنگ، مبلمان و جزئیات را با سبک زندگی شما هماهنگ می‌کنیم.",
+        "image": {
+          "src": "/images/interior-design-v1.webp",
+          "srcset": "/images/interior-design-v1-p-500.webp 500w, /images/interior-design-v1.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      },
+      {
+        "title": "طراحی به سبک ترکی",
+        "description": "بافت‌های گرم و نقوش سنتی را در کنار عناصر معاصر به کار می‌بریم.",
+        "image": {
+          "src": "/images/interior-design-v2.webp",
+          "srcset": "/images/interior-design-v2-p-500.webp 500w, /images/interior-design-v2.webp 533w",
+          "sizes": "(max-width: 533px) 100vw, 533px"
+        }
+      }
+    ],
+    "posts": [
+      {
+        "title": "تعادل زیبایی و عملکرد در طراحی داخلی مدرن",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v1-1-.webp",
+          "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "how-modern-interior-design-balance-aesthetics"
+      },
+      {
+        "title": "روندها و نوآوری‌های طراحی داخلی",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v2-1-.webp",
+          "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "trending-and-innovation-in-interior-design"
+      },
+      {
+        "title": "تبدیل فضا به تجربه",
+        "date": "۱۳ مه ۲۰۲۶",
+        "image": {
+          "src": "/images/blog-thumbnail-image-v3.webp",
+          "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        "slug": "transforming-spaces-into-experiences"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/home-one-sticky-image-v1.webp",
+        "srcset": "/images/home-one-sticky-image-v1-p-500.webp 500w, /images/home-one-sticky-image-v1-p-800.webp 800w, /images/home-one-sticky-image-v1-p-1080.webp 1080w, /images/home-one-sticky-image-v1.webp 1246w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v2.webp",
+        "srcset": "/images/home-one-sticky-image-v2-p-500.webp 500w, /images/home-one-sticky-image-v2-p-800.webp 800w, /images/home-one-sticky-image-v2-p-1080.webp 1080w, /images/home-one-sticky-image-v2.webp 1245w",
+        "sizes": "100vw"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v4.webp",
+        "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+      },
+      {
+        "src": "/images/home-one-sticky-image-v3.webp",
+        "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+        "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+      }
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "en": {
+    "label": "Contact us",
+    "title": "Get in touch with us",
+    "start": "Design your space",
+    "call": "Call now",
+    "phone": "(888) 456-7890",
+    "tel": "8884567890",
+    "emailLabel": "Email",
+    "email": "info@example.com",
+    "find": "Find us",
+    "address": "123 Riverbend, California 94025, USA",
+    "formTitle": "Request info",
+    "description": "Tell us about your space, your goals and your budget. Our architecture team can help you plan the next steps.",
+    "name": "Your name*",
+    "phoneLabel": "Phone number*",
+    "emailField": "Email address*",
+    "message": "Message",
+    "submit": "Submit inquiry",
+    "types": [
+      {
+        "value": "",
+        "label": "Project type"
+      },
+      {
+        "value": "Residential",
+        "label": "Residential"
+      },
+      {
+        "value": "Office space",
+        "label": "Office space"
+      },
+      {
+        "value": "Retail store",
+        "label": "Retail store"
+      },
+      {
+        "value": "Other",
+        "label": "Other"
+      }
+    ],
+    "budgets": [
+      {
+        "value": "",
+        "label": "Budget range"
+      },
+      {
+        "value": "Under $5,000",
+        "label": "Under $5,000"
+      },
+      {
+        "value": "$5,000 – $15,000",
+        "label": "$5,000 – $15,000"
+      },
+      {
+        "value": "$15,000 – $30,000",
+        "label": "$15,000 – $30,000"
+      },
+      {
+        "value": "$30,000 – $50,000",
+        "label": "$30,000 – $50,000"
+      },
+      {
+        "value": "Above $50,000",
+        "label": "Above $50,000"
+      }
+    ]
+  },
+  "fa": {
+    "label": "تماس با ما",
+    "title": "با ما در ارتباط باشید",
+    "start": "فضای خود را طراحی کنید",
+    "call": "تماس تلفنی",
+    "phone": "(888) 456-7890",
+    "tel": "8884567890",
+    "emailLabel": "ایمیل",
+    "email": "info@example.com",
+    "find": "نشانی",
+    "address": "آمریکا، کالیفرنیا، ریوربند، پلاک ۱۲۳، کد پستی ۹۴۰۲۵",
+    "formTitle": "درخواست مشاوره",
+    "description": "از فضای موردنظرتان، نیازها و بودجه‌ی پروژه برایمان بنویسید تا تیم معماری ما برای شروع کار راهنمایی‌تان کند.",
+    "name": "نام و نام خانوادگی*",
+    "phoneLabel": "شماره تماس*",
+    "emailField": "آدرس ایمیل*",
+    "message": "پیام شما",
+    "submit": "ارسال درخواست",
+    "types": [
+      {
+        "value": "",
+        "label": "نوع پروژه"
+      },
+      {
+        "value": "Residential",
+        "label": "مسکونی"
+      },
+      {
+        "value": "Office space",
+        "label": "فضای اداری"
+      },
+      {
+        "value": "Retail store",
+        "label": "فروشگاه"
+      },
+      {
+        "value": "Other",
+        "label": "سایر"
+      }
+    ],
+    "budgets": [
+      {
+        "value": "",
+        "label": "محدوده بودجه"
+      },
+      {
+        "value": "Under $5,000",
+        "label": "کمتر از ۵٬۰۰۰ دلار"
+      },
+      {
+        "value": "$5,000 – $15,000",
+        "label": "۵٬۰۰۰ تا ۱۵٬۰۰۰ دلار"
+      },
+      {
+        "value": "$15,000 – $30,000",
+        "label": "۱۵٬۰۰۰ تا ۳۰٬۰۰۰ دلار"
+      },
+      {
+        "value": "$30,000 – $50,000",
+        "label": "۳۰٬۰۰۰ تا ۵۰٬۰۰۰ دلار"
+      },
+      {
+        "value": "Above $50,000",
+        "label": "بیشتر از ۵۰٬۰۰۰ دلار"
+      }
+    ]
+  }
+}

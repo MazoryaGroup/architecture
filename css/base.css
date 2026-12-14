@@ -1,0 +1,93 @@
+*,
+:before,
+:after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure {
+  margin: 0;
+}
+body {
+  overflow-x: clip;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+[role="button"],
+input[type="submit"] {
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+[hidden] {
+  display: none !important;
+}
+img {
+  vertical-align: middle;
+  border: 0;
+}
+.ui-inline-block {
+  display: inline-block;
+  max-width: 100%;
+}
+.ui-input,
+.ui-select {
+  display: block;
+  width: 100%;
+  border: 1px solid #ccc;
+  padding: 0.6rem;
+}
+.ui-container {
+  margin-inline: auto;
+}
+.ui-richtext:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.ui-background-video {
+  position: relative;
+  overflow: hidden;
+}
+.ui-background-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ui-slider,
+.ui-slider-mask {
+  position: relative;
+  overflow: hidden;
+}
+.ui-slide {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  height: 100%;
+}
+.ui-slider-mask {
+  height: 100%;
+}
+.ui-pagination-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}

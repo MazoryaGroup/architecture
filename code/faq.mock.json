@@ -1,0 +1,66 @@
+{
+  "en": {
+    "label": "FAQ",
+    "title": "Get in touch with us",
+    "button": "Design your space",
+    "heading": "Frequently asked questions about our consulting services",
+    "items": [
+      {
+        "question": "Do I need to hire an architect for my project?",
+        "answer": "We offer a full range of services including architectural design, interior planning, and project management — no need to hire separately. Our team handles everything from initial consultation through to final completion."
+      },
+      {
+        "question": "How long will it take to complete my design project?",
+        "answer": "Timelines vary by project size — a single room takes two to four weeks, while a full redesign may take several months. We provide a clear schedule and keep you informed at every stage."
+      },
+      {
+        "question": "Can you redesign or renovate existing spaces?",
+        "answer": "We specialize in transforming existing spaces into refreshed, functional interiors tailored to your lifestyle. Our team assesses your space and builds a plan to enhance both aesthetics and everyday functionality."
+      },
+      {
+        "question": "Do you source furniture and materials for projects?",
+        "answer": "We handle the entire sourcing process — selecting furniture, materials, and finishes that align with your vision and budget. Our trusted supplier network manages all deliveries and installations on your behalf."
+      },
+      {
+        "question": "What is your design process?",
+        "answer": "We begin with an in-depth consultation, then develop concepts and visual proposals refined by your feedback. Once approved, our team manages full execution and oversees every detail through to final handover."
+      },
+      {
+        "question": "How do you establish your design fees?",
+        "answer": "Our fees are based on project scope, size, and complexity — fully transparent with no hidden costs. We provide a clear, itemized quote after the initial consultation so you know exactly what to expect."
+      }
+    ]
+  },
+  "fa": {
+    "label": "سؤالات متداول",
+    "title": "با ما در ارتباط باشید",
+    "button": "فضای خود را طراحی کنید",
+    "heading": "پرسش‌های متداول درباره‌ی خدمات مشاوره",
+    "items": [
+      {
+        "question": "آیا باید برای پروژه‌ام جداگانه معمار استخدام کنم؟",
+        "answer": "خیر. تیم ما طراحی معماری، طراحی داخلی و مدیریت پروژه را از مشاوره‌ی اولیه تا تحویل نهایی بر عهده می‌گیرد."
+      },
+      {
+        "question": "طراحی پروژه‌ام چقدر زمان می‌برد؟",
+        "answer": "زمان طراحی به ابعاد پروژه بستگی دارد. طراحی یک اتاق معمولاً دو تا چهار هفته طول می‌کشد و بازطراحی کامل ممکن است چند ماه زمان ببرد. پیش از شروع، برنامه‌ی زمانی را به شما می‌دهیم و در هر مرحله از روند کار باخبرتان می‌کنیم."
+      },
+      {
+        "question": "آیا فضای فعلی من را بازطراحی یا بازسازی می‌کنید؟",
+        "answer": "بله. ابتدا فضای موجود را بررسی می‌کنیم و بر اساس سبک زندگی شما طرحی پیشنهاد می‌دهیم که هم ظاهر فضا را بهتر کند و هم استفاده‌ی روزمره از آن را آسان‌تر کند."
+      },
+      {
+        "question": "آیا تهیه‌ی مبلمان و مصالح هم به عهده‌ی شماست؟",
+        "answer": "بله. مبلمان، مصالح و پوشش سطوح را متناسب با سلیقه و بودجه‌ی شما انتخاب می‌کنیم. تأمین‌کنندگان همکار ما تحویل و نصب را انجام می‌دهند."
+      },
+      {
+        "question": "مراحل طراحی شما چیست؟",
+        "answer": "با یک جلسه‌ی مشاوره شروع می‌کنیم. سپس ایده‌های اولیه و طرح‌های تصویری را آماده می‌کنیم و بر اساس بازخورد شما اصلاحشان می‌کنیم. پس از تأیید شما، اجرای طرح را تا تحویل نهایی مدیریت می‌کنیم."
+      },
+      {
+        "question": "هزینه‌ی طراحی را چطور تعیین می‌کنید؟",
+        "answer": "هزینه به دامنه‌ی کار، ابعاد فضا و پیچیدگی پروژه بستگی دارد. پس از مشاوره‌ی اولیه، برآورد هزینه را با جزئیات در اختیارتان می‌گذاریم تا پیش از شروع از همه‌ی هزینه‌ها مطلع باشید."
+      }
+    ]
+  }
+}
