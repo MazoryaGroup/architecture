@@ -1,5 +1,6 @@
+import { section, translator } from "../code/language.js";
 import "../css/blog.css";
-import mock from "../code/blog.mock.json";
+const mock = section("blog");
 
 async function loadBlog(lang, page, signal) {
   const endpoint = import.meta.env.VITE_BLOG_API_URL;
@@ -96,7 +97,7 @@ function card(post, fa) {
           ${
             date
               ? `<div class="hflex blog-date-wrapper">
-            <div class="text-color-black">${fa ? "تاریخ" : "Date"}</div><div>:</div><div dir="auto">${date}</div>
+            <div class="text-color-black">${translator(fa, "blog")("date")}</div><div>:</div><div dir="auto">${date}</div>
           </div>`
               : ""
           }
@@ -111,10 +112,10 @@ function card(post, fa) {
 function pagination(current, last, fa) {
   if (last === 1 && current === 1) return "";
   const number = new Intl.NumberFormat(fa ? "fa" : "en");
-  return `<nav class="blog-pagination" aria-label="${fa ? "صفحه‌بندی مجله" : "Blog pages"}">
-    ${current > 1 ? `<a href="#/blog-one?page=${Math.min(current - 1, last)}" rel="prev">${fa ? "قبلی" : "Previous"}</a>` : ""}
+  return `<nav class="blog-pagination" aria-label="${translator(fa, "blog")("blogPages")}">
+    ${current > 1 ? `<a href="#/blog?page=${Math.min(current - 1, last)}" rel="prev">${translator(fa, "blog")("previous")}</a>` : ""}
     <span aria-current="page">${number.format(current)}</span>
-    ${current < last ? `<a href="#/blog-one?page=${current + 1}" rel="next">${fa ? "بعدی" : "Next"}</a>` : ""}
+    ${current < last ? `<a href="#/blog?page=${current + 1}" rel="next">${translator(fa, "blog")("next")}</a>` : ""}
   </nav>`;
 }
 
@@ -140,7 +141,7 @@ function layout(lang, content) {
       <div>
         <a
           class="button-v1 radius-xs overflow-hidden ui-inline-block"
-          href="#/contact-one"
+          href="#/contact"
         >
           <div class="vflex button-v1-icon-wrapper overflow-hidden">
             <img
@@ -213,7 +214,7 @@ function layout(lang, content) {
 export function loading(lang) {
   return layout(
     lang,
-    `<p class="blog-state" role="status">${lang === "fa" ? "در حال دریافت مقاله‌ها…" : "Loading articles…"}</p>`,
+    `<p class="blog-state" role="status">${translator(lang, "blog")("loading")}</p>`,
   );
 }
 
@@ -230,7 +231,7 @@ export default async function Blog({ lang = "en", signal } = {}) {
       ? `<div class="blog-v4-bottom desktop-full-width blog-v4-bottom-v2 ui-dyn-items">
       ${posts.map((post) => card(post, fa)).join("")}
     </div>`
-      : `<p role="status" class="blog-state">${fa ? "مقاله‌ای در این صفحه نیست." : "No articles on this page."}</p>`;
+      : `<p role="status" class="blog-state">${translator(fa, "blog")("noArticlesOnThisPage")}</p>`;
     return layout(lang, list + pagination(current, last, fa));
   } catch (error) {
     if (signal?.aborted) throw error;
@@ -238,8 +239,8 @@ export default async function Blog({ lang = "en", signal } = {}) {
     return layout(
       lang,
       `<div class="blog-state" role="alert">
-      <p>${fa ? "دریافت مقاله‌ها ممکن نشد." : "Could not load articles."}</p>
-      <button class="action" type="button" id="retry">${fa ? "تلاش دوباره" : "Retry"}</button>
+      <p>${translator(fa, "blog")("couldNotLoadArticles")}</p>
+      <button class="action" type="button" id="retry">${translator(fa, "blog")("retry")}</button>
     </div>`,
     );
   }

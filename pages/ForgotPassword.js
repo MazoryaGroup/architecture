@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import { authPage, bindAuth } from "../components/auth.js";
-import copy from "../code/forgotPassword.mock.json";
+const copy = section("forgotPassword");
 import "../css/forgotPassword.css";
 
 export default function ForgotPassword({ lang = "en", reset = false } = {}) {

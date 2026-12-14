@@ -1,0 +1,44 @@
+@font-face {
+  font-family: Shabnam;
+  src: url("/fonts/Shabnam-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: Shabnam;
+  src: url("/fonts/Shabnam-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: Shabnam;
+  src: url("/fonts/Shabnam.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Shabnam;
+  src: url("/fonts/Shabnam-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Shabnam;
+  src: url("/fonts/Shabnam-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+html[lang="fa"] {
+  --display: Morabba, "Morabba VF", "Morabba Bold", Shabnam, Tahoma, sans-serif;
+  --body: var(--persian);
+}
+html[lang] body, html[lang] body :where(*):not(svg, svg *) {
+  font-family: var(--body) !important;
+}
+html[lang] body :is(h1,h2,h3,h4,h5,h6,.h1-heading,.h2-heading,.h3-heading,.h4-heading,.h5-heading,.h6-heading,.large-text-v1,.large-text-v2,.large-text-v3,.asma-brand,.af-brand,.d-logo,.auth-logo,.wordmark,.d-top strong),
+html[lang] body :is(h1,h2,h3,h4,h5,h6,.h1-heading,.h2-heading,.h3-heading,.h4-heading,.large-text-v1,.large-text-v2,.large-text-v3) * {
+  font-family: var(--display) !important;
+}
+html[lang="en"] body #language {font-family: var(--persian) !important}
+html[lang="fa"] body #language {font-family: Arial, sans-serif !important}

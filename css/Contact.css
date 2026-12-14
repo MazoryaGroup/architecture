@@ -1,26 +1,26 @@
-[data-page="contact-one"] [data-contact-start] {
+[data-page="contact"] [data-contact-start] {
   border: 0;
   cursor: pointer;
 }
-[data-page="contact-one"]
+[data-page="contact"]
   :is(.contact-card, .contact-form-box, .form-field-wrapper-v1 > *) {
   min-width: 0;
 }
-[data-page="contact-one"] .contact-card-text-wrapper {
+[data-page="contact"] .contact-card-text-wrapper {
   overflow-wrap: anywhere;
   max-width: 100%;
 }
-[data-page="contact-one"] .contact-card a {
+[data-page="contact"] .contact-card a {
   display: inline-block;
 }
-[data-page="contact-one"] .submit-button-wrapper .button-v1:focus-within,
-[data-page="contact-one"] [data-contact-start]:focus-visible {
+[data-page="contact"] .submit-button-wrapper .button-v1:focus-within,
+[data-page="contact"] [data-contact-start]:focus-visible {
   outline: 2px solid var(--sand);
   outline-offset: 3px;
 }
-html[lang="fa"] [data-page="contact-one"] :is(input, textarea, select) {
+html[lang="fa"] [data-page="contact"] :is(input, textarea, select) {
   font-family: var(--persian);
 }
-html[lang="fa"] [data-page="contact-one"] input[dir="ltr"]:placeholder-shown {
+html[lang="fa"] [data-page="contact"] input[dir="ltr"]:placeholder-shown {
   text-align: right;
 }

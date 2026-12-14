@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import "../css/contact.css";
-import mock from "../code/contact.mock.json";
+const mock = section("contact");
 
 const escape = (value) =>
   String(value)

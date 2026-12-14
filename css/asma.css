@@ -2,8 +2,8 @@
 body {
   --white: #fff;
   --ink: #000;
-  --olive: #2F6B2F;
-  --sand: #e8dcc7;
+  --olive: #48510A;
+  --sand: #b6ad90;
   --colors-dark-slate-green: var(--ink);
   --colors-deep-teal-green: var(--olive);
   --colors-ivory: var(--white);
@@ -11,8 +11,8 @@ body {
   --colors-peach-beige: var(--sand);
   --colors-midnight-green: var(--olive);
   --colors-forest-slate: var(--olive);
-  --typography-font-family--secondary-font:  sans-serif;
-  --typography-font-family--primary-font:  serif;
+  --typography-font-family--secondary-font: var(--body);
+  --typography-font-family--primary-font: var(--display);
 }
 #header,
 .tools,
@@ -34,8 +34,7 @@ body {
 .wordmark,
 .footer .nav-logo {
   font:
-    400 36px/1 "Instrument Serif",
-    serif;
+    400 36px/1 var(--display);
   letter-spacing: 0.045em;
 }
 .footer .nav-logo,
@@ -90,43 +89,12 @@ summary:after {
   display: none;
 }
 #language {
-  font-family:  sans-serif;
+  font-family: var(--persian);
 }
 #content {
   outline: none;
   overflow: clip;
   display: flow-root;
-}
-.hero-v1 .large-text-v1 {
-  letter-spacing: 0.035em !important;
-  line-height: 1.04;
-  font-size: clamp(100px, 14vw, 255px);
-}
-.hero-v1-main-wrapper {
-  margin-top: 0 !important;
-  height: 100% !important;
-}
-.hero-v1 {
-  margin-top: 80px;
-  height: calc(100svh - 95px);
-  min-height: 570px;
-  background: white;
-}
-.hero-v1-image-main-wrapper {
-  height: 100%;
-}
-.hero-v1-main-image-wrapper:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(#0003, transparent 58%, #0007);
-}
-.hero-v1 h1 {
-  max-width: 17ch;
-}
-.hero-v1-bottom-wrapper {
-  position: relative;
-  z-index: 5;
 }
 .gallery-marquee,
 .testimonial-top-marquee,
@@ -169,19 +137,6 @@ summary:after {
 }
 :is(.gallery-image-box, .blog-v1-image-wrapper, .gallery-box):hover img {
   scale: 1.045;
-}
-.service-v2-faq-wrapper,
-.service-v2-faq-wrapper.active {
-  height: auto;
-  min-height: 0;
-  padding: clamp(20px, 3vw, 40px);
-}
-.service-v2-faq-wrapper.active .faq-arrow {
-  filter: brightness(0) invert(1);
-}
-.active .faq-icon-v2,
-.active .plus-icon:last-child {
-  opacity: 0;
 }
 .faq-item-text,
 .faq-v1-content {
@@ -255,8 +210,8 @@ summary:after {
   color: black;
 }
 html[dir="rtl"] body {
-  --typography-font-family--primary-font:  sans-serif;
-  --typography-font-family--secondary-font:  sans-serif;
+  --typography-font-family--primary-font: var(--persian);
+  --typography-font-family--secondary-font: var(--persian);
 }
 [dir="rtl"] :is(main, #end) * {
   letter-spacing: normal !important;
@@ -265,20 +220,11 @@ html[dir="rtl"] body {
   line-height: 1.55;
   font-size: min(5vw, 2.4rem);
 }
-[dir="rtl"] .hero-v1 .large-text-v1 {
-  font-family: "Instrument Serif", serif;
-}
-[dir="rtl"] .hero-v1 h1 {
-  font-size: clamp(24px, 3vw, 48px);
-}
 [dir="rtl"] .button-v1-icon-wrapper {
   transform: scaleX(-1);
 }
-[dir="rtl"] .hero-v1-top-wrapper {
-  max-width: 90%;
-}
 [dir="rtl"] :is(.gallery-marquee, .testimonial-top-marquee, .testimonial-bottom-marquee) * {
-  font-family: "Vazirmatn Variable", sans-serif;
+  font-family: var(--persian);
 }
 @media (max-width: 1000px) {
   #menu {
@@ -305,10 +251,6 @@ html[dir="rtl"] body {
   #header {
     height: 70px;
   }
-  .hero-v1 {
-    margin-top: 70px;
-    height: calc(100svh - 78px);
-  }
 }
 @media (max-width: 600px) {
   .wordmark {
@@ -321,27 +263,6 @@ html[dir="rtl"] body {
     font-size: 13px;
     gap: 6px;
     padding: 10px;
-  }
-  .hero-v1-main-wrapper {
-    padding: 36px 22px;
-  }
-  .hero-v1 .hero-v1-top-text-wrapper {
-    font-size: 14px;
-  }
-  .hero-v1 h1 {
-    margin: auto;
-  }
-  .hero-v1-bottom-wrapper {
-    gap: 20px;
-  }
-  .hero-v1-image-main-wrapper {
-    padding: 0 8px;
-  }
-  .hero-v1 .large-text-v1 {
-    font-size: 27vw;
-  }
-  .service-v2-faq-bottom-wrapper {
-    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -392,11 +313,6 @@ html[dir="rtl"] body {
 }
 [data-page="404"] .error-icon {
   max-width: 480px;
-}
-@media (min-width: 992px) {
-  .hero-v1 .hero-v1-top-wrapper {
-    min-width: 55%;
-  }
 }
 .studio {
   max-width: 1220px;

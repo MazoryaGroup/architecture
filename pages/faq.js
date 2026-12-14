@@ -1,5 +1,6 @@
+import { section, translator } from "../code/language.js";
 import "../css/faq.css";
-import mock from "../code/faq.mock.json";
+const mock = section("faq");
 
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -61,7 +62,7 @@ export default async function Faq({ lang = "en", signal } = {}) {
       </div>
       <h1 class="gap-off gap-tiny text-color-white">${escape(copy.title)}</h1>
       <div>
-        <a class="button-v1 variant-7 radius-xs overflow-hidden ui-inline-block" href="#/contact-one">
+        <a class="button-v1 variant-7 radius-xs overflow-hidden ui-inline-block" href="#/contact">
           <div class="vflex button-v1-icon-wrapper overflow-hidden">
             <img alt="" class="button-arrow-v1" loading="lazy" src="/images/arrow.svg" />
             <img alt="" class="button-arrow-v2" loading="lazy" src="/images/button-arrow.svg" />
@@ -109,7 +110,7 @@ export default async function Faq({ lang = "en", signal } = {}) {
         <h2 class="gap-off">${escape(copy.heading)}</h2>
       </div>
       <div class="vflex desktop-full-width faq-v4-bottom">
-        ${copy.items.length ? copy.items.map(item).join("") : `<p role="status">${locale === "fa" ? "هنوز پرسشی منتشر نشده است." : "No questions published yet."}</p>`}
+        ${copy.items.length ? copy.items.map(item).join("") : `<p role="status">${translator(locale, "faq")("noQuestionsPublishedYet")}</p>`}
       </div>
     </div>
   </div>

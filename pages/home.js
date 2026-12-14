@@ -1,7 +1,5 @@
-
+import { dictionary } from "../code/language.js";
 import "../css/home.css";
-import en from "../lang/en.json";
-import fa from "../lang/fa.json";
 import { loadHome } from "../code/api.js";
 
 const html = String.raw;
@@ -10,7 +8,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (c) => entities[c]);
 const number = (n, lang) =>
   String(n)
     .padStart(2, "0")
-    .replace(/[0-9]/g, (x) => (lang === "fa" ? "۰۱۲۳۴۵۶۷۸۹"[x] : x));
+    .replace(/[0-9]/g, (x) => (Number(x).toLocaleString(lang)));
 const cover =
   '<div class="card-cover-wrap" aria-hidden="true">' + '<div class="card-cover"></div>'.repeat(5) + "</div>";
 function picture(image, classes, alt) {
@@ -21,7 +19,7 @@ function picture(image, classes, alt) {
 }
 
 export default async function Home({ lang = "en", signal } = {}) {
-  const copy = lang === "fa" ? fa.home : en.home;
+  const copy = dictionary(lang).home;
   const data = await loadHome(lang, signal);
   // Escape content fields once before composing markup. Images are escaped in picture().
   for (const entry of [...data.stats, ...data.services, ...data.solutions, ...data.posts]) {
@@ -136,7 +134,7 @@ export default async function Home({ lang = "en", signal } = {}) {
       <div class="vflex hero-v1-image-main-wrapper">
         <div class="vflex hero-v1-main-image-wrapper radius-xs overflow-hidden">
           <img
-            alt="home-hero-image"
+            alt=""
             class="hero-image-v1"
             fetchpriority="high"
             sizes="(max-width: 3756px) 100vw, 3756px"
@@ -215,7 +213,7 @@ export default async function Home({ lang = "en", signal } = {}) {
             <div class="about-v1-image-wrapper-v1 radius-xs overflow-hidden" id="grid-cell-2">
               ${cover}
               <img
-                alt="home-one-service-image"
+                alt=""
                 loading="lazy"
                 sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
                 src="/images/home-one-service-image-4d1986.webp"
@@ -228,7 +226,7 @@ export default async function Home({ lang = "en", signal } = {}) {
             <div class="about-v1-image-wrapper-v2 radius-xs overflow-hidden">
               ${cover}
               <img
-                alt="home-one-image"
+                alt=""
                 loading="lazy"
                 sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
                 src="/images/home-one-image.webp"
@@ -243,7 +241,7 @@ export default async function Home({ lang = "en", signal } = {}) {
             <div class="about-v1-image-wrapper-v1 radius-xs overflow-hidden" id="grid-cell-3">
               ${cover}
               <img
-                alt="home-one-about-image-v3"
+                alt=""
                 loading="lazy"
                 sizes="(max-width: 479px) 48vw, (max-width: 767px) 49vw, (max-width: 991px) 356px, 462px"
                 src="/images/home-one-about-image-v3.webp"
@@ -290,7 +288,7 @@ export default async function Home({ lang = "en", signal } = {}) {
             <div class="about-v2-bottom-right radius-xs overflow-hidden">
               ${cover}
               <img
-                alt="home-one-about-image"
+                alt=""
                 class="about-v2-main-image"
                 loading="lazy"
                 sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 918px"
@@ -337,7 +335,7 @@ export default async function Home({ lang = "en", signal } = {}) {
             </div>
             <h2 class="gap-off gap-md">${copy.solutionsLead} <span> ${copy.solutionsEnd} </span></h2>
             <div>
-              <a class="button-v1 radius-xs overflow-hidden ui-inline-block" href="#/contact-two">
+              <a class="button-v1 radius-xs overflow-hidden ui-inline-block" href="#/contact">
                 <div class="vflex button-v1-icon-wrapper overflow-hidden">
                   <img alt="" class="button-arrow-v1" loading="lazy" src="/images/button-arrow.svg" />
                   <img alt="" class="button-arrow-v2" loading="lazy" src="/images/arrow.svg" />

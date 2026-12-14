@@ -1,5 +1,5 @@
 /* Shared section layouts remain in layout.css. */
-body[data-page="about-one"]
+body[data-page="about"]
   #content
   :is(.about-v7-card, .overview-v4-counter)
   [dir="ltr"] {
@@ -7,24 +7,24 @@ body[data-page="about-one"]
   text-align: left;
 }
 html[dir="rtl"]
-  body[data-page="about-one"]
+  body[data-page="about"]
   #content
   :is(.about-v7-card, .overview-v4-counter)
   [dir="ltr"] {
   text-align: right;
 }
-body[data-page="about-one"]
+body[data-page="about"]
   #content
   :is(.about-v7-card, .overview-v4-bottom-content, .gallery-card) {
   min-width: 0;
 }
-body[data-page="about-one"] #content .gallery-card:focus-visible {
+body[data-page="about"] #content .gallery-card:focus-visible {
   outline: 2px solid var(--olive);
   outline-offset: 3px;
 }
 /* Avoid pushing the last photo outside the RTL viewport. */
 @media (min-width: 1440px) {
-  html[dir="rtl"] body[data-page="about-one"] .overview-v4-right {
+  html[dir="rtl"] body[data-page="about"] .overview-v4-right {
     margin-left: 0;
   }
 }

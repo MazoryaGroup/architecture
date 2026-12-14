@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import "../css/services.css";
-import mock from "../code/services.mock.json";
+const mock = section("services");
 
 const escapeText = (value) =>
   String(value)
@@ -45,7 +46,7 @@ export default async function Services({ lang = "en", signal } = {}) {
     String(n)
       .padStart(2, "0")
       .replace(/\d/g, (digit) =>
-        locale === "fa" ? "۰۱۲۳۴۵۶۷۸۹"[digit] : digit,
+        Number(digit).toLocaleString(locale),
       );
   return `<section class="hero-v7">
   <div class="blockcontainer container ui-container">

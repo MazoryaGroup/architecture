@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import { authPage, bindAuth } from "../components/auth.js";
-import copy from "../code/register.mock.json";
+const copy = section("register");
 import "../css/register.css";
 
 export default function Register({ lang = "en" } = {}) {

@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import { authPage, bindAuth } from "../components/auth.js";
-import copy from "../code/login.mock.json";
+const copy = section("login");
 import "../css/login.css";
 
 export default function Login({ lang = "en" } = {}) {

@@ -1,5 +1,6 @@
+import { section, translator } from "../code/language.js";
 import "../css/projects.css";
-import mock from "../code/projects.mock.json";
+const mock = section("projects");
 
 const escapeText = (value) =>
   String(value)
@@ -68,7 +69,7 @@ function projectCard(item, variant) {
 
 function projectRows(projects, locale) {
   if (!projects.length)
-    return `<p role="status">${locale === "fa" ? "هنوز پروژه‌ای منتشر نشده است." : "No projects published yet."}</p>`;
+    return `<p role="status">${translator(locale, "projects")("noProjectsPublishedYet")}</p>`;
   const rows = [];
   for (let i = 0; i < projects.length; i += 2) {
     const first = i % 4 === 0 ? 1 : 2;
@@ -116,7 +117,7 @@ export default async function Projects({ lang = "en", signal } = {}) {
     </div>
   </div>
   <div>
-    <img alt="${locale === "fa" ? "فضای نشیمن" : "Living area"}" sizes="(max-width: 3840px) 100vw, 3840px" src="/images/living-area.webp" srcset=" /images/living-area-p-500.webp 500w, /images/living-area-p-800.webp 800w, /images/living-area-p-1080.webp 1080w, /images/living-area-p-1600.webp 1600w, /images/living-area-p-2000.webp 2000w, /images/living-area-p-2600.webp 2600w, /images/living-area-p-3200.webp 3200w, /images/living-area.webp 3840w " />
+    <img alt="${translator(locale, "projects")("livingArea")}" sizes="(max-width: 3840px) 100vw, 3840px" src="/images/living-area.webp" srcset=" /images/living-area-p-500.webp 500w, /images/living-area-p-800.webp 800w, /images/living-area-p-1080.webp 1080w, /images/living-area-p-1600.webp 1600w, /images/living-area-p-2000.webp 2000w, /images/living-area-p-2600.webp 2600w, /images/living-area-p-3200.webp 3200w, /images/living-area.webp 3840w " />
   </div>
 </section>
 <section class="work-v1">

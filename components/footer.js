@@ -1,3 +1,4 @@
+import { translator } from "../code/language.js";
 import "../css/footer.css";
 
 // Replace the sample contact details and profile URLs before launch.
@@ -14,7 +15,7 @@ const contact = {
 };
 
 export default function footer(fa = false) {
-  const t = (en, persian) => (fa ? persian : en);
+  const t = translator(fa, "footer");
   const social = contact.profiles
     .map(
       ([name, url, icon]) => `
@@ -28,16 +29,16 @@ export default function footer(fa = false) {
     <footer class="asma-footer">
       <div class="af-grid">
         <div class="af-intro">
-          <a class="af-brand" href="#/home-one" dir="ltr" aria-label="${t("ASMA home", "خانه اسما")}">
+          <a class="af-brand" href="#/home-one" dir="ltr" aria-label="${t("asmaHome")}">
             <svg width="36" height="40" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
               <path d="M2 38V17a16 16 0 0 1 32 0v21H2Z"/>
               <path d="M9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/>
             </svg>
             ASMA
           </a>
-          <p>${t("Let’s create spaces elegant, timeless, and designed to inspire living", "با هم فضایی زیبا و ماندگار بسازیم که هر روز الهام‌بخش زندگی باشد.")}</p>
-          <a class="af-cta" href="#/contact-one">
-            ${t("Get in touch", "تماس با ما")}
+          <p>${t("letSCreateSpacesElegantTimeless")}</p>
+          <a class="af-cta" href="#/contact">
+            ${t("getInTouch")}
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
               <path d="M2 14 14 2M3 2h11v11"/>
             </svg>
@@ -45,26 +46,26 @@ export default function footer(fa = false) {
         </div>
         <dl class="af-info">
           <div>
-            <dt>${t("Address", "نشانی")}</dt>
-            <dd>${t("123 Riverbend, California 94025, USA", "آمریکا، کالیفرنیا، ریوربند، پلاک ۱۲۳، کد پستی ۹۴۰۲۵")}</dd>
+            <dt>${t("address")}</dt>
+            <dd>${t("123RiverbendCalifornia94025Usa")}</dd>
           </div>
           <div>
-            <dt>${t("Visit time", "ساعات مراجعه")}</dt>
-            <dd>${t("Monday – Friday", "دوشنبه تا جمعه")}<br>${t("10:00 AM – 07:00 PM", "۱۰ صبح تا ۷ عصر")}</dd>
+            <dt>${t("visitTime")}</dt>
+            <dd>${t("mondayFriday")}<br>${t("1000Am0700Pm")}</dd>
           </div>
           <div>
-            <dt>${t("Get in touch", "راه‌های ارتباطی")}</dt>
+            <dt>${t("getInTouch2")}</dt>
             <dd>
               <a dir="ltr" href="tel:${contact.tel}">${contact.phone}</a><br>
               <a dir="ltr" href="mailto:${contact.email}">${contact.email}</a>
             </dd>
           </div>
           <div>
-            <dt>${t("Follow us", "ما را دنبال کنید")}</dt>
+            <dt>${t("followUs")}</dt>
             <dd class="af-social">${social}</dd>
           </div>
         </dl>
       </div>
-      <div class="af-copy" dir="ltr">© ASMA Architecture</div>
+      <div class="af-copy" dir="ltr">${t("asmaArchitecture")}</div>
     </footer>`;
 }

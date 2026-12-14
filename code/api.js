@@ -1,4 +1,5 @@
-import mock from "./home.mock.json";
+import { section } from "./language.js";
+const mock = section("home");
 
 // Leave the endpoint unset to use the bilingual sample data.
 export async function loadHome(lang, signal) {

@@ -1,6 +1,8 @@
+import { dashboardData, translator, dictionary } from "../code/language.js";
 import "../css/dashboard.css";
-import db from "../code/dashboard.mock.json";
+const db = dashboardData();
 
+const labels = (key) => ["en", "fa"].map(lang => dictionary(lang).ui.dashboard[key]);
 const initialProjects = db.projects.length;
 function fresh() {
   return {
@@ -9,11 +11,11 @@ function fresh() {
     events: [
       {
         target: "results",
-        label: ["Your designs are ready", "طرح‌های شما آماده‌اند"],
+        label: labels("yourDesignsAreReady"),
       },
       {
         target: "invoices",
-        label: ["Your invoice is available", "فاکتور شما آماده است"],
+        label: labels("yourInvoiceIsAvailable"),
       },
     ],
     sessions: [],
@@ -98,7 +100,7 @@ export function mount(main, lang) {
     tab = root.dataset.tab,
     fa = lang === "fa",
     s = state;
-  const t = (a, b) => (fa ? b : a),
+  const t = translator(lang, "dashboard"),
     l = (pair) => pair[+fa],
     n = (v) => Number(v).toLocaleString(fa ? "fa" : "en"),
     title = (k) => l(db.nav[k]);
@@ -123,16 +125,16 @@ export function mount(main, lang) {
   };
   const name = () => esc(s.profile.name || l(db.user));
   const unread = () => s.events.some((e) => !e.read);
-  const notify = (kind, target, en, fa) => {
-    if (s.prefs[kind]) s.events.unshift({ target, label: [en, fa] });
+  const notify = (kind, target, key) => {
+    if (s.prefs[kind]) s.events.unshift({ target, label: labels(key) });
   };
   const money = (v) => `<bdi dir="ltr">$${Number(v).toFixed(2)}</bdi>`;
   const product = (o) =>
     o.pack
-      ? n(db.pack.credits) + t(" design credits", " اعتبار طراحی")
+      ? n(db.pack.credits) + t("designCredits")
       : l(db.plans[o.tier].name) +
         " · " +
-        (o.annual ? t("Annual", "سالانه") : t("Monthly", "ماهانه"));
+        (o.annual ? t("annual") : t("monthly"));
   const price = (o) =>
     o.pack ? db.pack.price : db.plans[o.tier][o.annual ? "yearly" : "monthly"];
   const total = () => Math.round(price(s.order) * (100 - s.discount)) / 100;
@@ -151,18 +153,15 @@ export function mount(main, lang) {
     `<div class="d-row"><div>${a}</div><div>${b}</div></div>`;
   const submit = (label) =>
     `<button class="d-btn" type="submit">${label}</button>`;
-  const save = submit(t("Save changes", "ذخیره تغییرات"));
+  const save = submit(t("saveChanges"));
   const input = (key, label, type = "text", extra = "") =>
     `<label>${label}<input type="${type}" name="${key}" value="${esc(s.profile[key] || "")}" maxlength="120" ${extra}></label>`;
   const receipt = (o) =>
-    `<h2>ASMA · #${o.id}</h2><p>${t("Sample invoice", "فاکتور نمونه")} · ${date(o.date)}</p>${row(product(o), money(price(o)))}${row(t("Discount", "تخفیف"), n(o.discount) + t("%", "٪"))}${row(t("Total", "جمع کل"), money(o.total))}`;
+    `<h2>ASMA · #${o.id}</h2><p>${t("sampleInvoice")} · ${date(o.date)}</p>${row(product(o), money(price(o)))}${row(t("discount"), n(o.discount) + t("label"))}${row(t("total"), money(o.total))}`;
   const author = () =>
-    `<div class="d-person"><img src="/images/profile-image-nine.webp" alt=""><div><strong>${l(db.architect)}</strong><small>${t("Project architect", "معمار پروژه")}</small></div></div>`;
+    `<div class="d-person"><img src="/images/profile-image-nine.webp" alt=""><div><strong>${l(db.architect)}</strong><small>${t("projectArchitect")}</small></div></div>`;
   const empty = (msg) => `<p class="d-empty">${msg}</p>`;
-  const demo = t(
-    "Preview · changes stay in this tab until refresh.",
-    "نسخه‌ی نمایشی · تغییرات تا بارگذاری مجدد در همین برگه می‌مانند.",
-  );
+  const demo = t("previewChangesStayInThisTab");
   const grid = (ids) =>
     ids.length
       ? `<div class="d-grid">${ids
@@ -174,18 +173,15 @@ export function mount(main, lang) {
           })
           .join("")}</div>`
       : empty(
-          t(
-            "Select a heart on a design to save it here.",
-            "با انتخاب قلب روی طرح، آن را اینجا ذخیره کنید.",
-          ),
+          t("selectAHeartOnADesign"),
         );
   const project = (p, i) =>
-    `<button class="d-project" data-action="project:${i}">${pic(p)}<span class="d-tag">${l(db.stages[p.stage])}</span><span class="d-project-name">${l(p.name)}</span><span class="d-line"><span>${n(p.size)} ${t("m²", "متر مربع")}</span><span>${t("View project", "مشاهده پروژه")} ${icon("arrow")}</span></span></button>`;
+    `<button class="d-project" data-action="project:${i}">${pic(p)}<span class="d-tag">${l(db.stages[p.stage])}</span><span class="d-project-name">${l(p.name)}</span><span class="d-line"><span>${n(p.size)} ${t("m")}</span><span>${t("viewProject")} ${icon("arrow")}</span></span></button>`;
   const balance = () =>
-    `<div class="d-balance"><div>${t("Design credits", "اعتبار طراحی")} · ${l(db.plans[s.tier].name)}</div><div><b>${n(s.credits)}</b> / ${n(db.plans[s.tier].credits)}</div><progress max="${db.plans[s.tier].credits}" value="${s.credits}" aria-label="${title("pricing")}"></progress>${link("pricing", t("Manage plan", "مدیریت اشتراک"), "d-text")}</div>`;
+    `<div class="d-balance"><div>${t("designCredits2")} · ${l(db.plans[s.tier].name)}</div><div><b>${n(s.credits)}</b> / ${n(db.plans[s.tier].credits)}</div><progress max="${db.plans[s.tier].credits}" value="${s.credits}" aria-label="${title("pricing")}"></progress>${link("pricing", t("managePlan"), "d-text")}</div>`;
   const ids = db.designs.map((_, i) => i);
   const field = (k, options) =>
-    `<select name="${k}" aria-label="${k === "project" ? title("projects") : t("Design", "طرح")}">${options.map((d, i) => `<option value="${i}" ${(k === "project" ? s.project : s.pair[+k]) === i ? "selected" : ""}>${l(d.name)}</option>`).join("")}</select>`;
+    `<select name="${k}" aria-label="${k === "project" ? title("projects") : t("design")}">${options.map((d, i) => `<option value="${i}" ${(k === "project" ? s.project : s.pair[+k]) === i ? "selected" : ""}>${l(d.name)}</option>`).join("")}</select>`;
   const upload = (key, label) =>
     `<label class="d-upload">${icon("plus")}${label}<input type="file" data-file="${key}" accept="image/jpeg,image/png,image/webp${key === "plan" || key === "files" ? ",application/pdf" : ""}"></label>`;
   const attachment = (k) =>
@@ -199,8 +195,8 @@ export function mount(main, lang) {
     const attempt = s.attempts.get(ref);
     if (!attempt) {
       return `<section class="d-box d-payment">
-        <h2>${t("Payment result unavailable", "نتیجه پرداخت در دسترس نیست")}</h2>
-        <p>${t("This demo keeps results only until the page reloads.", "نتیجه‌های آزمایشی فقط تا زمان بارگذاری مجدد صفحه در دسترس‌اند.")}</p>
+        <h2>${t("paymentResultUnavailable")}</h2>
+        <p>${t("thisDemoKeepsResultsOnlyUntil")}</p>
         ${link(s.order ? "checkout" : "pricing")}
       </section>`;
     }
@@ -209,31 +205,31 @@ export function mount(main, lang) {
     const retry = !paid && s.order === source;
     const message = paid
       ? order.pack
-        ? t("Your demo balance increased by ", "اعتبار آزمایشی شما به میزان ") + n(db.pack.credits) + t(" credits.", " واحد افزایش یافت.")
-        : t("The selected plan was activated in this demo.", "اشتراک انتخابی در نسخه نمایشی فعال شد.")
+        ? t("yourDemoBalanceIncreasedBy") + n(db.pack.credits) + t("credits")
+        : t("theSelectedPlanWasActivatedIn")
       : retry
-        ? t("Your order and discount are saved for another attempt.", "سفارش و تخفیف شما برای تلاش دوباره حفظ شده‌اند.")
-        : t("This attempt did not change your balance.", "این تلاش تغییری در اعتبار شما ایجاد نکرد.");
+        ? t("yourOrderAndDiscountAreSaved")
+        : t("thisAttemptDidNotChangeYour");
     return `<section class="d-box d-payment ${paid ? "is-paid" : "is-failed"}">
       <svg class="d-payment-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="${paid ? "M6 16l7 7L26 9" : "M9 9l14 14M23 9L9 23"}"/>
       </svg>
-      <h2>${paid ? t("Payment successful", "پرداخت موفق بود") : t("Payment failed", "پرداخت ناموفق بود")}</h2>
+      <h2>${paid ? t("paymentSuccessful") : t("paymentFailed")}</h2>
       <p>${message}</p>
-      <small>${t("Simulation only · No money was charged", "پرداخت آزمایشی است و مبلغی کسر نشده است.")}</small>
+      <small>${t("simulationOnlyNoMoneyWasCharged")}</small>
       <div class="d-receipt">
-        ${row(t("Order", "سفارش"), product(order))}
-        ${row(t("Reference", "کد پیگیری"), `<bdi dir="ltr">${esc(ref)}</bdi>`)}
-        ${row(t("Date", "تاریخ"), date(order.date))}
-        ${paid ? row(t("Invoice number", "شماره فاکتور"), `<bdi>#${order.id}</bdi>`) : ""}
-        ${order.discount ? row(t("Discount", "تخفیف"), n(order.discount) + t("%","٪")) : ""}
-        ${row(t("Order total", "مبلغ سفارش"), money(order.total))}
+        ${row(t("order"), product(order))}
+        ${row(t("reference"), `<bdi dir="ltr">${esc(ref)}</bdi>`)}
+        ${row(t("date"), date(order.date))}
+        ${paid ? row(t("invoiceNumber"), `<bdi>#${order.id}</bdi>`) : ""}
+        ${order.discount ? row(t("discount"), n(order.discount) + t("label")) : ""}
+        ${row(t("orderTotal"), money(order.total))}
       </div>
       <div class="d-payment-actions">
-        ${paid ? btn("invoice:" + invoice, t("View invoice", "مشاهده فاکتور"))
-          : retry ? link("checkout", t("Try again", "تلاش دوباره")) : link("pricing")}
+        ${paid ? btn("invoice:" + invoice, t("viewInvoice"))
+          : retry ? link("checkout", t("tryAgain")) : link("pricing")}
         ${link("transactions", title("transactions"), "d-text")}
-        ${link("overview", t("Back to dashboard", "بازگشت به داشبورد"), "d-text")}
+        ${link("overview", t("backToDashboard"), "d-text")}
       </div>
     </section>`;
   }
@@ -241,8 +237,8 @@ export function mount(main, lang) {
   function content() {
     switch (tab) {
       case "overview":
-        return `<div class="d-feature">${project(db.projects[s.project], s.project)}<div class="d-sidecards">${balance()}<div class="d-advisor">${author()}${link("messages", t("Message architect", "پیام به معمار"), "d-text")}</div></div></div>
- <div class="d-line d-sub"><h2>${t("Recent designs", "طرح‌های اخیر")}</h2>${link("designs", t("View all", "مشاهده همه"), "d-text")}</div>${grid(latest().slice(0, 3))}`;
+        return `<div class="d-feature">${project(db.projects[s.project], s.project)}<div class="d-sidecards">${balance()}<div class="d-advisor">${author()}${link("messages", t("messageArchitect"), "d-text")}</div></div></div>
+ <div class="d-line d-sub"><h2>${t("recentDesigns")}</h2>${link("designs", t("viewAll"), "d-text")}</div>${grid(latest().slice(0, 3))}`;
       case "projects":
         return `<div class="d-grid">${db.projects.map(project).join("")}</div>`;
       case "designs":
@@ -250,30 +246,30 @@ export function mount(main, lang) {
       case "favorites":
         return grid([...s.likes]);
       case "studio":
-        return `<div class="d-studio">${pic(db.designs[3])}<div><h2>${t("Start with your space", "از فضای خودتان شروع کنید")}</h2><p>${t("Choose a room and a style, then add a photo or floor plan.", "نوع فضا و سبک را انتخاب کنید و در صورت تمایل عکس یا پلان فضا را اضافه کنید.")}</p>${link("questionnaire", t("Start design brief", "شروع پرسش‌نامه"))}</div></div><div class="d-sub d-grid">${["results", "comparison", "tour"].map((k) => link(k, icon(k) + title(k), "d-box d-line")).join("")}</div>`;
+        return `<div class="d-studio">${pic(db.designs[3])}<div><h2>${t("startWithYourSpace")}</h2><p>${t("chooseARoomAndAStyle")}</p>${link("questionnaire", t("startDesignBrief"))}</div></div><div class="d-sub d-grid">${["results", "comparison", "tour"].map((k) => link(k, icon(k) + title(k), "d-box d-line")).join("")}</div>`;
       case "questionnaire": {
         const key = ["room", "style"][s.step],
           options = [db.rooms, db.styles][s.step];
-        return `<div class="d-box"><small>${t("Step", "مرحله")} ${n(s.step + 1)} / ${n(3)}</small><h2>${[t("Which space?", "کدام فضا را طراحی می‌کنید؟"), t("Which style?", "کدام سبک را ترجیح می‌دهید؟"), t("Add references (optional)", "عکس و پلان فضا (اختیاری)")][s.step]}</h2>
- ${options ? `<div class="d-grid">${options.map((v, i) => `<button class="d-option" data-action="pick:${i}" aria-pressed="${s[key] === i}">${pic(db.designs[(s.step ? [0, 3, 2] : [0, 1, 5])[i]])}${l(v)}</button>`).join("")}</div>` : `${l(db.rooms[s.room])} · ${l(db.styles[s.style])}${upload("photo", t("Room photo", "عکس محیط"))}${attachment("photo")}${upload("plan", t("Floor plan", "پلان معماری"))}${attachment("plan")}<p>${t("Samples come from the gallery. No upload or AI processing.", "نتایج نمونه از گالری انتخاب می‌شوند. فایلی ارسال نمی‌شود و هوش مصنوعی متصل نیست.")}</p>`}
- <div class="d-line d-sub">${s.step ? btn("prev", t("Previous", "قبلی"), "d-text") : link("studio", title("studio"), "d-text")}${btn("next", s.step === 2 ? t("View samples", "مشاهده نمونه‌ها") : t("Next", "ادامه"))}</div></div>`;
+        return `<div class="d-box"><small>${t("step")} ${n(s.step + 1)} / ${n(3)}</small><h2>${[t("whichSpace"), t("whichStyle"), t("addReferencesOptional")][s.step]}</h2>
+ ${options ? `<div class="d-grid">${options.map((v, i) => `<button class="d-option" data-action="pick:${i}" aria-pressed="${s[key] === i}">${pic(db.designs[(s.step ? [0, 3, 2] : [0, 1, 5])[i]])}${l(v)}</button>`).join("")}</div>` : `${l(db.rooms[s.room])} · ${l(db.styles[s.style])}${upload("photo", t("roomPhoto"))}${attachment("photo")}${upload("plan", t("floorPlan"))}${attachment("plan")}<p>${t("samplesComeFromTheGalleryNo")}</p>`}
+ <div class="d-line d-sub">${s.step ? btn("prev", t("previous"), "d-text") : link("studio", title("studio"), "d-text")}${btn("next", s.step === 2 ? t("viewSamples") : t("next"))}</div></div>`;
       }
       case "results":
-        return `<div class="d-line d-sub"><p>${t("Sample designs · AI generation is offline.", "طرح‌های نمونه · تولید با هوش مصنوعی هنوز فعال نیست.")}</p>${link("comparison")}</div>${grid(s.results.length ? s.results : ids.slice(0, 3))}<div class="d-sub">${link("questionnaire", t("Edit brief", "ویرایش انتخاب‌ها"), "d-text")}</div>`;
+        return `<div class="d-line d-sub"><p>${t("sampleDesignsAiGenerationIsOffline")}</p>${link("comparison")}</div>${grid(s.results.length ? s.results : ids.slice(0, 3))}<div class="d-sub">${link("questionnaire", t("editBrief"), "d-text")}</div>`;
       case "comparison":
-        return `<div class="d-box"><div class="d-line">${field("0", db.designs)}${field("1", db.designs)}</div><div class="d-compare" dir="ltr">${s.pair.map((i) => pic(db.designs[i], l(db.designs[i].name))).join("")}<span></span><input type="range" min="0" max="100" value="50" aria-label="${title("comparison")}"></div><p>${t("Drag the divider to compare.", "خط وسط را برای مقایسه جابه‌جا کنید.")}</p></div>`;
+        return `<div class="d-box"><div class="d-line">${field("0", db.designs)}${field("1", db.designs)}</div><div class="d-compare" dir="ltr">${s.pair.map((i) => pic(db.designs[i], l(db.designs[i].name))).join("")}<span></span><input type="range" min="0" max="100" value="50" aria-label="${title("comparison")}"></div><p>${t("dragTheDividerToCompare")}</p></div>`;
       case "tour":
-        return `<div class="d-box"><p>${t("Drag to explore the sample gallery or load a 2:1 panorama.", "برای چرخیدن در گالری نمونه تصویر را بکشید یا پانورامای ۲ به ۱ انتخاب کنید.")}</p><canvas class="d-pano" tabindex="0" aria-label="${title("tour")}"></canvas><div class="d-line">${upload("tour", t("Open panorama", "انتخاب پانوراما"))}${s.tour ? btn("sample", t("Sample gallery", "گالری نمونه"), "d-text") : ""}${btn("reset", t("Reset view", "بازنشانی دید"), "d-text")}</div></div>`;
+        return `<div class="d-box"><p>${t("dragToExploreTheSampleGallery")}</p><canvas class="d-pano" tabindex="0" aria-label="${title("tour")}"></canvas><div class="d-line">${upload("tour", t("openPanorama"))}${s.tour ? btn("sample", t("sampleGallery"), "d-text") : ""}${btn("reset", t("resetView"), "d-text")}</div></div>`;
       case "files":
-        return `<div class="d-box">${upload("files", t("Add an image or PDF", "افزودن تصویر یا PDF"))}<p>${demo}</p>${s.uploads.map((file, i) => `<div class="d-file"><span>${esc(file.name)}</span>${btn("download:" + i, t("Download", "دانلود"), "d-text")}${btn("delete:" + i, t("Remove", "حذف"), "d-text")}</div>`).join("")}${db.projects
+        return `<div class="d-box">${upload("files", t("addAnImageOrPdf"))}<p>${demo}</p>${s.uploads.map((file, i) => `<div class="d-file"><span>${esc(file.name)}</span>${btn("download:" + i, t("download"), "d-text")}${btn("delete:" + i, t("remove"), "d-text")}</div>`).join("")}${db.projects
           .filter((p) => !p.sampleCover)
           .map(
             (p) =>
-              `<div class="d-file">${icon("files")}${l(p.name)}.webp <a download href="${img(p)}">${t("Download", "دانلود")}</a></div>`,
+              `<div class="d-file">${icon("files")}${l(p.name)}.webp <a download href="${img(p)}">${t("download")}</a></div>`,
           )
           .join("")}</div>`;
       case "messages":
-        return `<div class="d-box">${author()}<p>${t("Demo conversation. No message will be sent.", "گفت‌وگوی نمایشی است. پیامی ارسال نمی‌شود.")}</p>${field("project", db.projects)}<div class="d-thread"><p>${t("Your concept is ready for review. What would you like to change?", "طرح اولیه برای بررسی آماده است. چه تغییراتی مدنظرتان است؟")}</p>${s.messages
+        return `<div class="d-box">${author()}<p>${t("demoConversationNoMessageWillBe")}</p>${field("project", db.projects)}<div class="d-thread"><p>${t("yourConceptIsReadyForReview")}</p>${s.messages
           .filter((m) => m.project === s.project)
           .map(
             (m) =>
@@ -281,13 +277,13 @@ export function mount(main, lang) {
           )
           .join("")}</div>${messageForm()}</div>`;
       case "pricing":
-        return `<div class="d-line d-box"><strong>${n(s.credits)} ${t("credits available", "اعتبار باقی‌مانده")}</strong>${btn("pack", t("Buy credits", "خرید اعتبار") + " · " + n(db.pack.credits) + " / " + money(db.pack.price))}</div><div class="d-line"><p>${t("Sample USD pricing. No payments.", "قیمت‌ها نمونه و به دلار هستند. پرداختی انجام نمی‌شود.")}</p>${btn("annual", s.annual ? t("Switch to monthly", "نمایش ماهانه") : t("Switch to annual", "نمایش سالانه"), "d-text")}</div><div class="d-grid d-sub">${db.plans.map((plan, i) => `<div class="d-box"><h2>${l(plan.name)}</h2><strong>$${n(s.annual ? plan.yearly : plan.monthly)} / ${s.annual ? t("year", "سال") : t("month", "ماه")}</strong><p>${n(plan.credits)} ${t("credits per month", "اعتبار در ماه")}</p>${i === s.tier && s.annual === !!s.paidAnnual ? icon("check") + t("Current sample plan", "اشتراک نمونه فعلی") : btn("tier:" + i, title("checkout"))}</div>`).join("")}</div>`;
+        return `<div class="d-line d-box"><strong>${n(s.credits)} ${t("creditsAvailable")}</strong>${btn("pack", t("buyCredits") + " · " + n(db.pack.credits) + " / " + money(db.pack.price))}</div><div class="d-line"><p>${t("sampleUsdPricingNoPayments")}</p>${btn("annual", s.annual ? t("switchToMonthly") : t("switchToAnnual"), "d-text")}</div><div class="d-grid d-sub">${db.plans.map((plan, i) => `<div class="d-box"><h2>${l(plan.name)}</h2><strong>$${n(s.annual ? plan.yearly : plan.monthly)} / ${s.annual ? t("year") : t("month")}</strong><p>${n(plan.credits)} ${t("creditsPerMonth")}</p>${i === s.tier && s.annual === !!s.paidAnnual ? icon("check") + t("currentSamplePlan") : btn("tier:" + i, title("checkout"))}</div>`).join("")}</div>`;
       case "profile":
         return `<div class="d-feature"><form class="d-box d-fields" data-form="profile">
-${input("name", t("Full name", "نام و نام خانوادگی"), "text", 'required pattern=".*[^ ]+.*"').replace('value=""', 'value="' + name() + '"')}
-${input("email", t("Email", "ایمیل"), "email", "required dir=ltr")}
-${input("phone", t("Phone", "شماره تماس"), "tel", "dir=ltr")}
-${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${balance()}<div class="d-box">${link("settings")}</div></div></div>`;
+${input("name", t("fullName"), "text", 'required pattern=".*[^ ]+.*"').replace('value=""', 'value="' + name() + '"')}
+${input("email", t("email"), "email", "required dir=ltr")}
+${input("phone", t("phone"), "tel", "dir=ltr")}
+${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<div class="d-box">${link("settings")}</div></div></div>`;
       case "settings":
         return `<div class="d-box"><h2>${title("notifications")}</h2><form data-form="prefs">${Object.keys(
           s.prefs,
@@ -298,36 +294,36 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
           )
           .join(
             "",
-          )}${save}</form>${row(t("Language", "زبان"), btn("language", fa ? "English" : "فارسی", "d-text"))}${row(t("Account security", "امنیت حساب"), link("change-password", title("change-password"), "d-text"))}</div>`;
+          )}${save}</form>${row(t("language"), btn("language", translator(fa, "dashboard")("label2"), "d-text"))}${row(t("accountSecurity"), link("change-password", title("change-password"), "d-text"))}</div>`;
       case "change-password":
-        return `<form class="d-box d-fields" data-form="password" autocomplete="off"><p>${t("Demo validation only. Use dummy values. Nothing is saved or sent.", "فقط برای تست فرم از رمز ساختگی استفاده کنید. رمزی ذخیره یا ارسال نمی‌شود.")}</p>${input("current", t("Current password", "رمز فعلی"), "password", "required autocomplete=off")}${input("next", t("New password (8+ characters)", "رمز جدید (حداقل ۸ کاراکتر)"), "password", "required minlength=8 autocomplete=new-password")}${input("confirm", t("Repeat password", "تکرار رمز جدید"), "password", "required autocomplete=new-password")}${submit(t("Check password", "بررسی رمز"))} ${link("settings", title("settings"), "d-text")}</form>`;
+        return `<form class="d-box d-fields" data-form="password" autocomplete="off"><p>${t("demoValidationOnlyUseDummyValues")}</p>${input("current", t("currentPassword"), "password", "required autocomplete=off")}${input("next", t("newPassword8Characters"), "password", "required minlength=8 autocomplete=new-password")}${input("confirm", t("repeatPassword"), "password", "required autocomplete=new-password")}${submit(t("checkPassword"))} ${link("settings", title("settings"), "d-text")}</form>`;
       case "notifications":
-        return `<div class="d-box">${row(t("Inbox", "صندوق اعلان‌ها"), btn("all", t("Mark all as read", "خواندن همه"), "d-text"))}${s.events.map((e, i) => row(`<strong>${e.read ? "" : "● "}${l(e.label)}</strong><br>${link(e.target, title(e.target), "d-text")}`, btn("read:" + i, e.read ? t("Mark unread", "علامت‌گذاری به‌عنوان خوانده‌نشده") : t("Mark read", "خواندم"), "d-text"))).join("")}</div>`;
+        return `<div class="d-box">${row(t("inbox"), btn("all", t("markAllAsRead"), "d-text"))}${s.events.map((e, i) => row(`<strong>${e.read ? "" : "● "}${l(e.label)}</strong><br>${link(e.target, title(e.target), "d-text")}`, btn("read:" + i, e.read ? t("markUnread") : t("markRead"), "d-text"))).join("")}</div>`;
       case "project-details": {
         const p = db.projects[s.project];
-        return `<div class="d-feature"><div class="d-box">${pic(p)}<h2>${l(p.name)}</h2><p>${n(p.size)} ${t("m²", "متر مربع")} · ${l(db.stages[p.stage])}</p>${author()}</div><div class="d-box">${field("project", db.projects)}${db.stages.map((v, j) => row(l(v), j < p.stage ? icon("check") : j === p.stage ? t("Current", "مرحله فعلی") : "○")).join("")}${link("messages")} ${link("projects", title("projects"), "d-text")}</div></div>`;
+        return `<div class="d-feature"><div class="d-box">${pic(p)}<h2>${l(p.name)}</h2><p>${n(p.size)} ${t("m")} · ${l(db.stages[p.stage])}</p>${author()}</div><div class="d-box">${field("project", db.projects)}${db.stages.map((v, j) => row(l(v), j < p.stage ? icon("check") : j === p.stage ? t("current") : "○")).join("")}${link("messages")} ${link("projects", title("projects"), "d-text")}</div></div>`;
       }
       case "payment-result":
         return paymentResult();
       case "checkout":
         return !s.order
-          ? `<div class="d-box"><p>${t("Choose credits or a plan first.", "اول بسته اعتبار یا اشتراک را انتخاب کنید.")}</p>${link("pricing")}</div>`
-          : `<div class="d-feature"><div class="d-box"><h2>${product(s.order)}</h2>${row(t("Subtotal", "مبلغ اولیه"), money(price(s.order)))}${row(t("Discount", "تخفیف"), n(s.discount) + "%")}${row(t("Total", "مبلغ پرداختی"), money(total()))}<p>${t("Simulation only. No charge.", "پرداخت نمایشی است. مبلغی کسر نمی‌شود.")}</p><div class="d-payment-actions">${btn("pay", t("Simulate success", "تست پرداخت موفق"))}${btn("fail", t("Simulate failure", "تست پرداخت ناموفق"), "d-text")}</div></div><form class="d-box d-fields" data-form="coupon">${input("coupon", t("Discount code", "کد تخفیف"), "text", "dir=ltr")}<p>${t("Try", "کد نمونه")} ${db.coupon.code}</p>${submit(t("Apply code", "اعمال کد"))} ${link("pricing", title("pricing"), "d-text")}</form></div>`;
+          ? `<div class="d-box"><p>${t("chooseCreditsOrAPlanFirst")}</p>${link("pricing")}</div>`
+          : `<div class="d-feature"><div class="d-box"><h2>${product(s.order)}</h2>${row(t("subtotal"), money(price(s.order)))}${row(t("discount"), n(s.discount) + "%")}${row(t("total2"), money(total()))}<p>${t("simulationOnlyNoCharge")}</p><div class="d-payment-actions">${btn("pay", t("simulateSuccess"))}${btn("fail", t("simulateFailure"), "d-text")}</div></div><form class="d-box d-fields" data-form="coupon">${input("coupon", t("discountCode"), "text", "dir=ltr")}<p>${t("try")} ${db.coupon.code}</p>${submit(t("applyCode"))} ${link("pricing", title("pricing"), "d-text")}</form></div>`;
       case "transactions":
       case "invoices":
-        return `<div class="d-box">${row(t("Demo records · USD", "سوابق آزمایشی · دلار"), link(tab === "transactions" ? "invoices" : "transactions", undefined, "d-text"))}${s.ledger.map((o, i) => row(`<bdi>#${o.id}</bdi> · ${product(o)}<small>${date(o.date)} · ${t("Simulated payment", "پرداخت آزمایشی")}</small>`, money(o.total) + " " + btn("invoice:" + i, t("View invoice", "مشاهده فاکتور"), "d-text"))).join("")}</div>`;
+        return `<div class="d-box">${row(t("demoRecordsUsd"), link(tab === "transactions" ? "invoices" : "transactions", undefined, "d-text"))}${s.ledger.map((o, i) => row(`<bdi>#${o.id}</bdi> · ${product(o)}<small>${date(o.date)} · ${t("simulatedPayment")}</small>`, money(o.total) + " " + btn("invoice:" + i, t("viewInvoice"), "d-text"))).join("")}</div>`;
       case "referral":
-        return `<div class="d-box"><h2>${t("Your invitation link", "لینک دعوت شما")}</h2><p>${t("Sample link. Rewards are illustrative.", "لینک و اعتبارهای هدیه نمایشی هستند.")}</p>${row('<bdi dir="ltr">' + esc(invite) + "</bdi>", btn("copy", t("Copy link", "کپی لینک")))}<h2>${t("Invitation history", "تاریخچه دعوت‌ها")}</h2>${db.invites.map((a) => row(l(a), a[2] ? "+" + n(a[2]) + t(" credits", " اعتبار هدیه") : t("Pending", "در انتظار"))).join("")}</div>`;
+        return `<div class="d-box"><h2>${t("yourInvitationLink")}</h2><p>${t("sampleLinkRewardsAreIllustrative")}</p>${row('<bdi dir="ltr">' + esc(invite) + "</bdi>", btn("copy", t("copyLink")))}<h2>${t("invitationHistory")}</h2>${db.invites.map((a) => row(l(a), a[2] ? "+" + n(a[2]) + t("credits2") : t("pending"))).join("")}</div>`;
       case "consultation": {
         const old = s.sessions[s.editing];
-        return `<div class="d-box">${author()}<p>${t("Sample times in Tehran. No real reservation.", "ساعت‌ها به وقت تهران هستند. رزرو آزمایشی است.")}</p><form class="d-fields" data-form="book"><label>${t("Date", "تاریخ")}<input type="date" name="date" min="${tomorrow()}" value="${old?.date || ""}" required></label><label>${t("Time", "ساعت")}<select name="time">${["10:00", "14:00", "17:30"].map((v) => `<option ${old?.time === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>${submit(old ? t("Reschedule", "تغییر زمان") : t("Book sample appointment", "رزرو آزمایشی"))} ${old ? btn("abortEdit", t("Cancel edit", "انصراف"), "d-text") : link("my-consultations", undefined, "d-text")}</form></div>`;
+        return `<div class="d-box">${author()}<p>${t("sampleTimesInTehranNoReal")}</p><form class="d-fields" data-form="book"><label>${t("date")}<input type="date" name="date" min="${tomorrow()}" value="${old?.date || ""}" required></label><label>${t("time")}<select name="time">${["10:00", "14:00", "17:30"].map((v) => `<option ${old?.time === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>${submit(old ? t("reschedule") : t("bookSampleAppointment"))} ${old ? btn("abortEdit", t("cancelEdit"), "d-text") : link("my-consultations", undefined, "d-text")}</form></div>`;
       }
       case "my-consultations":
-        return `<div class="d-box">${row(author(), btn("bookNew", title("consultation")))}${s.sessions.map((v, i) => row(date(v.date) + " · <bdi>" + v.time + "</bdi>", v.cancelled ? t("Cancelled", "لغوشده") : btn("reschedule:" + i, t("Reschedule", "تغییر زمان"), "d-text") + " " + btn("cancel:" + i, t("Cancel", "لغو جلسه"), "d-text"))).join("") || empty(t("No appointments yet.", "هنوز جلسه‌ای رزرو نکرده‌اید."))}</div>`;
+        return `<div class="d-box">${row(author(), btn("bookNew", title("consultation")))}${s.sessions.map((v, i) => row(date(v.date) + " · <bdi>" + v.time + "</bdi>", v.cancelled ? t("cancelled") : btn("reschedule:" + i, t("reschedule"), "d-text") + " " + btn("cancel:" + i, t("cancel"), "d-text"))).join("") || empty(t("noAppointmentsYet"))}</div>`;
     }
   }
   function messageForm(i) {
-    return `<form data-form="msg" data-design="${i ?? ""}">${i != null ? field("project", db.projects) : ""}<textarea name="text" aria-label="${title("messages")}" required maxlength="1500" placeholder="${t("Write a note…", "پیام خود را بنویسید…")}"></textarea><button class="d-btn">${i != null ? t("Save revision request", "ثبت درخواست اصلاح نمونه") : t("Add sample message", "ثبت پیام نمونه")}</button></form>`;
+    return `<form data-form="msg" data-design="${i ?? ""}">${i != null ? field("project", db.projects) : ""}<textarea name="text" aria-label="${title("messages")}" required maxlength="1500" placeholder="${t("writeANote")}"></textarea><button class="d-btn">${i != null ? t("saveRevisionRequest") : t("addSampleMessage")}</button></form>`;
   }
   let stop = () => {};
   function draw() {
@@ -335,20 +331,20 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
     stop();
     root.innerHTML = `<aside class="d-nav" id="customer-nav">
  <a class="d-logo" dir="ltr" href="#/home"><svg width="30" height="36" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 38V17a16 16 0 0 1 32 0v21H2ZM9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/></svg>ASMA</a>
- ${group("overview", t("Overview", "نمای کلی"), ["overview", "notifications"])}
+ ${group("overview", t("overview"), ["overview", "notifications"])}
  ${group("projects", title("projects"), ["projects", "designs", "favorites", "files"])}
  ${group("studio", title("studio"), ["studio", "questionnaire", "results", "comparison", "tour"])}
- ${group("consultation", t("Consultations", "مشاوره"), ["consultation", "my-consultations", "messages"])}
- ${group("pricing", t("Billing", "امور مالی"), ["pricing", "transactions", "invoices"])}
+ ${group("consultation", t("consultations"), ["consultation", "my-consultations", "messages"])}
+ ${group("pricing", t("billing"), ["pricing", "transactions", "invoices"])}
  ${group("referral", "", ["referral"])}
- ${group("profile", t("Account", "حساب کاربری"), ["profile", "settings"])}
- ${btn("logout", t("Exit demo", "خروج از نسخه نمایشی"), "d-text d-exit")}
- <a class="d-home" href="#/home">${icon("home")}${t("Back to site", "بازگشت به سایت")}</a></aside>
- <button class="d-shade" data-action="menu" aria-label="${t("Close", "بستن")}"></button>
- <div class="d-main"><header class="d-top"><button class="d-menu" data-action="menu" aria-label="${t("Menu", "منو")}" aria-controls="customer-nav" aria-expanded="false">${icon("menu")}</button>
- <strong>${title(tab)}</strong><small>${t("Preview", "نمایشی")}</small><button id="language">${fa ? "EN" : "فارسی"}</button>
- <button class="d-bell" data-action="bell" aria-label="${t("Notifications", "اعلان‌ها")}">${icon("bell")}${unread() ? "<i></i>" : ""}</button><a class="d-avatar" href="${href("profile")}" aria-label="${title("profile")}">${esc((s.profile.name || l(db.user))[0])}</a></header>
- <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("Welcome back, ", "خوش برگشتی، ") + name() : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("New project", "پروژه جدید"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("New design", "طراحی جدید"), "d-btn d-new") : ""}</div>
+ ${group("profile", t("account"), ["profile", "settings"])}
+ ${btn("logout", t("exitDemo"), "d-text d-exit")}
+ <a class="d-home" href="#/home">${icon("home")}${t("backToSite")}</a></aside>
+ <button class="d-shade" data-action="menu" aria-label="${t("close")}"></button>
+ <div class="d-main"><header class="d-top"><button class="d-menu" data-action="menu" aria-label="${t("menu")}" aria-controls="customer-nav" aria-expanded="false">${icon("menu")}</button>
+ <strong>${title(tab)}</strong><small>${t("preview")}</small><button id="language">${translator(fa, "dashboard")("label3")}</button>
+ <button class="d-bell" data-action="bell" aria-label="${t("notifications")}">${icon("bell")}${unread() ? "<i></i>" : ""}</button><a class="d-avatar" href="${href("profile")}" aria-label="${title("profile")}">${esc((s.profile.name || l(db.user))[0])}</a></header>
+ <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("welcomeBack") + name() : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("newProject"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("newDesign"), "d-btn d-new") : ""}</div>
  ${content()}<p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p></section></div>
  <dialog class="d-modal"></dialog>`;
     document.title = "ASMA — " + root.querySelector("h1").textContent;
@@ -362,7 +358,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
   }
   function modal(html) {
     const el = root.querySelector("dialog");
-    el.innerHTML = `<button data-action="close" class="d-close" aria-label="${t("Close", "بستن")}">${icon("close")}</button>${html}`;
+    el.innerHTML = `<button data-action="close" class="d-close" aria-label="${t("close")}">${icon("close")}</button>${html}`;
     el.showModal();
   }
   function feedback(msg) {
@@ -386,7 +382,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         break;
       case "newProject":
         modal(
-          `<h2>${t("New project", "پروژه جدید")}</h2><form data-form="project"><label>${t("Project name", "نام پروژه")}<input name="name" required maxlength="70" pattern=".*[^ ]+.*"></label><label>${t("Area (m²)", "مساحت (متر مربع)")}<input type="number" min="1" max="1000000" step="any" name="size" required></label><button class="d-btn">${t("Add project", "افزودن پروژه")}</button></form>`,
+          `<h2>${t("newProject")}</h2><form data-form="project"><label>${t("projectName")}<input name="name" required maxlength="70" pattern=".*[^ ]+.*"></label><label>${t("areaM")}<input type="number" min="1" max="1000000" step="any" name="size" required></label><button class="d-btn">${t("addProject")}</button></form>`,
         );
         return;
       case "menu":
@@ -406,7 +402,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         return;
       case "logout":
         modal(
-          `<h2>${t("Exit demo?", "خروج از نسخه نمایشی؟")}</h2><p>${t("This clears all demo changes.", "همه تغییرات آزمایشی پاک می‌شوند.")}</p>${btn("exit", t("Exit", "خروج"))}`,
+          `<h2>${t("exitDemo2")}</h2><p>${t("thisClearsAllDemoChanges")}</p>${btn("exit", t("exit"))}`,
         );
         return;
       case "exit":
@@ -426,7 +422,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
       case "copy":
         try {
           await navigator.clipboard.writeText(invite);
-          feedback(t("Link copied", "لینک کپی شد"));
+          feedback(t("linkCopied"));
         } catch {
           modal(`<textarea readonly dir="ltr">${esc(invite)}</textarea>`);
           root.querySelector("dialog textarea").select();
@@ -435,7 +431,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
       case "invoice":
         modal(
           receipt(s.ledger[i]) +
-            btn("print", t("Print / Save PDF", "چاپ یا ذخیره PDF")),
+            btn("print", t("printSavePdf")),
         );
         return;
       case "print":
@@ -475,24 +471,14 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         s.ledger.unshift(order);
         s.order = null;
         s.discount = 0;
-        notify(
-          "billing",
-          "invoices",
-          "New sample invoice",
-          "فاکتور نمونه جدید",
-        );
+        notify("billing", "invoices", "newSampleInvoice");
         location.hash = result;
         return;
       }
       case "cancel":
         s.sessions[i].cancelled = true;
         s.editing = null;
-        notify(
-          "meeting",
-          "my-consultations",
-          "Appointment cancelled",
-          "جلسه لغو شد",
-        );
+        notify("meeting", "my-consultations", "appointmentCancelled");
         break;
       case "reschedule":
       case "bookNew":
@@ -517,7 +503,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         return;
       case "view":
         modal(
-          `<h2>${l(db.designs[i].name)}</h2>${pic(db.designs[i])}<div class="d-line">${btn("edit:" + i, t("Request changes", "درخواست اصلاح"))}${btn("compare:" + i, title("comparison"), "d-text")}</div>`,
+          `<h2>${l(db.designs[i].name)}</h2>${pic(db.designs[i])}<div class="d-line">${btn("edit:" + i, t("requestChanges"))}${btn("compare:" + i, title("comparison"), "d-text")}</div>`,
         );
         return;
       case "edit":
@@ -547,12 +533,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
             );
           s.pair = [s.results[0], s.results[1] ?? (s.results[0] === 0 ? 1 : 0)];
           s.step = 0;
-          notify(
-            "design",
-            "results",
-            "Your sample designs are ready",
-            "طرح‌های نمونه آماده‌اند",
-          );
+          notify("design", "results", "yourSampleDesignsAreReady");
           location.hash = href("results");
           return;
         }
@@ -607,10 +588,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
       )
     ) {
       feedback(
-        t(
-          "Choose a supported file under 20 MB.",
-          "فایل مجاز زیر ۲۰ مگابایت انتخاب کنید.",
-        ),
+        t("chooseASupportedFileUnder20"),
       );
       return;
     }
@@ -629,10 +607,7 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         s.tour = c;
       } catch {
         feedback(
-          t(
-            "Use a valid 2:1 panorama.",
-            "تصویر پانورامای معتبر با نسبت ۲ به ۱ انتخاب کنید.",
-          ),
+          t("useAValid21Panorama"),
         );
         return;
       }
@@ -667,17 +642,12 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
             v.time === time,
         )
       ) {
-        feedback(t("Time already booked", "این زمان قبلاً انتخاب شده است"));
+        feedback(t("timeAlreadyBooked"));
         return;
       }
       s.sessions[s.editing ?? s.sessions.length] = { date, time };
       s.editing = null;
-      notify(
-        "meeting",
-        "my-consultations",
-        "Appointment saved",
-        "زمان جلسه ثبت شد",
-      );
+      notify("meeting", "my-consultations", "appointmentSaved");
       location.hash = href("my-consultations");
       return;
     } else if (
@@ -688,20 +658,17 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
         for (const k in s.profile) s.profile[k] = f.get(k).trim();
       else for (const k in s.prefs) s.prefs[k] = f.has(k);
       draw();
-      feedback(t("Saved for this demo", "تغییرات در نسخه نمایشی ذخیره شد"));
+      feedback(t("savedForThisDemo"));
       return;
     } else if (form.dataset.form === "password") {
       if (f.get("next") !== f.get("confirm"))
-        feedback(t("Passwords do not match", "تکرار رمز یکسان نیست"));
+        feedback(t("passwordsDoNotMatch"));
       else if (f.get("next") === f.get("current"))
-        feedback(t("Choose a different password", "رمز جدید باید متفاوت باشد"));
+        feedback(t("chooseADifferentPassword"));
       else {
         form.reset();
         feedback(
-          t(
-            "Valid format. Password unchanged.",
-            "فرمت معتبر است. رمز واقعی تغییر نکرد.",
-          ),
+          t("validFormatPasswordUnchanged"),
         );
       }
       return;
@@ -711,8 +678,8 @@ ${input("city", t("City", "شهر"))}${save}</form><div class="d-sidecards">${ba
       draw();
       feedback(
         valid
-          ? t("Discount applied", "تخفیف اعمال شد")
-          : t("Invalid code", "کد نامعتبر است"),
+          ? t("discountApplied")
+          : t("invalidCode"),
       );
       return;
     } else {

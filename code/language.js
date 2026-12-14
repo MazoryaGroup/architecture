@@ -1,78 +1,31 @@
-import translations from "../lang/fa.json";
+import en from "../lang/en.json";
+import fa from "../lang/fa.json";
 
-/**
- * ASMA Language Manager
- * Translate static HTML content to Persian
- */
+export function dictionary(locale) {
+  return locale === "fa" || locale === true ? fa : en;
+}
 
-export function localize(root) {
-  if (!root) return;
+export function translator(locale, scope) {
+  const messages = dictionary(locale).ui[scope];
+  return key => messages[key] ?? en.ui[scope][key] ?? key;
+}
 
-  // Translate text nodes
-  const walker = document.createTreeWalker(
-    root,
-    NodeFilter.SHOW_TEXT
-  );
+export function section(key) {
+  return { en: en.content[key], fa: fa.content[key] };
+}
 
-  while (walker.nextNode()) {
-    const text = walker.currentNode;
-    const parent = text.parentElement;
-
-    if (!parent) continue;
-
-    if (parent.closest("script, style, code, pre")) {
-      continue;
-    }
-
-    const original = text.data.trim();
-
-    if (!original) continue;
-
-    const key = original.replace(/\s+/g, " ");
-
-    if (
-      Object.hasOwn(translations, key) &&
-      typeof translations[key] === "string"
-    ) {
-      text.data = text.data.replace(
-        original,
-        () => translations[key]
-      );
-    } else if (/[a-z]/i.test(key) && key !== "ASMA") {
-      parent.dir = "ltr";
-    }
+// Keep the dashboard's in-memory projects and notifications across language changes.
+export function dashboardData() {
+  const { en, fa } = section("dashboard");
+  const db = structuredClone(en);
+  for (const key of ["user", "architect"]) db[key] = [en[key], fa[key]];
+  for (const key of Object.keys(db.nav)) db.nav[key] = [en.nav[key], fa.nav[key]];
+  for (const key of ["projects", "designs", "plans"]) {
+    db[key].forEach((item, i) => { item.name = [item.name, fa[key][i].name]; });
   }
-
-  // Translate HTML attributes
-  const elements = root.querySelectorAll(
-    "[placeholder], [aria-label], [title], [alt], input[type='submit'], input[type='button']"
-  );
-
-  elements.forEach((element) => {
-    const attributes = [
-      "placeholder",
-      "aria-label",
-      "title",
-      "alt",
-    ];
-
-    if (element.matches("input[type='submit'], input[type='button']")) {
-      attributes.push("value");
-    }
-
-    attributes.forEach((attribute) => {
-      const value = element.getAttribute(attribute);
-
-      if (!value) return;
-
-      const key = value.trim().replace(/\s+/g, " ");
-
-      if (
-        Object.hasOwn(translations, key) &&
-        typeof translations[key] === "string"
-      ) {
-        element.setAttribute(attribute, translations[key]);
-      }
-    });
-  });
+  for (const key of ["rooms", "styles", "stages"]) {
+    db[key] = en[key].map((label, i) => [label, fa[key][i]]);
+  }
+  db.invites = en.invites.map((item, i) => [item.name, fa.invites[i].name, item.rewarded]);
+  return db;
 }

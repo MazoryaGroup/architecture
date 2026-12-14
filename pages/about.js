@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import "../css/about.css";
-import mock from "../code/about.mock.json";
+const mock = section("about");
 
 const escapeText = (value) =>
   String(value)
@@ -78,7 +79,7 @@ export default async function About({ lang = "en", signal } = {}) {
           <p class="gap-off hero-v7-description"> ${copy.description} </p>
         </div>
         <div class="overflow-hidden button-wrap">
-          <div> ${button("#/contact-one", copy.start)}
+          <div> ${button("#/contact", copy.start)}
           </div>
         </div>
       </div>
@@ -176,7 +177,7 @@ export default async function About({ lang = "en", signal } = {}) {
       <div class="vflex overview-v3-inner-content desktop-text-center">
         <h2 class="gap-off text-color-white gap-tiny"> ${copy.overviewTitle} </h2>
         <p class="gap-off text-color-white gap-md"> ${copy.overviewText} </p>
-        <div> ${button("#/contact-two", copy.renovate, true)}
+        <div> ${button("#/contact", copy.renovate, true)}
         </div>
       </div>
       <div class="overview-v3-image-v1 radius-xs overflow-hidden">

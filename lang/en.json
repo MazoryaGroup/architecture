@@ -26,5 +26,1735 @@
     "concept": "Concept Created",
     "galleryDescription": "Transform your ideas into beautifully crafted spaces that reflect your lifestyle and elevate modern living experiences.",
     "viewGallery": "View gallery"
+  },
+  "content": {
+    "blogDetails": {
+      "delivering-spaces-that-inspire-comfort-style-and-functionality": {
+        "slug": "delivering-spaces-that-inspire-comfort-style-and-functionality",
+        "title": "Delivering spaces that inspire comfort, style, and functionality",
+        "date": "13 May 2026",
+        "author": "Mary M. Gardner",
+        "role": "Interior Concept Developer",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v5.webp",
+          "srcset": "/images/blog-main-image-v5-p-500.webp 500w, /images/blog-main-image-v5-p-800.webp 800w, /images/blog-main-image-v5-p-1080.webp 1080w, /images/blog-main-image-v5-p-1600.webp 1600w, /images/blog-main-image-v5-p-2000.webp 2000w, /images/blog-main-image-v5-p-2600.webp 2600w, /images/blog-main-image-v5-p-3200.webp 3200w, /images/blog-main-image-v5.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/young-man-in-white-shirt-1-1-.webp"
+        },
+        "sections": [
+          {
+            "title": "Refresh, redefine, and breathe new life into tired interiors",
+            "paragraphs": [
+              "An aging office interior struggled with outdated furniture, poor acoustics, and a layout that hindered collaboration and focused work. Through intentional interior refreshing, we modernized the furnishings, introduced acoustic panels, and reorganized workstations for better flow. The space became more productive, comfortable, and visually inspiring.",
+              "Our interior specialists review acoustics, workflow patterns, and furniture conditions to deliver modern, practical solutions that support productive environments and create stylish, efficient, and professionally refined interior spaces."
+            ]
+          },
+          {
+            "title": "Design a more productive workspace with modern and acoustically considered interior solutions",
+            "paragraphs": [
+              "A refreshed interior strategy helps identify outdated elements, improve workplace acoustics, and introduce modern furnishing solutions throughout. With expert redesign guidance, work environments become more focused, efficient, and visually motivating in a constantly evolving professional landscape.",
+              "Our refresh process identifies aging elements, updates spatial ergonomics, and introduces modern acoustic and aesthetic solutions. With design expertise, clients gain productivity, enhance team comfort, and build a strong foundation for inspiring, functional workspaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Intelligent interior decisions result in spaces that grow more valuable over time",
+          "description": "A luxury residential project faced budget overruns due to poor material planning and unclear design briefs. After a strategic interior review, we streamlined the material selection, tightened the design brief, and aligned every decision with long-term value. Within months, the project was delivered on budget and exceeded the client's expectations completely.",
+          "points": [
+            "Poor material planning leading to costly last-minute design changes",
+            "Unclear design briefs creating miscommunication between all stakeholders",
+            "Inefficient procurement processes increasing project timelines and costs",
+            "Lack of long-term value consideration in furniture and fixture selection",
+            "Slow decision-making cycles disrupting overall project delivery schedules"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          }
+        ]
+      },
+      "how-modern-interior-design-balance-aesthetics": {
+        "slug": "how-modern-interior-design-balance-aesthetics",
+        "title": "How modern interior design balance aesthetics",
+        "date": "13 May 2026",
+        "author": "Marie K. Hall",
+        "role": "Senior Interior Designer",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v1-1-.webp",
+          "srcset": "/images/blog-main-image-v1-20-1-p-500.webp 500w, /images/blog-main-image-v1-20-1-p-800.webp 800w, /images/blog-main-image-v1-20-1-p-1080.webp 1080w, /images/blog-main-image-v1-20-1-p-1600.webp 1600w, /images/blog-main-image-v1-20-1-p-2000.webp 2000w, /images/blog-main-image-v1-20-1-p-2600.webp 2600w, /images/blog-main-image-v1-1-.webp 3344w"
+        },
+        "avatar": {
+          "src": "/images/woman-in-red-outfit-bdn7t.webp"
+        },
+        "sections": [
+          {
+            "title": "Simplify, design and elevate your interior spaces",
+            "paragraphs": [
+              "A growing space faced challenges with inefficient layouts, inconsistent design flow, and unclear aesthetic direction. Through strategic interior planning, we optimized layouts, introduced cohesive design concepts, and aligned every element with the client’s vision. Within months, the space transformed into a functional, visually harmonious environment.",
+              "Our experts analyze design trends, spatial needs, and functional requirements to deliver creative, practical solutions that support confident decisions and create stylish, efficient, and sustainable interior spaces."
+            ]
+          },
+          {
+            "title": "Build a stronger living space with reliable and scalable interior design solutions",
+            "paragraphs": [
+              "A well-defined interior strategy helps identify design challenges, improve space planning, and unlock new possibilities. With the right expertise and guidance, spaces become more functional, efficient, and visually appealing in a constantly evolving design landscape.",
+              "Our interior design approach helps identify spatial gaps, optimize layouts, and create scalable design solutions. With expert guidance, clients gain clarity, enhance functionality, and build a strong foundation for beautiful, efficient living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "The future of interior design begins with intelligent and innovative solutions",
+          "description": "A mid-sized space faced challenges with inefficient layouts and inconsistent design flow. After a structured design approach, we optimized layouts, introduced cohesive concepts, and aligned the space with functional needs. Within months, efficiency improved and the overall experience became more comfortable, organized, and visually appealing.",
+          "points": [
+            "Poor space planning and layout utilization",
+            "Inefficient design budgeting and material selection",
+            "Limited visibility in overall design direction",
+            "Lack of functional and aesthetic balance",
+            "Slow adaptation to evolving design trends"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          },
+          {
+            "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+            "title": "Turning spaces into inspiring lifestyle experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v4.webp",
+              "srcset": "/images/blog-thumbnail-image-v4-p-500.webp 500w, /images/blog-thumbnail-image-v4-p-800.webp 800w, /images/blog-thumbnail-image-v4-p-1080.webp 1080w, /images/blog-thumbnail-image-v4.webp 1440w"
+            }
+          }
+        ]
+      },
+      "trending-and-innovation-in-interior-design": {
+        "slug": "trending-and-innovation-in-interior-design",
+        "title": "Trending and innovation in interior design",
+        "date": "13 May 2026",
+        "author": "Jason Miller",
+        "role": "Creative Interior Stylist",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v2-1-.webp",
+          "srcset": "/images/blog-main-image-v2-20-1-p-500.webp 500w, /images/blog-main-image-v2-20-1-p-800.webp 800w, /images/blog-main-image-v2-20-1-p-1080.webp 1080w, /images/blog-main-image-v2-20-1-p-1600.webp 1600w, /images/blog-main-image-v2-20-1-p-2000.webp 2000w, /images/blog-main-image-v2-20-1-p-2600.webp 2600w, /images/blog-main-image-v2-20-1-p-3200.webp 3200w, /images/blog-main-image-v2-1-.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/profile-image-three-1-.webp"
+        },
+        "sections": [
+          {
+            "title": "Transform, reimagine, and refine your living environment",
+            "paragraphs": [
+              "A modern home faced issues with poor lighting, cluttered layouts, and mismatched furniture styles. Through careful interior curation, we restructured each zone, selected cohesive furnishings, and aligned every detail with the homeowner's lifestyle. Within weeks, the space evolved into a warm, balanced, and deeply personal sanctuary.",
+              "Our specialists assess lighting conditions, spatial flow, and furniture proportions to deliver thoughtful, precise solutions that support comfortable living and create stylish, efficient, and emotionally resonant interior spaces."
+            ]
+          },
+          {
+            "title": "Craft a more connected home with purposeful and layered interior design strategies",
+            "paragraphs": [
+              "A clear interior vision helps identify spatial weaknesses, improve room functionality, and unlock fresh design opportunities. With the right creative direction and planning, every room becomes more inviting, efficient, and visually coherent in a constantly shifting design landscape.",
+              "Our design methodology helps locate spatial imbalances, refine furniture arrangements, and introduce layered aesthetic solutions. With expert creative input, clients gain confidence, improve daily comfort, and establish a strong foundation for beautiful, lasting living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "The foundation of beautiful interiors lies in precision planning and clear vision",
+          "description": "A mid-sized retail space faced challenges with poor customer flow and inconsistent visual branding throughout. After a structured interior approach, we redesigned traffic paths, introduced brand-aligned materials, and unified the entire space with a coherent aesthetic direction. Within months, customer engagement improved and the brand presence became far more impactful.",
+          "points": [
+            "Poor customer traffic flow and inefficient spatial navigation",
+            "Inconsistent visual branding across walls, floors, and fixtures",
+            "Limited product visibility due to inadequate display lighting",
+            "Lack of cohesive material selection and surface finish direction",
+            "Slow integration of brand identity into the physical environment"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          },
+          {
+            "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+            "title": "Turning spaces into inspiring lifestyle experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v4.webp",
+              "srcset": "/images/blog-thumbnail-image-v4-p-500.webp 500w, /images/blog-thumbnail-image-v4-p-800.webp 800w, /images/blog-thumbnail-image-v4-p-1080.webp 1080w, /images/blog-thumbnail-image-v4.webp 1440w"
+            }
+          }
+        ]
+      },
+      "transforming-spaces-into-experiences": {
+        "slug": "transforming-spaces-into-experiences",
+        "title": "Transforming spaces into experiences",
+        "date": "13 May 2026",
+        "author": "Jessica R. Medina",
+        "role": "Residential Design Specialist",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v3-1-.webp",
+          "srcset": "/images/blog-main-image-v3-20-1-p-500.webp 500w, /images/blog-main-image-v3-20-1-p-800.webp 800w, /images/blog-main-image-v3-20-1-p-1080.webp 1080w, /images/blog-main-image-v3-20-1-p-1600.webp 1600w, /images/blog-main-image-v3-20-1-p-2000.webp 2000w, /images/blog-main-image-v3-20-1-p-2600.webp 2600w, /images/blog-main-image-v3-20-1-p-3200.webp 3200w, /images/blog-main-image-v3-1-.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/qmryydvlprzvifriokbszkokxmwqmdathrtgsbro2c6mbo-1-3-.webp"
+        },
+        "sections": [
+          {
+            "title": "Curate, balance, and personalize every corner of your home",
+            "paragraphs": [
+              "A family home suffered from inconsistent styling, poor traffic flow, and rooms that felt disconnected from one another. Through holistic interior curation, we unified color palettes, improved circulation paths, and connected each space with a shared visual language. Within weeks, the entire home felt cohesive, calm, and thoughtfully designed.",
+              "Our team studies room connectivity, color psychology, and lifestyle patterns to deliver refined, practical solutions that support harmonious living and create stylish, balanced, and deeply personalized interior environments."
+            ]
+          },
+          {
+            "title": "Build a more unified home with consistent and well-considered interior design solutions",
+            "paragraphs": [
+              "A unified interior approach helps identify disconnected spaces, improve visual continuity, and introduce cohesive design elements throughout. With expert curation and direction, homes become more harmonious, efficient, and visually satisfying in a rapidly changing interior design world.",
+              "Our curation process highlights visual inconsistencies, aligns spatial narratives, and delivers consistent aesthetic solutions. With creative guidance, clients achieve clarity, improve home harmony, and establish a solid foundation for beautiful, coherent living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Elevating interior quality starts with understanding how people truly live and work",
+          "description": "A home office space struggled with poor ergonomics, distracting visual clutter, and insufficient task lighting throughout. After a focused redesign process, we introduced ergonomic furniture, cleared visual noise, and layered purposeful lighting across the workspace. Within weeks, daily productivity increased and the room became genuinely inspiring to work in.",
+          "points": [
+            "Poor ergonomic furniture choices reducing comfort and productivity",
+            "Visual clutter disrupting focus and creating mental fatigue daily",
+            "Insufficient task lighting causing eye strain and poor visibility",
+            "Lack of organized storage reducing workflow efficiency significantly",
+            "Weak acoustic treatment allowing noise to disrupt concentration"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+            "title": "Turning spaces into inspiring lifestyle experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v4.webp",
+              "srcset": "/images/blog-thumbnail-image-v4-p-500.webp 500w, /images/blog-thumbnail-image-v4-p-800.webp 800w, /images/blog-thumbnail-image-v4-p-1080.webp 1080w, /images/blog-thumbnail-image-v4.webp 1440w"
+            }
+          }
+        ]
+      },
+      "redefining-interiors-through-thoughtful-inspiring-design": {
+        "slug": "redefining-interiors-through-thoughtful-inspiring-design",
+        "title": "Redefining interiors through thoughtful, inspiring design",
+        "date": "13 May 2026",
+        "author": "Tiffany A. Irwin",
+        "role": "Modern Living Design Expert",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v6.webp",
+          "srcset": "/images/blog-main-image-v6-p-500.webp 500w, /images/blog-main-image-v6-p-800.webp 800w, /images/blog-main-image-v6-p-1080.webp 1080w, /images/blog-main-image-v6-p-1600.webp 1600w, /images/blog-main-image-v6-p-2000.webp 2000w, /images/blog-main-image-v6-p-2600.webp 2600w, /images/blog-main-image-v6-p-3200.webp 3200w, /images/blog-main-image-v6.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/portrait-image.webp"
+        },
+        "sections": [
+          {
+            "title": "Layer, texture, and deepen the visual richness of your interiors",
+            "paragraphs": [
+              "A penthouse living space felt cold and sterile despite its premium location, lacking warmth, texture, and a genuine sense of character. Through careful material layering, we introduced natural textiles, warm stone surfaces, and rich wooden accents throughout. Within weeks, the space radiated luxury, warmth, and unmistakable personal character.",
+              "Our material consultants assess surface finishes, textile combinations, and tonal depth to deliver luxurious, tactile solutions that support elevated living and create stylish, warm, and visually layered interior environments for discerning modern clients."
+            ]
+          },
+          {
+            "title": "Achieve a more luxurious home feel with rich and carefully considered material layering strategies",
+            "paragraphs": [
+              "A layered interior approach helps identify surface monotony, improve tactile variety, and introduce depth through carefully chosen materials. With skilled material direction, homes become warmer, more luxurious, and visually richer in a constantly shifting high-end interior design landscape.",
+              "Our material layering process identifies flat surfaces, introduces warm contrasting textures, and delivers richly finished aesthetic solutions. With expert guidance, clients gain warmth, improve sensory comfort, and build a strong foundation for deeply luxurious living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Refined interior spaces begin with the courage to simplify, edit, and reimagine boldly",
+          "description": "A living room felt visually overwhelming due to excessive furniture, competing patterns, and no clear focal point. After a bold interior editing process, we removed redundant pieces, unified the pattern language, and created a strong central focal point. Within weeks, the room felt dramatically calmer, more spacious, and elegantly curated throughout.",
+          "points": [
+            "Excessive furniture overcrowding rooms and restricting natural movement",
+            "Competing patterns creating visual confusion and aesthetic restlessness",
+            "Absent focal points leaving rooms feeling directionless and incomplete",
+            "Poor negative space management reducing the sense of openness significantly",
+            "Limited editorial discipline resulting in accumulated and mismatched styling"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          }
+        ]
+      },
+      "building-immersive-spaces-that-inspire-connection": {
+        "slug": "building-immersive-spaces-that-inspire-connection",
+        "title": "Building immersive spaces that inspire connection",
+        "date": "13 May 2026",
+        "author": "Ryan Cooper",
+        "role": "Interior Architecture Specialist",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v8.webp",
+          "srcset": "/images/blog-main-image-v8-p-500.webp 500w, /images/blog-main-image-v8-p-800.webp 800w, /images/blog-main-image-v8-p-1080.webp 1080w, /images/blog-main-image-v8-p-1600.webp 1600w, /images/blog-main-image-v8-p-2000.webp 2000w, /images/blog-main-image-v8-p-2600.webp 2600w, /images/blog-main-image-v8-p-3200.webp 3200w, /images/blog-main-image-v8.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/profile-image-nine.webp"
+        },
+        "sections": [
+          {
+            "title": "Harmonize, illuminate, and elevate your space through light design",
+            "paragraphs": [
+              "A commercial showroom lacked visual impact due to poor lighting placement, flat ambient light, and an absence of dramatic focal points. Through expert lighting design, we layered ambient, accent, and task lighting to create depth, drama, and a welcoming atmosphere. The showroom transformed into an immersive, memorable, and visually stunning environment.",
+              "Our lighting designers analyze natural light, fixture placement, and layering techniques to deliver impactful, atmosphere-defining solutions that support engaging spaces and create stylish, dramatic, and functionally luminous interior environments for every client."
+            ]
+          },
+          {
+            "title": "Create a more dramatic interior atmosphere with layered and strategically placed lighting design",
+            "paragraphs": [
+              "A refined lighting strategy helps identify flat illumination zones, improve focal point visibility, and introduce layered light solutions throughout. With expert lighting direction, spaces become more dramatic, functional, and visually captivating in a constantly evolving modern interior design landscape.",
+              "Our lighting design process identifies underlit zones, layers ambient and accent sources, and delivers atmosphere-driven illumination solutions. With professional lighting expertise, clients gain visual drama, enhance spatial depth, and build a strong foundation for beautifully lit living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Sustainable interior design combines responsible choices with lasting visual elegance",
+          "description": "A corporate office sought to reduce its environmental impact while maintaining a high-end professional aesthetic. After a sustainability-focused interior review, we sourced certified materials, introduced energy-efficient lighting, and replaced fast-furniture with durable, responsibly made alternatives. Within months, the office met its sustainability targets without compromising design quality.",
+          "points": [
+            "Unsustainable material sourcing increasing the project's environmental footprint",
+            "Energy-inefficient lighting raising operational costs and carbon emissions",
+            "Fast-furniture choices reducing long-term durability and lifecycle value",
+            "Poor indoor air quality from synthetic materials and inadequate ventilation",
+            "Limited integration of sustainable design principles into the overall brief"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          }
+        ]
+      },
+      "turning-spaces-into-inspiring-lifestyle-experiences": {
+        "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+        "title": "Turning spaces into inspiring lifestyle experiences",
+        "date": "13 May 2026",
+        "author": "Richard A. Woods",
+        "role": "Contemporary Space Planner",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v4-1-.webp",
+          "srcset": "/images/blog-main-image-v4-20-1-p-500.webp 500w, /images/blog-main-image-v4-20-1-p-800.webp 800w, /images/blog-main-image-v4-20-1-p-1080.webp 1080w, /images/blog-main-image-v4-20-1-p-1600.webp 1600w, /images/blog-main-image-v4-20-1-p-2000.webp 2000w, /images/blog-main-image-v4-20-1-p-2600.webp 2600w, /images/blog-main-image-v4-20-1-p-3200.webp 3200w, /images/blog-main-image-v4-1-.webp 3346w"
+        },
+        "avatar": {
+          "sizes": "100vw",
+          "src": "/images/contemplative-portrait-in-green-pv02b.webp",
+          "srcset": "/images/contemplative-portrait-in-green-pv02b-p-500.webp 500w, /images/contemplative-portrait-in-green-pv02b.webp 518w"
+        },
+        "sections": [
+          {
+            "title": "Inspire, organize, and elevate the atmosphere of your space",
+            "paragraphs": [
+              "A studio apartment struggled with limited storage, undefined zones, and a visually overwhelming mix of styles and textures. Through strategic interior organization, we created distinct functional areas, introduced smart storage, and brought a clean, minimal aesthetic to every corner. The space became surprisingly open and effortlessly stylish.",
+              "Our designers examine zone definition, storage needs, and texture balance to deliver creative, functional solutions that support organized living and create stylish, minimal, and visually calming interior environments for modern everyday life."
+            ]
+          },
+          {
+            "title": "Create a more functional living area with smart and space-conscious interior design approaches",
+            "paragraphs": [
+              "A well-organized interior strategy helps identify clutter patterns, improve zone efficiency, and introduce clever storage solutions throughout. With skilled design thinking, small spaces become far more functional, comfortable, and visually appealing in a constantly demanding modern living landscape.",
+              "Our organizational design process pinpoints inefficiencies, restructures spatial zones, and delivers smart storage-driven solutions. With professional input, clients gain control, improve daily functionality, and build a strong foundation for clean, efficient living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Thoughtful interior design creates spaces that support wellbeing and daily comfort",
+          "description": "A wellness studio faced challenges with harsh lighting, cold surfaces, and a spatial layout that felt clinical. After a holistic interior transformation, we introduced warm finishes, softened the lighting scheme, and reorganized the layout to feel calm and welcoming. Within months, client retention improved and the studio earned consistently positive reviews.",
+          "points": [
+            "Harsh overhead lighting creating an unwelcoming clinical atmosphere",
+            "Cold surface materials reducing feelings of warmth and relaxation",
+            "Poor spatial layout disrupting the natural flow of wellness activities",
+            "Limited use of biophilic elements reducing connection with nature",
+            "Slow adaptation of the environment to seasonal mood and energy shifts"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          }
+        ]
+      },
+      "designing-interiors-that-reflect-comfort-and-elegance": {
+        "slug": "designing-interiors-that-reflect-comfort-and-elegance",
+        "title": "Designing interiors that reflect comfort and elegance",
+        "date": "13 May 2026",
+        "author": "David Turner",
+        "role": "Lead Space Designer",
+        "cover": {
+          "sizes": "100vw",
+          "src": "/images/blog-main-image-v7.webp",
+          "srcset": "/images/blog-main-image-v7-p-500.webp 500w, /images/blog-main-image-v7-p-800.webp 800w, /images/blog-main-image-v7-p-1080.webp 1080w, /images/blog-main-image-v7-p-1600.webp 1600w, /images/blog-main-image-v7-p-2000.webp 2000w, /images/blog-main-image-v7-p-2600.webp 2600w, /images/blog-main-image-v7-p-3200.webp 3200w, /images/blog-main-image-v7.webp 3346w"
+        },
+        "avatar": {
+          "src": "/images/young-man-in-white-shirt-1-1-.webp"
+        },
+        "sections": [
+          {
+            "title": "Plan, execute, and deliver beautifully functional modular interiors",
+            "paragraphs": [
+              "A growing family needed flexible spaces that could adapt to changing needs without costly renovations or structural changes. Through smart modular interior planning, we introduced convertible furniture, movable partitions, and adaptable layouts across every key room. The home became remarkably versatile, growing effortlessly alongside the family's evolving lifestyle.",
+              "Our modular design experts assess flexibility needs, lifestyle changes, and spatial adaptability to deliver intelligent, scalable solutions that support evolving living and create stylish, functional, and future-ready interior environments."
+            ]
+          },
+          {
+            "title": "Build a more adaptable home with intelligent and future-focused modular interior design planning",
+            "paragraphs": [
+              "A modular interior strategy helps identify rigid spatial layouts, improve room adaptability, and introduce flexible furniture-driven solutions throughout. With smart modular thinking, homes become more versatile, efficient, and visually dynamic in a constantly changing modern family living landscape.",
+              "Our modular planning process identifies inflexible areas, introduces convertible spatial solutions, and delivers adaptable layout-driven designs. With expert planning, clients gain flexibility, improve everyday functionality, and build a strong foundation for future-ready living spaces."
+            ]
+          }
+        ],
+        "images": [
+          {
+            "sizes": "100vw",
+            "src": "/images/feature-image-one.webp",
+            "srcset": "/images/feature-image-one-p-500.webp 500w, /images/feature-image-one-p-800.webp 800w, /images/feature-image-one.webp 938w"
+          },
+          {
+            "sizes": "100vw",
+            "src": "/images/featured-image-two-4-.webp",
+            "srcset": "/images/featured-20image-20two-20-4-p-500.webp 500w, /images/featured-20image-20two-20-4-p-800.webp 800w, /images/featured-image-two-4-.webp 938w"
+          }
+        ],
+        "summary": {
+          "title": "Every successful interior project begins with listening carefully to the client's story",
+          "description": "A hospitality suite lacked personality due to generic furnishings, impersonal artwork, and a forgettable color story. After a client-focused interior process, we sourced bespoke pieces, introduced narrative-driven artwork, and built a color palette around the guest experience. Within months, the suite became the most requested room in the property.",
+          "points": [
+            "Generic furnishings failing to create a memorable or unique guest experience",
+            "Impersonal artwork with no emotional connection to the space or story",
+            "Forgettable color palette lacking depth, warmth, and distinctive character",
+            "Poor material storytelling reducing the sense of place and belonging",
+            "Limited bespoke design elements reducing the perceived value of the space"
+          ]
+        },
+        "label": "Our BLOG",
+        "heading": "Explore modern interior design",
+        "accent": "ideas and inspiration",
+        "related": [
+          {
+            "slug": "how-modern-interior-design-balance-aesthetics",
+            "title": "How modern interior design balance aesthetics",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v1-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+            }
+          },
+          {
+            "slug": "trending-and-innovation-in-interior-design",
+            "title": "Trending and innovation in interior design",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v2-1-.webp",
+              "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+            }
+          },
+          {
+            "slug": "transforming-spaces-into-experiences",
+            "title": "Transforming spaces into experiences",
+            "date": "13 May 2026",
+            "image": {
+              "sizes": "100vw",
+              "src": "/images/blog-thumbnail-image-v3.webp",
+              "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+            }
+          }
+        ]
+      }
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Get in touch with us",
+      "button": "Design your space",
+      "heading": "Frequently asked questions about our consulting services",
+      "items": [
+        {
+          "question": "Do I need to hire an architect for my project?",
+          "answer": "We offer a full range of services including architectural design, interior planning, and project management — no need to hire separately. Our team handles everything from initial consultation through to final completion."
+        },
+        {
+          "question": "How long will it take to complete my design project?",
+          "answer": "Timelines vary by project size — a single room takes two to four weeks, while a full redesign may take several months. We provide a clear schedule and keep you informed at every stage."
+        },
+        {
+          "question": "Can you redesign or renovate existing spaces?",
+          "answer": "We specialize in transforming existing spaces into refreshed, functional interiors tailored to your lifestyle. Our team assesses your space and builds a plan to enhance both aesthetics and everyday functionality."
+        },
+        {
+          "question": "Do you source furniture and materials for projects?",
+          "answer": "We handle the entire sourcing process — selecting furniture, materials, and finishes that align with your vision and budget. Our trusted supplier network manages all deliveries and installations on your behalf."
+        },
+        {
+          "question": "What is your design process?",
+          "answer": "We begin with an in-depth consultation, then develop concepts and visual proposals refined by your feedback. Once approved, our team manages full execution and oversees every detail through to final handover."
+        },
+        {
+          "question": "How do you establish your design fees?",
+          "answer": "Our fees are based on project scope, size, and complexity — fully transparent with no hidden costs. We provide a clear, itemized quote after the initial consultation so you know exactly what to expect."
+        }
+      ]
+    },
+    "projects": {
+      "title": "Crafting interiors that",
+      "middle": "combine elegance,",
+      "last": "functionality, and personal expression",
+      "description": "Transforming spaces into personalized, stylish, and functional interiors that combine comfort, innovation, and elegance, creating environments that elevate your lifestyle.",
+      "label": "Our work",
+      "heading": "Designed spaces that",
+      "accent": "inspire",
+      "closing": "beyond appearance alone",
+      "projectLabel": "Project",
+      "projects": [
+        {
+          "slug": "coastal-luxury-lifestyle",
+          "title": "Coastal luxury lifestyle",
+          "description": "Sun-drenched seaside living with effortless elegance",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "src": "/images/thumbnail-image-two.webp",
+          "srcset": "/images/thumbnail-image-two-p-500.webp 500w, /images/thumbnail-image-two-p-800.webp 800w, /images/thumbnail-image-two-p-1080.webp 1080w, /images/thumbnail-image-two-p-1600.webp 1600w, /images/thumbnail-image-two.webp 2313w"
+        },
+        {
+          "slug": "ocean-crest-living",
+          "title": "Ocean crest living",
+          "description": "Where ocean views meet sophisticated interior design",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "src": "/images/modern-minimalist-living-room-wjzay.webp",
+          "srcset": "/images/modern-minimalist-living-room-wjzay-p-500.webp 500w, /images/modern-minimalist-living-room-wjzay-p-800.webp 800w, /images/modern-minimalist-living-room-wjzay-p-1080.webp 1080w, /images/modern-minimalist-living-room-wjzay-p-1600.webp 1600w, /images/modern-minimalist-living-room-wjzay-p-2000.webp 2000w, /images/modern-minimalist-living-room-wjzay.webp 2298w"
+        },
+        {
+          "slug": "azure-bay-residence",
+          "title": "Azure bay residence",
+          "description": "Coastal elegance designed for serene modern living",
+          "src": "/images/minimalist-interior-design-91jyv.avif"
+        },
+        {
+          "slug": "the-art-of-living",
+          "title": "The art of living",
+          "description": "A refined sanctuary of comfort and elegance",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "src": "/images/modern-minimalist-interior-dkkzl-2-.webp",
+          "srcset": "/images/modern-minimalist-interior-dkkzl-20-2-p-500.webp 500w, /images/modern-minimalist-interior-dkkzl-20-2-p-800.webp 800w, /images/modern-minimalist-interior-dkkzl-20-2-p-1080.webp 1080w, /images/modern-minimalist-interior-dkkzl-2-.webp 1365w"
+        },
+        {
+          "slug": "harmony-interiors",
+          "title": "Harmony interiors",
+          "description": "Creating balanced spaces with elegance and comfort",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "src": "/images/thumbnail-image-six.webp",
+          "srcset": "/images/thumbnail-image-six-p-500.webp 500w, /images/thumbnail-image-six-p-800.webp 800w, /images/thumbnail-image-six-p-1080.webp 1080w, /images/thumbnail-image-six-p-1600.webp 1600w, /images/thumbnail-image-six-p-2000.webp 2000w, /images/thumbnail-image-six.webp 2313w"
+        },
+        {
+          "slug": "vistara-spaces",
+          "title": "Vistara spaces",
+          "description": "Where vision meets beautifully crafted living spaces",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "src": "/images/thumbnail-image-five.webp",
+          "srcset": "/images/thumbnail-image-five-p-500.webp 500w, /images/thumbnail-image-five-p-800.webp 800w, /images/thumbnail-image-five-p-1080.webp 1080w, /images/thumbnail-image-five-p-1600.webp 1600w, /images/thumbnail-image-five-p-2000.webp 2000w, /images/thumbnail-image-five.webp 2313w"
+        }
+      ]
+    },
+    "dashboard": {
+      "user": "Nika",
+      "architect": "Ryan Cooper",
+      "credits": 18,
+      "quota": 30,
+      "projects": [
+        {
+          "name": "Hillside Villa",
+          "image": "home-hero-image-p-1080",
+          "stage": 2,
+          "size": 280
+        },
+        {
+          "name": "Garden Apartment",
+          "image": "living-area-p-500",
+          "stage": 1,
+          "size": 115
+        },
+        {
+          "name": "Stone House",
+          "image": "thumbnail-image-five-p-500",
+          "stage": 3,
+          "size": 195
+        }
+      ],
+      "designs": [
+        {
+          "name": "Warm minimalism",
+          "image": "about-three-hero-image-4-p-800",
+          "room": 0,
+          "style": 0
+        },
+        {
+          "name": "Oak kitchen",
+          "image": "service-three-hover-image-1-p-500",
+          "room": 1,
+          "style": 1
+        },
+        {
+          "name": "Sculpted light",
+          "image": "thumbnail-image-five-p-500",
+          "room": 2,
+          "style": 2
+        },
+        {
+          "name": "Sunlit lounge",
+          "image": "living-area-p-500",
+          "room": 0,
+          "style": 1
+        },
+        {
+          "name": "Quiet retreat",
+          "image": "about-three-hero-image-6-p-500",
+          "room": 0,
+          "style": 2
+        },
+        {
+          "name": "Courtyard villa",
+          "image": "home-hero-image-p-1080",
+          "room": 2,
+          "style": 0
+        }
+      ],
+      "rooms": [
+        "Living room",
+        "Kitchen",
+        "Exterior"
+      ],
+      "styles": [
+        "Minimal",
+        "Contemporary",
+        "Organic"
+      ],
+      "stages": [
+        "Brief",
+        "Concept",
+        "Design review",
+        "Delivered"
+      ],
+      "plans": [
+        {
+          "name": "Essential",
+          "credits": 10,
+          "monthly": 9,
+          "yearly": 90
+        },
+        {
+          "name": "Studio",
+          "credits": 30,
+          "monthly": 19,
+          "yearly": 190
+        },
+        {
+          "name": "Pro",
+          "credits": 80,
+          "monthly": 39,
+          "yearly": 390
+        }
+      ],
+      "nav": {
+        "overview": "Overview",
+        "projects": "My projects",
+        "designs": "Design history",
+        "favorites": "Favorites",
+        "files": "Files",
+        "messages": "Messages",
+        "studio": "AI Studio",
+        "questionnaire": "Design brief",
+        "results": "AI results",
+        "comparison": "Compare designs",
+        "tour": "360° tour",
+        "consultation": "Book consultation",
+        "pricing": "Plans & credits",
+        "profile": "Profile",
+        "settings": "Settings",
+        "change-password": "Change password",
+        "notifications": "Notifications",
+        "transactions": "Transactions",
+        "invoices": "Invoices",
+        "payment-result": "Payment result",
+        "checkout": "Checkout",
+        "referral": "Invite friends",
+        "project-details": "Project details",
+        "my-consultations": "My consultations"
+      },
+      "profile": {
+        "email": "nika@example.com",
+        "phone": "",
+        "city": ""
+      },
+      "pack": {
+        "credits": 10,
+        "price": 7
+      },
+      "coupon": {
+        "code": "ASMA10",
+        "percent": 10
+      },
+      "invites": [
+        {
+          "name": "Mina",
+          "rewarded": 5
+        },
+        {
+          "name": "Aria",
+          "rewarded": 0
+        }
+      ]
+    },
+    "contact": {
+      "label": "Contact us",
+      "title": "Get in touch with us",
+      "start": "Design your space",
+      "call": "Call now",
+      "phone": "(888) 456-7890",
+      "tel": "8884567890",
+      "emailLabel": "Email",
+      "email": "info@example.com",
+      "find": "Find us",
+      "address": "123 Riverbend, California 94025, USA",
+      "formTitle": "Request info",
+      "description": "Tell us about your space, your goals and your budget. Our architecture team can help you plan the next steps.",
+      "name": "Your name*",
+      "phoneLabel": "Phone number*",
+      "emailField": "Email address*",
+      "message": "Message",
+      "submit": "Submit inquiry",
+      "types": [
+        {
+          "value": "",
+          "label": "Project type"
+        },
+        {
+          "value": "Residential",
+          "label": "Residential"
+        },
+        {
+          "value": "Office space",
+          "label": "Office space"
+        },
+        {
+          "value": "Retail store",
+          "label": "Retail store"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "budgets": [
+        {
+          "value": "",
+          "label": "Budget range"
+        },
+        {
+          "value": "Under $5,000",
+          "label": "Under $5,000"
+        },
+        {
+          "value": "$5,000 – $15,000",
+          "label": "$5,000 – $15,000"
+        },
+        {
+          "value": "$15,000 – $30,000",
+          "label": "$15,000 – $30,000"
+        },
+        {
+          "value": "$30,000 – $50,000",
+          "label": "$30,000 – $50,000"
+        },
+        {
+          "value": "Above $50,000",
+          "label": "Above $50,000"
+        }
+      ]
+    },
+    "home": {
+      "stats": [
+        {
+          "title": "Years of experience",
+          "description": "Proven expertise backed by years of delivering high-quality interior design solutions with trust.",
+          "value": 25,
+          "suffix": "+"
+        },
+        {
+          "title": "Work completed",
+          "description": "Diverse interior projects completed with precision, creativity, and client satisfaction.",
+          "value": 1450,
+          "suffix": "+"
+        },
+        {
+          "title": "Satisfied client",
+          "description": "Building lasting relationships by delivering exceptional interior design experiences.",
+          "value": 98,
+          "suffix": "%"
+        }
+      ],
+      "services": [
+        {
+          "title": "Consultation",
+          "images": [
+            {
+              "src": "/images/home-one-service-image.webp",
+              "srcset": "/images/home-one-service-image-p-500.webp 500w, /images/home-one-service-image.webp 746w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+            },
+            {
+              "src": "/images/home-one-service-image-two.webp",
+              "srcset": "/images/home-one-service-image-two-p-500.webp 500w, /images/home-one-service-image-two.webp 688w",
+              "sizes": "(max-width: 688px) 100vw, 688px"
+            }
+          ]
+        },
+        {
+          "title": "Interior",
+          "images": [
+            {
+              "src": "/images/home-one-sticky-image-v4.webp",
+              "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+            },
+            {
+              "src": "/images/home-1-service-image.webp",
+              "srcset": "/images/home-1-service-image-p-500.webp 500w, /images/home-1-service-image.webp 734w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 734px"
+            }
+          ]
+        },
+        {
+          "title": "3d rendering",
+          "images": [
+            {
+              "src": "/images/home-blog-image.webp",
+              "srcset": "/images/home-blog-image-p-500.webp 500w, /images/home-blog-image.webp 746w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+            },
+            {
+              "src": "/images/home-one-service-image-4d1986.webp",
+              "srcset": "/images/home-one-service-image-p-500-33fc08.webp 500w, /images/home-one-service-image-4d1986.webp 646w",
+              "sizes": "(max-width: 646px) 100vw, 646px"
+            }
+          ]
+        },
+        {
+          "title": "Space planning",
+          "images": [
+            {
+              "src": "/images/home-one-sticky-image-v3.webp",
+              "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+            },
+            {
+              "src": "/images/project-image-v1.webp",
+              "srcset": "/images/project-image-v1-p-500.webp 500w, /images/project-image-v1.webp 746w",
+              "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+            }
+          ]
+        }
+      ],
+      "solutions": [
+        {
+          "title": "Modern interior design",
+          "description": "We create thoughtfully designed interior spaces that blend functionality, comfort, and aesthetics, tailored to modern lifestyles while reflecting personal taste and enhancing everyday living experiences.",
+          "image": {
+            "src": "/images/service-faq-image.webp",
+            "srcset": "/images/service-faq-image-p-500.webp 500w, /images/service-faq-image.webp 533w",
+            "sizes": "(max-width: 533px) 100vw, 533px"
+          }
+        },
+        {
+          "title": "Custom interiors design",
+          "description": "We craft bespoke interior spaces that reflect your unique personality, combining premium materials, artistic vision, and practical design to transform any room into a personalized haven of timeless elegance.",
+          "image": {
+            "src": "/images/interior-design-v1.webp",
+            "srcset": "/images/interior-design-v1-p-500.webp 500w, /images/interior-design-v1.webp 533w",
+            "sizes": "(max-width: 533px) 100vw, 533px"
+          }
+        },
+        {
+          "title": "Turkey interior design",
+          "description": "We bring the warmth of Turkish design traditions into modern homes, merging rich textures, ornate details, and vibrant cultural influences to create spaces that feel both elegant and timeless yet deeply soulful.",
+          "image": {
+            "src": "/images/interior-design-v2.webp",
+            "srcset": "/images/interior-design-v2-p-500.webp 500w, /images/interior-design-v2.webp 533w",
+            "sizes": "(max-width: 533px) 100vw, 533px"
+          }
+        }
+      ],
+      "posts": [
+        {
+          "title": "How modern interior design balance aesthetics",
+          "date": "May 13, 2026",
+          "image": {
+            "src": "/images/blog-thumbnail-image-v1-1-.webp",
+            "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+          },
+          "slug": "how-modern-interior-design-balance-aesthetics"
+        },
+        {
+          "title": "Trending and innovation in interior design",
+          "date": "May 13, 2026",
+          "image": {
+            "src": "/images/blog-thumbnail-image-v2-1-.webp",
+            "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+          },
+          "slug": "trending-and-innovation-in-interior-design"
+        },
+        {
+          "title": "Transforming spaces into experiences",
+          "date": "May 13, 2026",
+          "image": {
+            "src": "/images/blog-thumbnail-image-v3.webp",
+            "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w",
+            "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+          },
+          "slug": "transforming-spaces-into-experiences"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/images/home-one-sticky-image-v1.webp",
+          "srcset": "/images/home-one-sticky-image-v1-p-500.webp 500w, /images/home-one-sticky-image-v1-p-800.webp 800w, /images/home-one-sticky-image-v1-p-1080.webp 1080w, /images/home-one-sticky-image-v1.webp 1246w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        },
+        {
+          "src": "/images/home-one-sticky-image-v2.webp",
+          "srcset": "/images/home-one-sticky-image-v2-p-500.webp 500w, /images/home-one-sticky-image-v2-p-800.webp 800w, /images/home-one-sticky-image-v2-p-1080.webp 1080w, /images/home-one-sticky-image-v2.webp 1245w",
+          "sizes": "100vw"
+        },
+        {
+          "src": "/images/home-one-sticky-image-v4.webp",
+          "srcset": "/images/home-one-sticky-image-v4-p-500.webp 500w, /images/home-one-sticky-image-v4.webp 746w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 746px"
+        },
+        {
+          "src": "/images/home-one-sticky-image-v3.webp",
+          "srcset": "/images/home-one-sticky-image-v3-p-500.webp 500w, /images/home-one-sticky-image-v3-p-800.webp 800w, /images/home-one-sticky-image-v3-p-1080.webp 1080w, /images/home-one-sticky-image-v3.webp 1246w",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
+        }
+      ]
+    },
+    "blog": {
+      "label": "Blog",
+      "title": "Reach out for expert advice",
+      "button": "Design your space",
+      "postsLabel": "Blog posts",
+      "postsTitle": "Stay updated with our latest posts",
+      "posts": [
+        {
+          "slug": "how-modern-interior-design-balance-aesthetics",
+          "title": "How modern interior design balance aesthetics",
+          "author": "Marie K. Hall",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v1-1-.webp",
+          "author_image": "/images/woman-in-red-outfit-bdn7t.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v1-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v1-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v1-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v1-1-.webp 1434w"
+        },
+        {
+          "slug": "trending-and-innovation-in-interior-design",
+          "title": "Trending and innovation in interior design",
+          "author": "Jason Miller",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v2-1-.webp",
+          "author_image": "/images/profile-image-three-1-.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v2-20-1-p-500.webp 500w, /images/blog-thumbnail-image-v2-20-1-p-800.webp 800w, /images/blog-thumbnail-image-v2-20-1-p-1080.webp 1080w, /images/blog-thumbnail-image-v2-1-.webp 1440w"
+        },
+        {
+          "slug": "transforming-spaces-into-experiences",
+          "title": "Transforming spaces into experiences",
+          "author": "Jessica R. Medina",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v3.webp",
+          "author_image": "/images/qmryydvlprzvifriokbszkokxmwqmdathrtgsbro2c6mbo-1-3-.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v3-p-500.webp 500w, /images/blog-thumbnail-image-v3-p-800.webp 800w, /images/blog-thumbnail-image-v3-p-1080.webp 1080w, /images/blog-thumbnail-image-v3.webp 1434w"
+        },
+        {
+          "slug": "turning-spaces-into-inspiring-lifestyle-experiences",
+          "title": "Turning spaces into inspiring lifestyle experiences",
+          "author": "Richard A. Woods",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v4.webp",
+          "author_image": "/images/contemplative-portrait-in-green-pv02b.webp",
+          "sizes": "(max-width: 767px) 100vw, 518px",
+          "srcset": "/images/contemplative-portrait-in-green-pv02b-p-500.webp 500w, /images/contemplative-portrait-in-green-pv02b.webp 518w"
+        },
+        {
+          "slug": "delivering-spaces-that-inspire-comfort-style-and-functionality",
+          "title": "Delivering spaces that inspire comfort, style, and functionality",
+          "author": "Mary M. Gardner",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v5.webp",
+          "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v5-p-500.webp 500w, /images/blog-thumbnail-image-v5-p-800.webp 800w, /images/blog-thumbnail-image-v5-p-1080.webp 1080w, /images/blog-thumbnail-image-v5.webp 1436w"
+        },
+        {
+          "slug": "redefining-interiors-through-thoughtful-inspiring-design",
+          "title": "Redefining interiors through thoughtful, inspiring design",
+          "author": "Tiffany A. Irwin",
+          "date": "May 13, 2026",
+          "image": "/images/thumbnail-image-two-5-.webp",
+          "author_image": "/images/portrait-image.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/thumbnail-20image-20two-20-5-p-500.webp 500w, /images/thumbnail-20image-20two-20-5-p-800.webp 800w, /images/thumbnail-20image-20two-20-5-p-1080.webp 1080w, /images/thumbnail-image-two-5-.webp 1438w"
+        },
+        {
+          "slug": "designing-interiors-that-reflect-comfort-and-elegance",
+          "title": "Designing interiors that reflect comfort and elegance",
+          "author": "David Turner",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v7.webp",
+          "author_image": "/images/young-man-in-white-shirt-1-1-.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v7-p-500.webp 500w, /images/blog-thumbnail-image-v7-p-800.webp 800w, /images/blog-thumbnail-image-v7-p-1080.webp 1080w, /images/blog-thumbnail-image-v7.webp 1438w"
+        },
+        {
+          "slug": "building-immersive-spaces-that-inspire-connection",
+          "title": "Building immersive spaces that inspire connection",
+          "author": "Ryan Cooper",
+          "date": "May 13, 2026",
+          "image": "/images/blog-thumbnail-image-v8.webp",
+          "author_image": "/images/profile-image-nine.webp",
+          "sizes": "(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px",
+          "srcset": "/images/blog-thumbnail-image-v8-p-500.webp 500w, /images/blog-thumbnail-image-v8-p-800.webp 800w, /images/blog-thumbnail-image-v8-p-1080.webp 1080w, /images/blog-thumbnail-image-v8.webp 1440w"
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "Modern interior",
+      "title": "Transforming ideas into beautifully",
+      "titleMiddle": "designed",
+      "titleEnd": "living spaces",
+      "description": "Transforming spaces into personalized, stylish, and functional interiors that combine comfort and elegance, creating environments that inspire everyday living.",
+      "start": "Get started",
+      "experience": "Years of experience",
+      "completed": "Work completed",
+      "satisfied": "Satisfied client",
+      "process": "Process",
+      "processTitle": "One complete solution to design, build,",
+      "processAccent": "and elevate your space",
+      "processText": "Transforming your ideas into elegant, functional interiors designed to reflect your lifestyle and enhance everyday living.",
+      "discovery": "Discovery & consultation",
+      "discoveryText": "We begin by understanding your vision, lifestyle, and needs to create a personalized plan that aligns with your expectations.",
+      "development": "Design & development",
+      "developmentText": "We refine every element of the approved concept, selecting materials, finishes, and furnishings that suit your style.",
+      "concept": "Concept & visualizations",
+      "conceptText": "We translate your ideas into detailed visual concepts, presenting mood boards that bring your dream space to life.",
+      "execution": "Execution & delivery",
+      "executionText": "We manage the entire implementation process with precision, ensuring every detail is installed flawlessly and on time.",
+      "servicesLabel": "Our Services",
+      "servicesTitle": "Explore our complete interior design services",
+      "servicesText": "Explore our complete interior design services, crafted to transform your space with style, functionality.",
+      "planning": "Space planning",
+      "residential": "Residential interior",
+      "commercial": "Commercial interior",
+      "kitchen": "Modular kitchen",
+      "featured": "Featured work",
+      "featuredTitle": "Creating thoughtful and inspiring interior environments",
+      "portfolio": "Portfolio",
+      "coastal": "Coastal luxury lifestyle",
+      "coastalText": "Experience refined coastal living where elegant interiors meet serene ocean views, blending comfort, style, and sophistication to create a timeless, luxurious lifestyle by the sea.",
+      "readMore": "Read more",
+      "ocean": "Ocean crest living",
+      "oceanText": "Discover a breathtaking oceanfront retreat where floor-to-ceiling glass frames sweeping sea views, uniting natural beauty with refined modern interiors.",
+      "azure": "Azure bay residence",
+      "azureText": "Step into a serene bayfront escape where open-plan living meets coastal calm, crafted for those who seek simplicity, space, and understated luxury.",
+      "art": "The art of living",
+      "artText": "Immerse yourself in a sanctuary of texture and warmth, where curated furnishings, soft palettes, and bespoke details define a truly intimate living experience.",
+      "harmony": "Harmony interiors",
+      "harmonyText": "A luminous hillside residence where natural light, clean architecture, and panoramic landscapes seamlessly converge into one fluid home.",
+      "years": 25,
+      "projects": 1450,
+      "satisfaction": 98
+    },
+    "serviceDetails": {
+      "space-planning": {
+        "key": "planning",
+        "image": "feature-image-one",
+        "intro": "A dining chair needs room to slide back. A hallway needs space for two people to pass. We test those everyday movements before settling on a floor plan.",
+        "steps": [
+          "Mark fixed walls, windows and access points on the measured plan.",
+          "Compare two layouts using the dimensions of your furniture.",
+          "Walk through the preferred layout and adjust clearances at doors and storage."
+        ],
+        "items": [
+          "Zoning diagram",
+          "Two furniture layouts",
+          "Dimensioned floor plan"
+        ]
+      },
+      "residential-interior": {
+        "key": "residential",
+        "image": "hero-image-v1",
+        "intro": "From a quiet reading corner to a table that seats the whole family, we shape each room around the way you spend time at home.",
+        "steps": [
+          "List the furniture you want to keep and the activities each room needs to support.",
+          "Review fabric, timber and paint samples in daylight and evening light.",
+          "Place furniture and lighting together, then check the views between rooms."
+        ],
+        "items": [
+          "Room layouts",
+          "Material and colour palette",
+          "Furniture and lighting schedule"
+        ]
+      },
+      "commercial-interior": {
+        "key": "commercial",
+        "image": "about-main-image",
+        "intro": "We follow the visitor from the entrance to the first point of contact, then plan the staff routes that keep the space running throughout the day.",
+        "steps": [
+          "Map arrivals, queues and staff movement at the busiest time of day.",
+          "Test sightlines to reception and separate service routes from waiting areas.",
+          "Coordinate signage, lighting and durable finishes with your brand."
+        ],
+        "items": [
+          "Customer flow map",
+          "Reception and work area plan",
+          "Finishes and signage guide"
+        ]
+      },
+      "modular-kitchen": {
+        "key": "kitchen",
+        "image": "minimalist-interior-design-91jyv",
+        "intro": "We plan the route from the fridge to the worktop, sink and hob. Each cabinet has a purpose, down to the drawer you reach for while cooking.",
+        "steps": [
+          "Record appliance sizes, plumbing points and the position of windows.",
+          "Arrange cabinet modules and test how doors and drawers open together.",
+          "Choose fronts, handles and worktops, then review each cabinet elevation."
+        ],
+        "items": [
+          "Cabinet layout",
+          "Dimensioned wall elevations",
+          "Hardware and finish schedule"
+        ]
+      }
+    },
+    "register": {
+      "title": "Create an account",
+      "intro": "Keep your projects and design ideas in one place.",
+      "submit": "Create account",
+      "prompt": "Already have an account?",
+      "link": "Sign in",
+      "forgot": "",
+      "result": "Preview only. No account was created."
+    },
+    "forgotPassword": {
+      "title": "Forgot password?",
+      "intro": "Enter your account email to request a password reset link.",
+      "submit": "Send reset link",
+      "prompt": "Remember your password?",
+      "link": "Back to sign in",
+      "forgot": "",
+      "result": "Preview only. No reset email was sent.",
+      "preview": "Preview reset link",
+      "reset": {
+        "title": "Set a new password",
+        "intro": "Enter your new password twice to confirm it.",
+        "submit": "Reset password",
+        "prompt": "Need a new link?",
+        "link": "Request another link",
+        "result": "Passwords match. This preview did not change your password.",
+        "login": "Back to sign in"
+      }
+    },
+    "login": {
+      "title": "Welcome back",
+      "intro": "Sign in to view your projects and saved designs.",
+      "submit": "Sign in",
+      "prompt": "New to ASMA?",
+      "link": "Create an account",
+      "forgot": "Forgot password?",
+      "result": "Preview only. You have not been signed in."
+    },
+    "about": {
+      "eyebrow": "Modern interior",
+      "title": "Transforming ideas into beautifully designed living spaces",
+      "description": "Transforming spaces into personalized, stylish, and functional interiors that combine comfort and elegance, creating environments that inspire everyday living.",
+      "start": "Get started",
+      "aboutLabel": "about",
+      "aboutTitle": "Transforming your vision into beautiful, practical spaces",
+      "aboutAccent": "with expert design solutions",
+      "design": "Design your space",
+      "experience": "Years of experience",
+      "experienceText": "Decades of results-driven expertise.",
+      "completed": "Work completed",
+      "completedText": "Projects delivered on time, every time.",
+      "satisfied": "Satisfied client",
+      "satisfiedText": "Clients who return and refer others.",
+      "overviewTitle": "One complete solution to design, build, and elevate your space",
+      "overviewText": "Transforming your ideas into elegant, functional interiors designed to reflect your lifestyle and enhance everyday living experiences.",
+      "renovate": "Renovate now",
+      "whyLabel": "why choose us",
+      "whyTitle": "Experience refined interiors blending comfort, elegance, and thoughtful",
+      "whyAccent": "design to create inspiring, timeless living spaces",
+      "whyText": "Experience refined interiors blending comfort and elegance to create inspiring, timeless living spaces that reflect your unique lifestyle and personality.",
+      "explore": "Explore designs",
+      "galleryTitle": "Explore our beautifully designed",
+      "galleryAccent": "interior spaces",
+      "galleryText": "Explore our curated collection of interior spaces thoughtfully designed with creativity, functionality, and elegance to inspire modern, comfortable, and stylish living environments.",
+      "viewGallery": "View gallery",
+      "years": 25,
+      "projects": 1450,
+      "satisfaction": 98
+    },
+    "notFound": {
+      "title": "Oops! page not found",
+      "description": "Oops! it could be you or us, there is no page here. It might have been moved or deleted.",
+      "button": "Go to home page"
+    }
+  },
+  "ui": {
+    "faq": {
+      "noQuestionsPublishedYet": "No questions published yet."
+    },
+    "projects": {
+      "noProjectsPublishedYet": "No projects published yet.",
+      "livingArea": "Living area"
+    },
+    "blog": {
+      "date": "Date",
+      "blogPages": "Blog pages",
+      "previous": "Previous",
+      "next": "Next",
+      "noArticlesOnThisPage": "No articles on this page.",
+      "couldNotLoadArticles": "Could not load articles.",
+      "retry": "Retry",
+      "loading": "Loading articles…"
+    },
+    "serviceDetails": {
+      "allServices": "All services",
+      "bookAConsultation": "Book a consultation",
+      "designProcess": "Design process",
+      "whatYouReceive": "What you receive",
+      "otherServices": "Other services"
+    },
+    "dashboard": {
+      "yourDesignsAreReady": "Your designs are ready",
+      "yourInvoiceIsAvailable": "Your invoice is available",
+      "newSampleInvoice": "New sample invoice",
+      "appointmentCancelled": "Appointment cancelled",
+      "yourSampleDesignsAreReady": "Your sample designs are ready",
+      "appointmentSaved": "Appointment saved",
+      "designCredits": " design credits",
+      "annual": "Annual",
+      "monthly": "Monthly",
+      "saveChanges": "Save changes",
+      "sampleInvoice": "Sample invoice",
+      "discount": "Discount",
+      "label": "%",
+      "total": "Total",
+      "projectArchitect": "Project architect",
+      "previewChangesStayInThisTab": "Preview · changes stay in this tab until refresh.",
+      "selectAHeartOnADesign": "Select a heart on a design to save it here.",
+      "m": "m²",
+      "viewProject": "View project",
+      "designCredits2": "Design credits",
+      "managePlan": "Manage plan",
+      "design": "Design",
+      "paymentResultUnavailable": "Payment result unavailable",
+      "thisDemoKeepsResultsOnlyUntil": "This demo keeps results only until the page reloads.",
+      "yourDemoBalanceIncreasedBy": "Your demo balance increased by ",
+      "credits": " credits.",
+      "theSelectedPlanWasActivatedIn": "The selected plan was activated in this demo.",
+      "yourOrderAndDiscountAreSaved": "Your order and discount are saved for another attempt.",
+      "thisAttemptDidNotChangeYour": "This attempt did not change your balance.",
+      "paymentSuccessful": "Payment successful",
+      "paymentFailed": "Payment failed",
+      "simulationOnlyNoMoneyWasCharged": "Simulation only · No money was charged",
+      "order": "Order",
+      "reference": "Reference",
+      "date": "Date",
+      "invoiceNumber": "Invoice number",
+      "orderTotal": "Order total",
+      "viewInvoice": "View invoice",
+      "tryAgain": "Try again",
+      "backToDashboard": "Back to dashboard",
+      "messageArchitect": "Message architect",
+      "recentDesigns": "Recent designs",
+      "viewAll": "View all",
+      "startWithYourSpace": "Start with your space",
+      "chooseARoomAndAStyle": "Choose a room and a style, then add a photo or floor plan.",
+      "startDesignBrief": "Start design brief",
+      "step": "Step",
+      "whichSpace": "Which space?",
+      "whichStyle": "Which style?",
+      "addReferencesOptional": "Add references (optional)",
+      "roomPhoto": "Room photo",
+      "floorPlan": "Floor plan",
+      "samplesComeFromTheGalleryNo": "Samples come from the gallery. No upload or AI processing.",
+      "previous": "Previous",
+      "viewSamples": "View samples",
+      "next": "Next",
+      "sampleDesignsAiGenerationIsOffline": "Sample designs · AI generation is offline.",
+      "editBrief": "Edit brief",
+      "dragTheDividerToCompare": "Drag the divider to compare.",
+      "dragToExploreTheSampleGallery": "Drag to explore the sample gallery or load a 2:1 panorama.",
+      "openPanorama": "Open panorama",
+      "sampleGallery": "Sample gallery",
+      "resetView": "Reset view",
+      "addAnImageOrPdf": "Add an image or PDF",
+      "download": "Download",
+      "remove": "Remove",
+      "demoConversationNoMessageWillBe": "Demo conversation. No message will be sent.",
+      "yourConceptIsReadyForReview": "Your concept is ready for review. What would you like to change?",
+      "creditsAvailable": "credits available",
+      "buyCredits": "Buy credits",
+      "sampleUsdPricingNoPayments": "Sample USD pricing. No payments.",
+      "switchToMonthly": "Switch to monthly",
+      "switchToAnnual": "Switch to annual",
+      "year": "year",
+      "month": "month",
+      "creditsPerMonth": "credits per month",
+      "currentSamplePlan": "Current sample plan",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "city": "City",
+      "language": "Language",
+      "accountSecurity": "Account security",
+      "demoValidationOnlyUseDummyValues": "Demo validation only. Use dummy values. Nothing is saved or sent.",
+      "currentPassword": "Current password",
+      "newPassword8Characters": "New password (8+ characters)",
+      "repeatPassword": "Repeat password",
+      "checkPassword": "Check password",
+      "inbox": "Inbox",
+      "markAllAsRead": "Mark all as read",
+      "markUnread": "Mark unread",
+      "markRead": "Mark read",
+      "current": "Current",
+      "chooseCreditsOrAPlanFirst": "Choose credits or a plan first.",
+      "subtotal": "Subtotal",
+      "total2": "Total",
+      "simulationOnlyNoCharge": "Simulation only. No charge.",
+      "simulateSuccess": "Simulate success",
+      "simulateFailure": "Simulate failure",
+      "discountCode": "Discount code",
+      "try": "Try",
+      "applyCode": "Apply code",
+      "demoRecordsUsd": "Demo records · USD",
+      "simulatedPayment": "Simulated payment",
+      "yourInvitationLink": "Your invitation link",
+      "sampleLinkRewardsAreIllustrative": "Sample link. Rewards are illustrative.",
+      "copyLink": "Copy link",
+      "invitationHistory": "Invitation history",
+      "credits2": " credits",
+      "pending": "Pending",
+      "sampleTimesInTehranNoReal": "Sample times in Tehran. No real reservation.",
+      "time": "Time",
+      "reschedule": "Reschedule",
+      "bookSampleAppointment": "Book sample appointment",
+      "cancelEdit": "Cancel edit",
+      "cancelled": "Cancelled",
+      "cancel": "Cancel",
+      "noAppointmentsYet": "No appointments yet.",
+      "writeANote": "Write a note…",
+      "saveRevisionRequest": "Save revision request",
+      "addSampleMessage": "Add sample message",
+      "overview": "Overview",
+      "consultations": "Consultations",
+      "billing": "Billing",
+      "account": "Account",
+      "exitDemo": "Exit demo",
+      "backToSite": "Back to site",
+      "close": "Close",
+      "menu": "Menu",
+      "preview": "Preview",
+      "notifications": "Notifications",
+      "welcomeBack": "Welcome back, ",
+      "newProject": "New project",
+      "newDesign": "New design",
+      "projectName": "Project name",
+      "areaM": "Area (m²)",
+      "addProject": "Add project",
+      "exitDemo2": "Exit demo?",
+      "thisClearsAllDemoChanges": "This clears all demo changes.",
+      "exit": "Exit",
+      "linkCopied": "Link copied",
+      "printSavePdf": "Print / Save PDF",
+      "requestChanges": "Request changes",
+      "chooseASupportedFileUnder20": "Choose a supported file under 20 MB.",
+      "useAValid21Panorama": "Use a valid 2:1 panorama.",
+      "timeAlreadyBooked": "Time already booked",
+      "savedForThisDemo": "Saved for this demo",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "chooseADifferentPassword": "Choose a different password",
+      "validFormatPasswordUnchanged": "Valid format. Password unchanged.",
+      "discountApplied": "Discount applied",
+      "invalidCode": "Invalid code",
+      "label2": "فارسی",
+      "label3": "فارسی"
+    },
+    "studio": {
+      "chooseYourSpace": "Choose your space",
+      "livingRoom": "Living room",
+      "diningArea": "Dining area",
+      "openPlan": "Open plan",
+      "chooseAStyle": "Choose a style",
+      "minimal": "Minimal",
+      "warmModern": "Warm modern",
+      "contemporary": "Contemporary",
+      "addAPhoto": "Add a photo",
+      "designPreview": "Design preview",
+      "designStudio": "Design studio",
+      "optionalImageStaysOnThisDevice": "Optional image · stays on this device",
+      "yourPhoto": "Your photo",
+      "sampleOnlyAiGenerationIsNot": "Sample only · AI generation is not connected",
+      "back": "Back",
+      "viewSample": "View sample",
+      "bookConsultation": "Book consultation",
+      "selectAJpgPngOrWebp": "Select a JPG, PNG or WebP under 10 MB"
+    },
+    "footer": {
+      "asmaHome": "ASMA home",
+      "letSCreateSpacesElegantTimeless": "Let’s create spaces elegant, timeless, and designed to inspire living",
+      "getInTouch": "Get in touch",
+      "address": "Address",
+      "123RiverbendCalifornia94025Usa": "123 Riverbend, California 94025, USA",
+      "visitTime": "Visit time",
+      "mondayFriday": "Monday – Friday",
+      "1000Am0700Pm": "10:00 AM – 07:00 PM",
+      "getInTouch2": "Get in touch",
+      "followUs": "Follow us",
+      "asmaArchitecture": "© ASMA Architecture"
+    },
+    "auth": {
+      "label": "فارسی"
+    },
+    "header": {
+      "home": "Home",
+      "studio": "Studio",
+      "services": "Services",
+      "projects": "Projects",
+      "journal": "Journal",
+      "contact": "Contact",
+      "clientDashboard": "Client dashboard",
+      "signIn": "Sign in",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "asmaHome": "ASMA home",
+      "menu": "Menu",
+      "mainNavigation": "Main navigation",
+      "more": "More",
+      "fa": "fa",
+      "switchToPersian": "Switch to Persian",
+      "label": "فا",
+      "startDesigning": "Start designing"
+    },
+    "main": {
+      "couldNotLoadThisPage": "Could not load this page.",
+      "retry": "Retry"
+    },
+    "interactions": {
+      "previewOnlyNoDetailsWereSent": "Preview only. No details were sent."
+    },
+    "viewer": {
+      "dismiss": "Close",
+      "prev": "Previous",
+      "next": "Next"
+    }
+  },
+  "auth": {
+    "name": "Full name",
+    "email": "Email address",
+    "newPassword": "New password",
+    "password": "Password",
+    "confirm": "Confirm password",
+    "show": "Show password",
+    "hide": "Hide password",
+    "home": "Back to home",
+    "language": "Switch to Persian",
+    "warning": "Preview only. Use sample details.",
+    "hint": "At least 8 characters",
+    "required": "Please fill in this field.",
+    "invalid": "Enter a valid email address.",
+    "short": "Use at least 8 characters.",
+    "mismatch": "Passwords do not match."
   }
 }

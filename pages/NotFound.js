@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import "../css/notFound.css";
-import mock from "../code/notFound.mock.json";
+const mock = section("notFound");
 
 const escape = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");

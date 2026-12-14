@@ -1,11 +1,4 @@
-// =============================================
-// FONTS
-// =============================================
-
-// import "@fontsource-variable/manrope";
-// import "@fontsource-variable/cormorant-garamond";
-// import "@fontsource-variable/noto-sans-arabic";
-
+import { translator } from "./language.js";
 // =============================================
 // GLOBAL STYLES
 // =============================================
@@ -14,6 +7,8 @@ import "../css/base.css";
 import "../css/layout.css";
 import "../css/asma.css";
 import "../css/typography.css";
+import "../css/fonts.css";
+import "./fonts.js";
 
 // =============================================
 // COMPONENTS
@@ -28,24 +23,7 @@ import footer from "../components/footer.js";
 // =============================================
 
 import { interactions } from "./interactions.js";
-import { localize } from "./language.js";
 
-// =============================================
-// HTML PAGES — TEMPORARY
-// =============================================
-
-const pages = import.meta.glob(
-  [
-    "../pages/**/*.html",
-    "!../pages/project/**/*.html",
-    "!../pages/blog-post/**/*.html",
-    "!../pages/404.html",
-  ],
-  {
-    query: "?raw",
-    import: "default",
-  },
-);
 
 // =============================================
 // JAVASCRIPT PAGES
@@ -100,6 +78,10 @@ function getLanguage() {
 
 function applyDocumentLanguage() {
   document.documentElement.lang = getLanguage();
+  const viewerText = translator(getLanguage(), "viewer");
+  for (const key of ["dismiss", "prev", "next"]) {
+    viewerElement?.querySelector("." + key)?.setAttribute("aria-label", viewerText(key));
+  }
   document.documentElement.dir = fa ? "rtl" : "ltr";
 }
 
@@ -119,7 +101,11 @@ function getCurrentRoute() {
     studio: "dashboard/studio",
     pricing: "dashboard/pricing",
     consultation: "dashboard/consultation",
-    about: "about",
+    "about-one": "about",
+    "blog-one": "blog",
+    "contact-one": "contact",
+    "contact-two": "contact",
+    "contact-three": "contact",
     service: "service",
     "service-one": "service",
     projects: "project",
@@ -140,7 +126,7 @@ function errorTemplate() {
     <section class="page-error" role="alert">
 
       <p>
-        ${fa ? "بارگیری صفحه ممکن نشد." : "Could not load this page."}
+        ${translator(fa, "main")("couldNotLoadThisPage")}
       </p>
 
       <button
@@ -148,7 +134,7 @@ function errorTemplate() {
         class="action"
         id="retry"
       >
-        ${fa ? "تلاش دوباره" : "Retry"}
+        ${translator(fa, "main")("retry")}
       </button>
 
     </section>
@@ -192,7 +178,7 @@ async function render() {
           ? jsPages[path]
           : null;
 
-  const htmlLoader = pages[`../pages/${path}.html`];
+
 
   let route = path;
   let html = "";
@@ -230,13 +216,6 @@ async function render() {
         lang,
         signal,
       });
-    }
-
-    // -----------------------------------------
-    // HTML PAGES
-    // -----------------------------------------
-    else if (htmlLoader) {
-      html = await htmlLoader();
     }
 
     // -----------------------------------------
@@ -302,9 +281,9 @@ async function render() {
         route === "404"
           ? route
           : serviceMatch || route === "service"
-            ? "service-one"
+            ? "service"
           : blogMatch
-            ? "blog-one"
+            ? "blog"
             : projectMatch
               ? "project"
               : route,
@@ -314,16 +293,6 @@ async function render() {
   mainElement.innerHTML = html;
 
   footerElement.innerHTML = standalone ? "" : footer(fa);
-
-  // ===========================================
-  // TRANSLATION
-  // ===========================================
-
-  if (fa) {
-    if (!jsLoader && route !== "404" && !hasError) {
-      localize(mainElement);
-    }
-  }
 
   // ===========================================
   // RETRY BUTTON

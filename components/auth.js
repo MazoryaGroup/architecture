@@ -1,41 +1,6 @@
+import { translator, dictionary } from "../code/language.js";
 import "../css/auth.css";
 
-const words = {
-  en: {
-    name: "Full name",
-    email: "Email address",
-    newPassword: "New password",
-    password: "Password",
-    confirm: "Confirm password",
-    show: "Show password",
-    hide: "Hide password",
-    home: "Back to home",
-    language: "Switch to Persian",
-    warning: "Preview only. Use sample details.",
-    hint: "At least 8 characters",
-    required: "Please fill in this field.",
-    invalid: "Enter a valid email address.",
-    short: "Use at least 8 characters.",
-    mismatch: "Passwords do not match.",
-  },
-  fa: {
-    name: "نام و نام خانوادگی",
-    email: "آدرس ایمیل",
-    newPassword: "رمز عبور جدید",
-    password: "رمز عبور",
-    confirm: "تکرار رمز عبور",
-    show: "نمایش رمز عبور",
-    hide: "پنهان کردن رمز عبور",
-    home: "بازگشت به خانه",
-    language: "تغییر زبان به انگلیسی",
-    warning: "نسخه‌ی نمایشی است. از اطلاعات آزمایشی استفاده کنید.",
-    hint: "حداقل ۸ کاراکتر",
-    required: "این قسمت را پر کنید.",
-    invalid: "یک آدرس ایمیل معتبر وارد کنید.",
-    short: "رمز عبور باید حداقل ۸ کاراکتر باشد.",
-    mismatch: "رمز عبور و تکرار آن یکسان نیستند.",
-  },
-};
 const icon = (path, size = 20) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 const eye = icon(
@@ -69,7 +34,7 @@ function field(key, mode, w) {
 }
 
 function labels(lang, reset) {
-  const w = words[lang];
+  const w = dictionary(lang).auth;
   return reset ? { ...w, password: w.newPassword } : w;
 }
 
@@ -88,7 +53,7 @@ export function authPage({ lang, copy, mode, fields }) {
     <div class="auth-panel">
       <div class="auth-top">
         <a href="#/home-one">${arrow} ${w.home}</a>
-        <button id="language" type="button" lang="${fa ? "en" : "fa"}" aria-label="${w.language}">${globe} ${fa ? "EN" : "فارسی"}</button>
+        <button id="language" type="button" lang="${fa ? "en" : "fa"}" aria-label="${w.language}">${globe} ${translator(fa, "auth")("label")}</button>
       </div>
       <div class="auth-body">
         <div class="auth-accent"></div>

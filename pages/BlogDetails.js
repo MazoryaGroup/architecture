@@ -1,5 +1,6 @@
+import { section } from "../code/language.js";
 import "../css/blogDetails.css";
-import mock from "../code/blogDetails.mock.json";
+const mock = section("blogDetails");
 
 const esc = (value) =>
   String(value ?? "")
