@@ -1,10 +1,10 @@
 .dash {
-  --forest: #48510a;
-  --hair: #e6e5dc;
-  --muted: #696b61;
+  --forest: var(--primary);
+  --hair: var(--line);
+  --muted: var(--subtle);
   --rail: 246px;
-  color: #23261c;
-  background: #f8f8f4;
+  color: var(--ink);
+  background: var(--bg);
   min-height: 100vh;
   font: 500 14px/1.6 var(--body);
   letter-spacing: normal;
@@ -22,7 +22,7 @@ html[lang="fa"] .dash {
   text-align: inherit;
 }
 .dash :focus-visible {
-  outline: 2px solid #939648;
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 .dash :is(h1, h2, p) {
@@ -60,7 +60,7 @@ html[lang="fa"] .dash h2 {
   position: fixed;
   inset-block: 0;
   inset-inline-start: 0;
-  background: white;
+  background: var(--surface);
   z-index: 10;
   width: var(--rail);
   padding: 0 18px 22px;
@@ -100,14 +100,14 @@ html[lang="en"] .d-group small {
   border-radius: 8px;
   padding: 8px 14px;
   min-height: 40px;
-  color: #494c40;
+  color: var(--ink);
 }
 .d-nav a:not(.d-logo):hover,
 .dash .d-option:hover {
-  background: #f5f5ee;
+  background: var(--bg);
 }
 .d-nav a[aria-current]:not(.d-logo) {
-  background: #eff1e4;
+  background: var(--wash);
   color: var(--forest);
   font-weight: 700;
 }
@@ -127,12 +127,12 @@ html[lang="en"] .d-group small {
   height: 76px;
   padding: 0 4.3%;
   border-bottom: 1px solid var(--hair);
-  background: white;
+  background: var(--surface);
 }
 .d-top small,
 .d-avatar {
-  background: #eeeadd;
-  color: #585136;
+  background: var(--warm);
+  color: var(--ink);
   border-radius: 20px;
   padding: 3px 11px;
 }
@@ -164,7 +164,7 @@ html[lang="en"] .d-group small {
   width: 37px;
   height: 37px;
   padding: 0;
-  background: #dbdec4;
+  background: var(--wash);
   font-weight: 700;
 }
 .d-body {
@@ -189,13 +189,13 @@ html[lang="en"] .d-group small {
 }
 .dash .d-btn {
   background: var(--forest);
-  color: white;
+  color: var(--surface);
   padding: 11px 20px;
   min-height: 46px;
   border-radius: 8px;
 }
 .dash .d-btn:hover {
-  background: #313808;
+  background: var(--primary-deep);
 }
 .dash .d-text {
   color: var(--forest);
@@ -220,8 +220,8 @@ html[lang="en"] .d-group small {
   isolation: isolate;
   overflow: hidden;
   border-radius: 16px;
-  background: #423d30;
-  color: white;
+  background: var(--ink);
+  color: var(--surface);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -249,7 +249,7 @@ html[lang="en"] .d-group small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(transparent 27%, #161a11de);
+  background: linear-gradient(transparent 27%, #102f28de);
 }
 .d-tag {
   position: absolute;
@@ -292,14 +292,14 @@ html[lang="fa"] .d-project-name {
   padding: 24px;
   border-radius: 16px;
   border: 1px solid var(--hair);
-  background: white;
+  background: var(--surface);
 }
 .d-balance {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: var(--forest);
-  color: white;
+  color: var(--surface);
   border: none;
 }
 .d-balance:after {
@@ -336,13 +336,13 @@ html[lang="fa"] .d-project-name {
   background: transparent;
 }
 .d-balance progress::-webkit-progress-value {
-  background: #efe5ba;
+  background: var(--accent);
 }
 .d-balance progress::-moz-progress-bar {
-  background: #efe5ba;
+  background: var(--accent);
 }
 .d-balance .d-text {
-  color: white;
+  color: var(--surface);
 }
 .d-advisor {
   display: grid;
@@ -369,7 +369,7 @@ html[lang="fa"] .d-project-name {
   position: relative;
   border-radius: 14px;
   overflow: hidden;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--hair);
 }
 .dash .d-cover {
@@ -400,7 +400,7 @@ html[lang="fa"] .d-project-name {
   position: absolute;
   top: 12px;
   inset-inline-end: 12px;
-  background: white;
+  background: var(--surface);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -428,7 +428,7 @@ html[lang="fa"] .d-project-name {
   max-height: 90dvh;
 }
 .d-modal::backdrop {
-  background: #14170799;
+  background: #102f2899;
 }
 .d-modal h2 {
   padding-inline-end: 32px;
@@ -445,16 +445,16 @@ html[lang="fa"] .d-project-name {
 }
 .d-studio {
   min-height: 370px;
-  background: black;
+  background: var(--ink);
 }
 .d-studio:before {
-  background: linear-gradient(#0002, #151608d9);
+  background: linear-gradient(#0002, #102f28d9);
 }
 .d-studio > div {
   max-width: 480px;
 }
 .d-studio .d-btn {
-  background: white;
+  background: var(--surface);
   color: var(--forest);
 }
 .dash .d-option {
@@ -499,8 +499,8 @@ html[lang="fa"] .d-project-name {
 }
 .dash :is(select, textarea, input[type="date"]) {
   display: block;
-  border: 1px solid #c9caba;
-  background: white;
+  border: 1px solid var(--field-edge);
+  background: var(--surface);
   min-width: 0;
   max-width: 100%;
   border-radius: 7px;
@@ -515,7 +515,7 @@ html[lang="fa"] .d-project-name {
 }
 .d-thread p {
   padding: 13px 18px;
-  background: #f3f3ec;
+  background: var(--bg);
   width: fit-content;
   border-radius: 12px;
   overflow-wrap: anywhere;
@@ -523,7 +523,7 @@ html[lang="fa"] .d-project-name {
 }
 .d-thread p + p {
   margin-inline-start: auto;
-  background: #e8ebd9;
+  background: var(--wash);
 }
 .d-compare {
   position: relative;
@@ -547,15 +547,15 @@ html[lang="fa"] .d-project-name {
   position: absolute;
   left: var(--pos);
   height: 100%;
-  border-left: 3px solid white;
+  border-left: 3px solid var(--surface);
 }
 .d-compare span:before {
   content: "↔";
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  background: white;
-  color: black;
+  background: var(--surface);
+  color: var(--ink);
   border-radius: 50%;
   padding: 10px;
 }
@@ -577,7 +577,7 @@ html[lang="fa"] .d-project-name {
 }
 .d-empty {
   padding: 30px;
-  background: white;
+  background: var(--surface);
 }
 @media (max-width: 1120px) {
   .dash {
@@ -610,7 +610,7 @@ html[lang="fa"] .d-project-name {
     position: fixed;
     inset: 0;
     z-index: 9;
-    background: #17180977;
+    background: #102f2877;
   }
   .d-top {
     height: 64px;
@@ -746,10 +746,10 @@ html[lang="fa"] .d-project-name {
   width: 100%;
   margin-top: 7px;
   min-height: 48px;
-  background: #fafaf7;
+  background: var(--surface);
   padding: 10px 12px;
   border-radius: 8px;
-  border: 1px solid #d5d5c9;
+  border: 1px solid var(--line);
   color: inherit;
 }
 .dash .d-fields .d-text {
@@ -774,8 +774,8 @@ html[lang="fa"] .d-project-name {
   translate: -50% 0;
   bottom: 24px;
   padding: 12px 22px;
-  background: #25291b;
-  color: white;
+  background: var(--ink);
+  color: var(--surface);
   border-radius: 9px;
   z-index: 11;
   width: max-content;
@@ -848,7 +848,7 @@ html[lang="fa"] .d-project-name {
   padding: 16px;
   border-radius: 50%;
   margin: 0 auto 20px;
-  background: #edf1d9;
+  background: var(--wash);
   color: var(--forest);
 }
 .d-payment.is-failed .d-payment-icon {
@@ -859,7 +859,7 @@ html[lang="fa"] .d-project-name {
 .d-payment small {color: var(--muted)}
 .d-payment .d-receipt {
   margin-block: 22px;
-  border-block: 1px dashed #c9cbbd;
+  border-block: 1px dashed var(--line);
   text-align: start;
 }
 .d-receipt .d-row:last-child {font-weight: 700}

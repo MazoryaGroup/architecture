@@ -3,8 +3,8 @@
   grid-template-columns: 48% 1fr;
   min-height: 100vh;
   min-height: 100dvh;
-  background: white;
-  color: #181a10;
+  background: var(--surface);
+  color: var(--ink);
   font: 500 15px/1.6 var(--body);
 }
 [lang="fa"] .auth-page {
@@ -13,9 +13,9 @@
 }
 .auth-photo {
   background:
-    linear-gradient(180deg, #12140860, transparent 36%),
+    linear-gradient(180deg, #102f2860, transparent 36%),
     var(--auth-image) var(--auth-position) / cover no-repeat,
-    #b6ad90;
+    var(--accent);
   padding: clamp(28px, 4vw, 70px);
 }
 .auth-page a {
@@ -26,7 +26,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: white;
+  color: var(--surface);
   font: 600 40px/1 var(--display);
   text-shadow: 0 1px 5px #0002;
 }
@@ -48,7 +48,7 @@
   align-items: center;
   gap: 9px;
   min-height: 44px;
-  color: #444535;
+  color: var(--ink);
 }
 .auth-top a svg {
   transform: rotate(180deg);
@@ -70,7 +70,7 @@
 .auth-page .auth-body h1 {
   font: 550 clamp(42px, 4.2vw, 64px)/1.07 var(--display);
   letter-spacing: -0.04em;
-  color: #15170f;
+  color: var(--ink);
 }
 html[lang="fa"] .auth-page .auth-body h1 {
   font: 600 clamp(28px, 2.7vw, 40px)/1.55 var(--persian);
@@ -78,7 +78,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
 .auth-page p {
   margin: 0;
   font: inherit;
-  color: #636458;
+  color: var(--subtle);
 }
 .auth-page .auth-intro {
   margin: 12px 0 30px;
@@ -97,7 +97,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
 }
 .auth-field small {
   font-size: 12px;
-  color: #65675a;
+  color: var(--subtle);
   font-weight: 450;
 }
 .auth-control {
@@ -109,9 +109,9 @@ html[lang="fa"] .auth-page .auth-body h1 {
   height: 50px;
   min-width: 0;
   padding: 0 14px;
-  border: 1px solid #cfcec3;
+  border: 1px solid var(--field-edge);
   border-radius: 4px;
-  background: white;
+  background: var(--surface);
   font-size: 16px;
   box-shadow: none;
 }
@@ -120,7 +120,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
 }
 .auth-page input:focus {
   border-color: var(--olive);
-  outline: 2px solid #48510a22;
+  outline: 2px solid #173f3522;
 }
 .auth-page input[aria-invalid="true"] {
   border-color: #a43026;
@@ -138,7 +138,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
   height: 100%;
   display: grid;
   place-items: center;
-  color: #646456;
+  color: var(--subtle);
 }
 .auth-eye[aria-pressed="false"] .auth-slash {
   display: none;
@@ -160,7 +160,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
   margin-top: 24px;
   padding: 0 20px;
   min-height: 52px;
-  color: white;
+  color: var(--surface);
   background: var(--olive);
   border-radius: 4px;
   font-size: 16px;
@@ -171,7 +171,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
   transform: rotate(180deg);
 }
 .auth-submit:hover {
-  background: #292c20;
+  background: var(--primary-deep);
 }
 .auth-page .auth-status {
   margin-top: 12px;
@@ -180,7 +180,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
 }
 .auth-page .auth-switch {
   text-align: center;
-  border-top: 1px solid #e8e7df;
+  border-top: 1px solid var(--line);
   margin-top: 24px;
   padding-top: 22px;
   font-size: 14px;
@@ -214,7 +214,7 @@ html[lang="fa"] .auth-page .auth-body h1 {
     padding: 24px;
     display: flex;
     align-items: center;
-    background-image: linear-gradient(#12140845, #12140822), var(--auth-image);
+    background-image: linear-gradient(#102f2845, #102f2822), var(--auth-image);
   }
   .auth-photo .auth-logo {
     font-size: 32px;

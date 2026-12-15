@@ -2,7 +2,7 @@
 :root {
   --en-heading: "Cormorant Garamond", Georgia, serif;
   --en-text: Manrope, Arial, sans-serif;
-  --fa-heading: Peyda, IRANYekanX, Tahoma, sans-serif;
+  --fa-heading: Peyda, Tahoma, sans-serif;
   --fa-text: IRANYekanX, Tahoma, sans-serif;
   --display: var(--en-heading);
   --body: var(--en-text);

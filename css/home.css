@@ -272,7 +272,7 @@
   height: 6.8rem;
   color: var(--colors-text-color--text-primary);
   cursor: pointer;
-  background-color: #2d403a1a;
+  background-color: #173f351a;
   align-items: stretch;
   padding: 2rem 2.5rem 2.5rem;
   transition: height 0.45s;
@@ -323,7 +323,7 @@
   opacity: 0.4;
   filter: blur(2rem);
   pointer-events: none;
-  background-color: #043f88ad;
+  background-color: #173f35ad;
   height: 3rem;
   position: absolute;
   inset: 0% 0% auto;
@@ -419,7 +419,7 @@
   .service-v2-faq-wrapper.active {
     height: auto;
     color: var(--colors-text-color--text-primary);
-    background-color: #2d403a1a;
+    background-color: #173f351a;
   }
 
   .faq-left {
@@ -664,7 +664,7 @@
   margin-top: 80px;
   height: calc(100svh - 95px);
   min-height: 570px;
-  background: white;
+  background: var(--bg);
 }
 .hero-v1-image-main-wrapper {
   height: 100%;
@@ -776,7 +776,7 @@ html[lang="fa"] .hero-v1 h1 {
   text-align: center;
 }
 [data-page="home"] .service-list-item-wrapper:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--surface);
   outline-offset: 6px;
 }
 [data-page="home"] .service-v1-image-wrapper {

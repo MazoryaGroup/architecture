@@ -1,16 +1,6 @@
-:root,
-body {
-  --white: #fff;
-  --ink: #000;
-  --olive: #48510A;
-  --sand: #b6ad90;
-  --colors-dark-slate-green: var(--ink);
-  --colors-deep-teal-green: var(--olive);
-  --colors-ivory: var(--white);
-  --colors-linen-white: var(--white);
-  --colors-peach-beige: var(--sand);
-  --colors-midnight-green: var(--olive);
-  --colors-forest-slate: var(--olive);
+@import "./theme.css";
+
+:root, body {
   --typography-font-family--secondary-font: var(--body);
   --typography-font-family--primary-font: var(--display);
 }
@@ -39,7 +29,7 @@ body {
 }
 .footer .nav-logo,
 .footer-bottom {
-  color: white;
+  color: var(--surface);
 }
 #links a:hover,
 #links [aria-current],
@@ -61,13 +51,13 @@ summary:after {
 }
 #links details div {
   position: absolute;
-  background: white;
+  background: var(--surface);
   padding: 22px;
   display: grid;
   gap: 14px;
   min-width: 170px;
   top: calc(100% + 15px);
-  border: 1px solid #eee;
+  border: 1px solid var(--line);
   border-radius: 6px;
 }
 .action {
@@ -76,14 +66,14 @@ summary:after {
   justify-content: center;
   gap: 16px;
   background: var(--olive);
-  border-radius: 5px;
-  color: white;
+  border-radius: var(--pill);
+  color: var(--surface);
   padding: 12px 19px;
   font-size: 15px;
   transition: background 0.25s;
 }
 .action:hover {
-  background: #292c20;
+  background: var(--primary-deep);
 }
 #menu {
   display: none;
@@ -155,7 +145,7 @@ summary:after {
 }
 .ui-slider-nav button {
   background: #ccc;
-  border: 1px solid #fff;
+  border: 1px solid var(--surface);
   width: 14px;
   height: 14px;
   border-radius: 50%;
@@ -166,7 +156,7 @@ summary:after {
 #viewer {
   padding: 0;
   border: 0;
-  background: #111;
+  background: var(--ink);
   width: fit-content;
   max-width: 94vw;
   max-height: 92vh;
@@ -184,7 +174,7 @@ summary:after {
 }
 #viewer button {
   position: absolute;
-  color: white;
+  color: var(--surface);
   background: #0009;
   border-radius: 50%;
   width: 44px;
@@ -206,8 +196,8 @@ summary:after {
   display: block;
   margin: 16px 0;
   padding: 12px;
-  background: #f4f3ee;
-  color: black;
+  background: var(--bg);
+  color: var(--ink);
 }
 html[dir="rtl"] body {
   --typography-font-family--primary-font: var(--persian);
@@ -239,7 +229,7 @@ html[dir="rtl"] body {
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    background: white;
+    background: var(--surface);
     max-height: 75vh;
     overflow: auto;
     padding: 24px;

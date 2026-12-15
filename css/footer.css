@@ -1,6 +1,6 @@
 .asma-footer {
-  background: var(--olive, #48510a);
-  color: #fff;
+  background: var(--primary);
+  color: var(--surface);
   padding-inline: 5vw;
   font-size: 15px;
   line-height: 1.8;
@@ -15,7 +15,7 @@
     color 0.22s;
 }
 .asma-footer a:focus-visible {
-  outline: 2px solid white;
+  outline: 2px solid var(--surface);
   outline-offset: 4px;
 }
 .af-grid,
@@ -47,7 +47,7 @@
   max-width: 32ch;
 }
 .asma-footer .af-cta {
-  background: white;
+  background: var(--surface);
   color: var(--olive);
   gap: 24px;
   padding: 11px 20px;
@@ -55,8 +55,8 @@
   font-weight: 600;
 }
 .asma-footer .af-cta:hover {
-  background: black;
-  color: white;
+  background: var(--ink);
+  color: var(--surface);
 }
 [dir="rtl"] .af-cta svg {
   transform: scaleX(-1);
@@ -105,7 +105,7 @@
   filter: brightness(0) invert(1);
 }
 .af-social a:hover {
-  background: white;
+  background: var(--surface);
 }
 .af-social a:hover img {
   filter: brightness(0);
