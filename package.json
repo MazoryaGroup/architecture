@@ -12,9 +12,6 @@
   "license": "UNLICENSED",
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/vazirmatn": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
     "gsap": "^3.15.1"
   },
   "private": true,

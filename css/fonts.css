@@ -1,44 +1,229 @@
-@font-face {
-  font-family: Shabnam;
-  src: url("/fonts/Shabnam-Thin.woff2") format("woff2");
-  font-weight: 100;
-  font-display: swap;
+/* ASMA — global typography settings */
+:root {
+  --en-heading: "Cormorant Garamond", Georgia, serif;
+  --en-text: Manrope, Arial, sans-serif;
+  --fa-heading: Peyda, IRANYekanX, Tahoma, sans-serif;
+  --fa-text: IRANYekanX, Tahoma, sans-serif;
+  --display: var(--en-heading);
+  --body: var(--en-text);
+  --persian: var(--fa-text);
+  --heading-weight: 500;
+  --text-weight: 400;
 }
+
+html[lang="fa"] {
+  --display: var(--fa-heading);
+  --body: var(--fa-text);
+  --heading-weight: 600;
+}
+
 @font-face {
-  font-family: Shabnam;
-  src: url("/fonts/Shabnam-Light.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-300-Italic.woff2") format("woff2");
+  font-style: italic;
   font-weight: 300;
   font-display: swap;
 }
+
 @font-face {
-  font-family: Shabnam;
-  src: url("/fonts/Shabnam.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-400-Italic.woff2") format("woff2");
+  font-style: italic;
   font-weight: 400;
   font-display: swap;
 }
+
 @font-face {
-  font-family: Shabnam;
-  src: url("/fonts/Shabnam-Medium.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-500-Italic.woff2") format("woff2");
+  font-style: italic;
   font-weight: 500;
   font-display: swap;
 }
+
 @font-face {
-  font-family: Shabnam;
-  src: url("/fonts/Shabnam-Bold.woff2") format("woff2");
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-600-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-700-Italic.woff2") format("woff2");
+  font-style: italic;
   font-weight: 700;
   font-display: swap;
 }
 
-html[lang="fa"] {
-  --display: Morabba, "Morabba VF", "Morabba Bold", Shabnam, Tahoma, sans-serif;
-  --body: var(--persian);
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-300.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
 }
-html[lang] body, html[lang] body :where(*):not(svg, svg *) {
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/CormorantGaramond-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanX-VF.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-250.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 250;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-300.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/Manrope-800.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/Peyda-400.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/Peyda-500.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/Peyda-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/Peyda-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+html[lang] body,
+html[lang] body :where(*):not(svg, svg *) {
   font-family: var(--body) !important;
 }
-html[lang] body :is(h1,h2,h3,h4,h5,h6,.h1-heading,.h2-heading,.h3-heading,.h4-heading,.h5-heading,.h6-heading,.large-text-v1,.large-text-v2,.large-text-v3,.asma-brand,.af-brand,.d-logo,.auth-logo,.wordmark,.d-top strong),
-html[lang] body :is(h1,h2,h3,h4,h5,h6,.h1-heading,.h2-heading,.h3-heading,.h4-heading,.large-text-v1,.large-text-v2,.large-text-v3) * {
-  font-family: var(--display) !important;
+
+html[lang] body :is(p, textarea, input, select),
+html[lang] body,
+html[lang] body .dash {
+  font-weight: var(--text-weight);
 }
-html[lang="en"] body #language {font-family: var(--persian) !important}
-html[lang="fa"] body #language {font-family: Arial, sans-serif !important}
+
+html[lang] body :is(
+  h1, h2, h3, h4, h5, h6, .h1-heading, .h2-heading, .h3-heading,
+  .h4-heading, .h5-heading, .h6-heading, .large-text-v1, .large-text-v2,
+  .large-text-v3, .wordmark, .d-top strong
+) {
+  font-family: var(--display) !important;
+  font-weight: var(--heading-weight) !important;
+}
+
+html[lang] body :is(
+  h1, h2, h3, h4, h5, h6, .h1-heading, .h2-heading, .h3-heading,
+  .h4-heading, .h5-heading, .h6-heading, .large-text-v1, .large-text-v2, .large-text-v3
+) :is(span, a, em, bdi) {
+  font-family: inherit !important;
+  font-weight: inherit !important;
+}
+
+html[lang] body :is(.asma-brand, .af-brand, .d-logo, .auth-logo) {
+  font-family: var(--en-heading) !important;
+  font-weight: 500 !important;
+}
+html[lang="en"] body #language { font-family: var(--fa-text) !important; }
+html[lang="fa"] body #language { font-family: var(--en-text) !important; }

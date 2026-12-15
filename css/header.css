@@ -79,7 +79,7 @@
   top: calc(100% + 10px);
   padding: 10px 20px;
   gap: 0;
-  border-radius: 2px;
+  border-radius: 25px;
   box-shadow: 0 14px 36px #16160312;
 }
 #header #links details a[aria-current] {
@@ -113,7 +113,7 @@
   color: white;
   padding: 0 19px;
   min-height: 44px;
-  border-radius: 2px;
+  border-radius: 25px;
   transition: background 0.2s;
 }
 #header .asma-start:hover {

@@ -1,11 +1,6 @@
-:root {
-  --display: Impact, "Arial Narrow", Arial, sans-serif;
-  --body: Arial, sans-serif;
-  --persian: Shabnam, Tahoma, sans-serif;
-}
 body {
   font-family: var(--body);
-  font-weight: 450;
+  font-weight: 400;
   letter-spacing: -0.012em;
   font-synthesis: none;
 }
@@ -25,7 +20,7 @@ body {
 }
 html[lang="en"]
   :is(h1, h2, h3, .h1-heading, .h2-heading, .h3-heading, .h4-heading) {
-  font-weight: 510;
+  font-weight: var(--heading-weight);
   letter-spacing: -0.034em;
   line-height: 1.04;
 }
