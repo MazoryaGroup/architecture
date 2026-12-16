@@ -664,3 +664,24 @@
     animation: none !important;
   }
 }
+/* ASMA — Footer RTL Logo Fix */
+
+html[dir="rtl"] .asma-footer .af-brand {
+  direction: rtl;
+  align-items: flex-start;
+  text-align: right;
+}
+
+html[dir="rtl"] .asma-footer .af-logo {
+  direction: ltr;
+  align-self: flex-start;
+  margin-left: auto;
+  margin-right: 0;
+  text-align: right;
+}
+
+html[dir="rtl"] .asma-footer .af-brand-label,
+html[dir="rtl"] .asma-footer .af-brand-description {
+  width: 100%;
+  text-align: right;
+}

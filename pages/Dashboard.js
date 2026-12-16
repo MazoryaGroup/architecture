@@ -1,5 +1,6 @@
 import { galleryReference as asmaGalleryReference } from "../code/galleryReference.js";
 import { dashboardData, translator, dictionary } from "../code/language.js";
+import { setHeaderAuth } from "../components/header.js";
 import "../css/dashboard.css";
 const db = dashboardData();
 
@@ -407,10 +408,18 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         );
         return;
       case "exit":
-        db.projects.splice(initialProjects);
-        Object.assign(s, fresh(), { tour: null, paidAnnual: false });
-        location.hash = "#/login";
-        return;
+  db.projects.splice(initialProjects);
+
+  Object.assign(s, fresh(), {
+    tour: null,
+    paidAnnual: false,
+  });
+
+  history.replaceState(null, "", "#/login");
+
+  setHeaderAuth(false);
+
+  return;
       case "bell":
         location.hash = href("notifications");
         return;

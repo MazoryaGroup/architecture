@@ -16,17 +16,22 @@ const links = [
 ];
 
 // =============================================
-// AUTHENTICATION
+// AUTHENTICATION — DEVELOPMENT
 // =============================================
 
-const AUTH_KEY = "asma-authenticated";
+const AUTH_KEY = "asma-demo-authenticated";
 
 export function isAuthenticated() {
-  return sessionStorage.getItem(AUTH_KEY) === "1";
+  return (
+    import.meta.env.DEV &&
+    sessionStorage.getItem(AUTH_KEY) === "1"
+  );
 }
 
 export function setHeaderAuth(authenticated) {
-  if (authenticated) {
+  const active = import.meta.env.DEV && authenticated;
+
+  if (active) {
     sessionStorage.setItem(AUTH_KEY, "1");
   } else {
     sessionStorage.removeItem(AUTH_KEY);
@@ -35,7 +40,7 @@ export function setHeaderAuth(authenticated) {
   window.dispatchEvent(
     new CustomEvent("asma:auth-changed", {
       detail: {
-        authenticated,
+        authenticated: Boolean(active),
       },
     })
   );

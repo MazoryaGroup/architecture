@@ -96,3 +96,21 @@
   .pj-pack span {height:auto;min-height:48px}
   .pj-preview {aspect-ratio:1.45}
 }
+/* Hero — Desktop */
+.pj-hero {
+  height: clamp(360px, 43vw, 600px);
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+  .pj-hero {
+    height: clamp(310px, 51vw, 420px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .pj-hero {
+    height: clamp(320px, 90vw, 460px);
+  }
+}
