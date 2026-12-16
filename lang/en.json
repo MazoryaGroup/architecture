@@ -27,43 +27,37 @@
     "galleryDescription": "Transform your ideas into beautifully crafted spaces that reflect your lifestyle and elevate modern living experiences.",
     "viewGallery": "View gallery",
     "redesign": {
-  "perspective": "A new perspective",
-  "discoverStudio": "Discover AI Studio",
-
-  "whyTitle": "More than design.",
-  "whyTitleAccent": "A different perspective.",
-  "whyDescription": "We bring architecture, creativity and intelligent technology together to shape spaces around your life.",
-
-  "benefits": [
-    {
-      "title": "Personalized Design",
-      "description": "Thoughtfully designed spaces around your lifestyle."
-    },
-    {
-      "title": "AI Innovation",
-      "description": "Explore new possibilities with intelligent design technology."
-    },
-    {
-      "title": "Immersive Experience",
-      "description": "Experience your space before it is built."
+      "perspective": "A new perspective",
+      "discoverStudio": "Discover AI Studio",
+      "whyTitle": "More than design.",
+      "whyTitleAccent": "A different perspective.",
+      "whyDescription": "We bring architecture, creativity and intelligent technology together to shape spaces around your life.",
+      "benefits": [
+        {
+          "title": "Personalized Design",
+          "description": "Thoughtfully designed spaces around your lifestyle."
+        },
+        {
+          "title": "AI Innovation",
+          "description": "Explore new possibilities with intelligent design technology."
+        },
+        {
+          "title": "Immersive Experience",
+          "description": "Experience your space before it is built."
+        }
+      ],
+      "expertiseLabel": "Our expertise",
+      "expertiseTitle": "Spaces designed around you.",
+      "expertiseCaption": "From imagination to reality.",
+      "viewServices": "View all services",
+      "immersiveLabel": "Immersive experience",
+      "immersiveTitle": "Don't just imagine it. Experience it.",
+      "immersiveDescription": "Discover architectural spaces from every angle through immersive digital experiences.",
+      "explore360": "Explore in 360°",
+      "panoramaInstructions": "Drag to explore every angle.",
+      "panoramaComingSoon": "Interactive tour coming soon.",
+      "viewArticles": "View all articles"
     }
-  ],
-
-  "expertiseLabel": "Our expertise",
-  "expertiseTitle": "Spaces designed around you.",
-  "expertiseCaption": "From imagination to reality.",
-  "viewServices": "View all services",
-
-  "immersiveLabel": "Immersive experience",
-  "immersiveTitle": "Don't just imagine it. Experience it.",
-  "immersiveDescription": "Discover architectural spaces from every angle through immersive digital experiences.",
-
-  "explore360": "Explore in 360°",
-  "panoramaInstructions": "Drag to explore every angle.",
-  "panoramaComingSoon": "Interactive tour coming soon.",
-
-  "viewArticles": "View all articles"
-}
   },
   "content": {
     "blogDetails": {
@@ -1262,6 +1256,27 @@
       "button": "Design your space",
       "postsLabel": "Blog posts",
       "postsTitle": "Stay updated with our latest posts",
+      "journal": {
+  "title": "ASMA Journal",
+  "search": "Search the journal",
+  "featured": "Editor’s pick",
+  "read": "Read article",
+  "latest": "Latest articles",
+  "results": "Search results",
+  "all": "All",
+  "interior": "Interiors",
+  "architecture": "Architecture",
+  "materials": "Materials",
+  "newsletter": "Letters from ASMA",
+  "intro": "Selected stories on architecture and interiors, delivered to your inbox.",
+  "email": "Your email",
+  "join": "Subscribe",
+  "offline": "Subscriptions are not available yet.",
+  "success": "Your subscription request was received.",
+  "failed": "Could not subscribe. Please try again.",
+  "reset": "Show all",
+  "deck": "From the light above a table to the distance between chairs, how do small details change the way a home feels?"
+},
       "posts": [
         {
           "slug": "how-modern-interior-design-balance-aesthetics",
@@ -1390,7 +1405,31 @@
       "harmonyText": "A luminous hillside residence where natural light, clean architecture, and panoramic landscapes seamlessly converge into one fluid home.",
       "years": 25,
       "projects": 1450,
-      "satisfaction": 98
+      "satisfaction": 98,
+      "heroLabel": "ASMA Services",
+      "lineOne": "Design for",
+      "lineTwo": "the way you live",
+      "consult": "Request a consultation",
+      "serviceHeading": "Interior design services",
+      "planningHint": "Layouts that make movement feel natural",
+      "residentialHint": "A home shaped around your routines and tastes",
+      "commercialHint": "Spaces that reflect your brand and welcome customers",
+      "kitchenHint": "Work surfaces, light and storage in balance",
+      "journey": "From idea to reality",
+      "stages": [
+        "Consultation",
+        "Concept",
+        "Design refinement",
+        "Build & handover"
+      ],
+      "seeAll": "All projects",
+      "previous": "Previous image",
+      "next": "Next image",
+      "scenes": [
+        "Stone staircase by the courtyard",
+        "Living room with a skylight",
+        "Courtyard villa at dusk"
+      ]
     },
     "serviceDetails": {
       "space-planning": {
@@ -1454,6 +1493,7 @@
         ]
       }
     },
+    
     "register": {
       "title": "Create an account",
       "intro": "Keep your projects and design ideas in one place.",
@@ -1520,12 +1560,63 @@
       "viewGallery": "View gallery",
       "years": 25,
       "projects": 1450,
+      "intro1": "ASMA is an architecture and interior design studio. We start each project by listening to what you want and learning how you live.",
+      "intro2": "From planning the layout and lighting to choosing materials and overseeing the finishing touches, we work with you to create a home that fits your taste and daily routine.",
+      "whyHeading": "Thoughtful details bring comfort and beauty together",
       "satisfaction": 98
     },
     "notFound": {
       "title": "Oops! page not found",
       "description": "Oops! it could be you or us, there is no page here. It might have been moved or deleted.",
       "button": "Go to home page"
+    },
+    "gallery": {
+      "title": "Gallery",
+      "subtitle": "Spaces & details",
+      "all": "All",
+      "living": "Living",
+      "kitchen": "Kitchen",
+      "bedroom": "Bedroom",
+      "bath": "Bathroom",
+      "exterior": "Exterior",
+      "details": "Details",
+      "favorites": "Favorites",
+      "favorite": "Save to favorites",
+      "layout": "Change layout",
+      "grid": "Grid view",
+      "mosaic": "Mosaic view",
+      "expand": "Full screen",
+      "more": "Show more images",
+      "empty": "No saved photos yet. Tap the heart on a photo to save it.",
+      "next": "Next",
+      "prev": "Previous",
+      "close": "Close",
+      "zoom": "Zoom",
+      "design": "Design with this style",
+      "reference": "Style reference from gallery",
+      "remove": "Remove reference",
+      "temporary": "Storage is disabled. Your selections will only last until you reload.",
+      "pictures": [
+        "Living room facing an olive courtyard",
+        "Stone lamp on a console",
+        "Olive chair by the window",
+        "Bedroom in afternoon light",
+        "Arched hallway",
+        "Stone kitchen island",
+        "Stone bath by a window",
+        "Wood and stone joint",
+        "Poolside villa",
+        "Curved staircase",
+        "Dining room with terracotta chairs",
+        "Coastal living room",
+        "Olive courtyard",
+        "Walnut bedroom",
+        "Villa at dusk",
+        "Walnut dining room",
+        "Kitchen with globe pendant",
+        "Skylit lounge",
+        "Courtyard stairs"
+      ]
     }
   },
   "ui": {
@@ -1534,7 +1625,20 @@
     },
     "projects": {
       "noProjectsPublishedYet": "No projects published yet.",
-      "livingArea": "Living area"
+      "livingArea": "Living area",
+      "archive": {
+        "featured": "Featured project",
+        "index": "Project index",
+        "heading": "Projects",
+        "previous": "Previous",
+        "next": "Next",
+        "all": "All",
+        "residential": "Residential",
+        "commercial": "Commercial",
+        "villa": "Villas",
+        "preview": "Preview",
+        "open": "View project"
+      }
     },
     "blog": {
       "date": "Date",
@@ -1746,39 +1850,33 @@
       "label": "فارسی"
     },
     "header": {
-  "home": "Home",
-  "studio": "About us",
-  "services": "Services",
-  "projects": "Projects",
-  "gallery": "Gallery",
-  "journal": "Journal",
-  "contact": "Contact",
-  "more": "More",
-  "pricing": "Pricing",
-  "faq": "FAQ",
-
-  "signIn": "Sign in",
-  "register": "Sign up",
-  "logout": "Sign out",
-
-  "clientDashboard": "My dashboard",
-  "myAccount": "My account",
-  "myDesigns": "My designs",
-  "profile": "Profile",
-  "settings": "Settings",
-
-  "startDesigning": "AI Studio",
-
-  "asmaHome": "ASMA Home",
-  "menu": "Main menu",
-  "mainNavigation": "Main navigation",
-
-  "switchToPersian": "Switch to Persian",
-  "switchToEnglish": "Switch to English",
-
-  "fa": "fa",
-  "label": "FA"
-},
+      "home": "Home",
+      "studio": "About us",
+      "services": "Services",
+      "projects": "Projects",
+      "gallery": "Gallery",
+      "journal": "Journal",
+      "contact": "Contact",
+      "more": "More",
+      "pricing": "Pricing",
+      "faq": "FAQ",
+      "signIn": "Sign in",
+      "register": "Sign up",
+      "logout": "Sign out",
+      "clientDashboard": "My dashboard",
+      "myAccount": "My account",
+      "myDesigns": "My designs",
+      "profile": "Profile",
+      "settings": "Settings",
+      "startDesigning": "AI Studio",
+      "asmaHome": "ASMA Home",
+      "menu": "Main menu",
+      "mainNavigation": "Main navigation",
+      "switchToPersian": "Switch to Persian",
+      "switchToEnglish": "Switch to English",
+      "fa": "fa",
+      "label": "FA"
+    },
     "main": {
       "couldNotLoadThisPage": "Could not load this page.",
       "retry": "Retry"
@@ -1810,39 +1908,34 @@
     "mismatch": "Passwords do not match."
   },
   "footer": {
-  "brandLabel": "ARCHITECTURE STUDIO",
-  "brandLine1": "Thoughtfully designed.",
-  "brandLine2": "Beautifully lived.",
-
-  "pagesTitle": "Pages",
-  "servicesTitle": "Services",
-
-  "pages": {
-    "home": "Home",
-    "about": "About us",
-    "projects": "Projects",
-    "blog": "Journal",
-    "contact": "Contact"
-  },
-
-  "services": {
-    "architecture": "Architecture",
-    "interior": "Interior Design",
-    "ai": "AI Design Studio",
-    "visualization": "3D Visualization",
-    "consultation": "Consultation"
-  },
-
-  "whitelist": {
-    "title": "Stay inspired.",
-    "description": "Join our whitelist for exclusive updates.",
-    "placeholder": "Your email address",
-    "submit": "Join whitelist",
-    "note": "Inspiration, insights and early access.",
-    "unavailable": "Registration is not available yet."
-  },
-
-  "copyright": "All rights reserved.",
-  "developed": "Designed & Developed by"
-}
+    "brandLabel": "ARCHITECTURE STUDIO",
+    "brandLine1": "Thoughtfully designed.",
+    "brandLine2": "Beautifully lived.",
+    "pagesTitle": "Pages",
+    "servicesTitle": "Services",
+    "pages": {
+      "home": "Home",
+      "about": "About us",
+      "projects": "Projects",
+      "blog": "Journal",
+      "contact": "Contact"
+    },
+    "services": {
+      "architecture": "Architecture",
+      "interior": "Interior Design",
+      "ai": "AI Design Studio",
+      "visualization": "3D Visualization",
+      "consultation": "Consultation"
+    },
+    "whitelist": {
+      "title": "Stay inspired.",
+      "description": "Join our whitelist for exclusive updates.",
+      "placeholder": "Your email address",
+      "submit": "Join whitelist",
+      "note": "Inspiration, insights and early access.",
+      "unavailable": "Registration is not available yet."
+    },
+    "copyright": "All rights reserved.",
+    "developed": "Designed & Developed by"
+  }
 }

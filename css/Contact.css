@@ -1,26 +1,121 @@
-[data-page="contact"] [data-contact-start] {
-  border: 0;
-  cursor: pointer;
+.ac {
+  --pine: var(--primary, #173f35);
+  --paper: var(--bg, #f6f3eb);
+  --muted: var(--subtle, #52645d);
+  --edge: var(--line, #dcded3);
+  --gold: var(--accent, #c4a67c);
+  width: min(86%, 1240px);
+  margin-inline: auto;
+  padding-block: clamp(100px, 8.3vw, 124px) 54px;
+  color: var(--pine);
+  text-align: start;
+  font: 400 16px/1.7 var(--body, Arial);
 }
-[data-page="contact"]
-  :is(.contact-card, .contact-form-box, .form-field-wrapper-v1 > *) {
-  min-width: 0;
+.ac *, .ac *::before, .ac *::after {box-sizing:border-box;min-width:0}
+.ac :is(input,textarea,button,select,a) {
+  color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:none;
 }
-[data-page="contact"] .contact-card-text-wrapper {
-  overflow-wrap: anywhere;
-  max-width: 100%;
+.ac :is(button,select,.ac-options label) {cursor:pointer}
+.ac svg {flex:none;display:block}
+.ac :focus-visible {outline:2px solid currentColor;outline-offset:4px}
+html[lang] .ac :is(h1,h2,p) {margin:0;color:inherit;text-align:start}
+html[lang] .ac :is(h1,h2) {font-family:var(--display, Georgia);line-height:1.35}
+html[lang] .ac h2 {font-size:clamp(24px,2.1vw,30px)}
+.ac-cover {
+  --angle:90deg;
+  position:relative;display:grid;align-content:center;justify-items:start;
+  min-height:clamp(240px,19.5vw,286px);
+  padding:36px 4.3%;border-radius:var(--photo-radius,24px);
+  color:#fffdf8;
+  background:linear-gradient(var(--angle),#102f28f7 0%,#102f28df 36%,#102f2808 80%),
+    url("/images/asma-contact.webp") center center/cover no-repeat,
+    url("/images/contact-three-hero-image.webp") center center/cover no-repeat, var(--pine);
 }
-[data-page="contact"] .contact-card a {
-  display: inline-block;
+.ac[dir=rtl] .ac-cover {--angle:270deg}
+.ac-kicker,.ac-mark {display:flex;align-items:center;gap:12px}
+.ac-kicker::before,.ac-mark::after {content:"✳";font:22px/1 Arial;color:var(--gold)}
+html[lang] .ac .ac-cover h1 {font-size:clamp(36px,4vw,58px);margin-block:16px 10px;max-width:80%}
+html[lang] .ac .ac-cover p {font-size:clamp(16px,1.3vw,19px);line-height:1.8;max-width:min(55%,52ch)}
+.ac .ac-cover button {
+  position:absolute;inset-inline-end:3%;bottom:32px;display:grid;place-items:center;
+  width:46px;height:46px;border:1px solid #fff9;border-radius:50%;background:#102f2833;
 }
-[data-page="contact"] .submit-button-wrapper .button-v1:focus-within,
-[data-page="contact"] [data-contact-start]:focus-visible {
-  outline: 2px solid var(--sand);
-  outline-offset: 3px;
+.ac .ac-cover button:hover {background:var(--pine)}
+.ac-body {
+  display:grid;grid-template-columns:56fr 37fr;gap:7%;margin-top:clamp(36px,4vw,58px);
 }
-html[lang="fa"] [data-page="contact"] :is(input, textarea, select) {
-  font-family: var(--persian);
+.ac-form {margin-top:24px}
+.ac-form fieldset,.ac-form legend {border:0;margin:0;padding:0}
+.ac-form legend {color:var(--muted);margin-bottom:13px}
+.ac-options {display:flex;flex-wrap:wrap;gap:10px}
+.ac-options label {position:relative}
+.ac-options input {position:absolute;width:1px;height:1px;opacity:0}
+.ac-options span {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:7px clamp(16px,2vw,32px);border:1px solid #aeb9ae;border-radius:50px;
 }
-html[lang="fa"] [data-page="contact"] input[dir="ltr"]:placeholder-shown {
-  text-align: right;
+.ac-options svg {display:none;width:17px}
+.ac-options input:checked + span,.ac .ac-send {color:var(--paper);background:var(--pine);border-color:var(--pine)}
+.ac-options input:checked + span svg {display:block}
+.ac-options input:focus-visible + span {outline:2px solid var(--pine);outline-offset:4px}
+.ac-options label:hover span {border-color:var(--pine)}
+.ac-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 6%;margin:24px 0 34px}
+.ac-field {position:relative;display:block;border-bottom:1px solid #98a79e;color:var(--muted)}
+.ac-field:focus-within {border-color:var(--pine);box-shadow:0 1px var(--pine)}
+.ac .ac-field :is(input,select,textarea) {
+  width:100%;display:block;min-height:59px;line-height:26px;
+  padding:23px 0 9px;border-radius:0;outline:none;color:var(--pine);font-size:16px;
 }
+.ac-field span {position:absolute;inset-inline-start:0;top:22px;pointer-events:none;transition:top .18s,font-size .18s}
+.ac-field :is(input,textarea):is(:focus,:not(:placeholder-shown)) + span {top:0;font-size:13px}
+.ac .ac-budget select {appearance:none;padding-inline-end:28px;text-overflow:ellipsis}
+.ac .ac-budget select:invalid {color:var(--muted)}
+.ac-budget svg {position:absolute;inset-inline-end:3px;bottom:15px;pointer-events:none}
+.ac-message {grid-column:1/-1}
+.ac textarea {resize:vertical;overflow:auto}
+.ac .ac-send {
+  display:flex;align-items:center;justify-content:center;gap:36px;
+  min-height:52px;padding:11px 29px;border-radius:48px;
+}
+.ac .ac-send:hover {background:var(--primary-deep,#102f28)}
+.ac .ac-send:focus-visible {outline-color:var(--pine)}
+.ac[dir=rtl] :is(aside a,.ac-send) svg {transform:scaleX(-1)}
+.ac .ac-form output:empty {display:none}
+.ac .ac-form output:not(:empty) {display:block;padding:12px 0;margin-top:12px}
+.ac aside {border-inline-start:1px solid var(--edge);padding-inline-start:17%;overflow-wrap:anywhere}
+html[lang] .ac aside h2 {margin-bottom:20px}
+.ac aside :is(a,address) {display:grid;gap:6px;position:relative;padding-block:22px;font-size:19px;font-style:normal}
+.ac aside a {border-bottom:1px solid var(--edge);padding-inline-end:36px}
+.ac aside span {font-size:16px;color:var(--muted)}
+.ac aside bdi {justify-self:start;font-size:clamp(17px,1.6vw,23px)}
+.ac aside svg {position:absolute;inset-inline-end:0;top:50%}
+.ac aside a:hover bdi {text-decoration:underline;text-underline-offset:5px}
+.ac-mark {margin-top:25px}
+.ac-mark::before {content:"";width:54px;height:1px;background:var(--gold)}
+@media(max-width:1100px){
+  .ac {width:92%}
+  .ac-body {gap:5%;grid-template-columns:60fr 35fr}
+  .ac aside {padding-inline-start:10%}
+  .ac-options span {padding-inline:16px}
+}
+@media(max-width:840px){
+  .ac-body {grid-template-columns:1fr;gap:38px}
+  .ac aside {border:0;border-top:1px solid var(--edge);padding:30px 0 0}
+  .ac aside :is(a,address) {padding-block:14px}
+  .ac-mark {display:none}
+  html[lang] .ac .ac-cover p {max-width:75%}
+}
+@media(max-width:580px){
+  .ac {width:90%;padding-block:94px 30px}
+  .ac-cover {padding:28px 22px 68px;min-height:0;border-radius:19px;isolation:isolate}
+  .ac-cover::before {content:"";position:absolute;inset:0;background:#102f285e;z-index:-1;border-radius:inherit}
+  html[lang] .ac .ac-cover :is(h1,p) {max-width:100%}
+  html[lang] .ac .ac-cover h1 {font-size:32px;margin:12px 0}
+  .ac .ac-cover button {bottom:14px;inset-inline-end:18px;width:44px;height:44px}
+  .ac-options {display:grid;grid-template-columns:1fr 1fr}
+  .ac-options span {padding:6px;gap:5px;font-size:15px}
+  .ac-fields {grid-template-columns:1fr;gap:10px;margin:16px 0 24px}
+  .ac .ac-message textarea {min-height:86px}
+  .ac .ac-send {width:100%}
+}
+@media(prefers-reduced-motion:reduce){.ac-field span{transition:none}}

@@ -175,13 +175,13 @@ function hero(copy, t) {
       <div class="ah-hero-media">
 
         <img
-          src="/images/hiro.jpg"
+          src="/images/hiro.png"
 
           srcset="
-            /images/hiro.jpg,
-            /images/hiro.jpg,
-            /images/hiro.jpg,
-            /images/hiro.jpg,
+            /images/hiro.png,
+            /images/hiro.png,
+            /images/hiro.png,
+            /images/hiro.png,
          
 
           sizes="100vw"

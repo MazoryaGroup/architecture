@@ -1,207 +1,83 @@
 import { section } from "../code/language.js";
 import "../css/contact.css";
-const mock = section("contact");
 
-const escape = (value) =>
-  String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+const contact = section("contact");
+const escape = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[ch]);
 
-function options(items) {
-  return items
-    .map(
-      ({ value, label }, i) =>
-        `<option value="${escape(value)}" ${i === 0 ? "disabled selected" : ""}>${escape(label)}</option>`,
-    )
-    .join("");
+function icon(path) {
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 }
+const arrow = icon("M4 20 20 4M5 4h15v15");
 
 export default function Contact({ lang = "en" } = {}) {
-  const data = mock[lang === "fa" ? "fa" : "en"];
-  const copy = Object.fromEntries(
-    Object.entries(data)
-      .filter(([, v]) => typeof v === "string")
-      .map(([k, v]) => [k, escape(v)]),
-  );
-  return `<section class="hero-v6">
-  <div class="blockcontainer container ui-container">
-    <div class="vflex hero-v6-main-wrapper desktop-text-center">
-      <div class="hflex tag-wrapper gap-md">
-        <div class="hflex tag-icon"><img alt="" loading="lazy" src="/images/star-icon-789cdb.svg" /></div>
-        <div class="sub-text text-color-white">${copy.label}</div>
-      </div>
-      <h1 class="gap-off gap-tiny text-color-white">${copy.title}</h1>
-      <div>
-        <button type="button" class="button-v1 variant-7 radius-xs overflow-hidden ui-inline-block" data-contact-start aria-controls="contact-form">
-          <div class="vflex button-v1-icon-wrapper overflow-hidden">
-            <img alt="" class="button-arrow-v1" loading="lazy" src="/images/arrow.svg" />
-            <img alt="" class="button-arrow-v2" loading="lazy" src="/images/button-arrow.svg" />
-          </div>
-          <div class="vflex button-v1-text-wrapper overflow-hidden">
-            <div class="button-text top-text variant-7">${copy.start}</div>
-            <div aria-hidden="true" class="button-text bottom-text variant-7">${copy.start}</div>
-          </div>
-          <div class="button-circle variant-7 radius-l"></div>
-        </button>
-      </div>
-      <div class="blur-v5"></div>
-    </div>
-  </div>
-  <div class="hero-v6-image-wrapper">
-    <img
-      alt=""
-      class="hero-v6-main-image variant-13"
-      sizes="(max-width: 3840px) 100vw, 3840px"
-      src="/images/contact-three-hero-image.webp"
-      srcset="
-        /images/contact-three-hero-image-p-500.webp   500w,
-        /images/contact-three-hero-image-p-800.webp   800w,
-        /images/contact-three-hero-image-p-1080.webp 1080w,
-        /images/contact-three-hero-image-p-1600.webp 1600w,
-        /images/contact-three-hero-image-p-2000.webp 2000w,
-        /images/contact-three-hero-image.webp        3832w
-      "
-    />
-  </div>
-  <div class="vflex overlay-v4 variant-13"></div>
-</section>
-<section class="contact-details">
-  <div class="blockcontainer container ui-container">
-    <div class="grid contact-top-cards">
-      <div class="vflex contact-card radius-xs desktop-text-center">
-        <div class="contact-card-icon">
-          <img alt="" loading="lazy" src="/images/contact-icon.svg" />
-        </div>
-        <div class="vflex contact-card-text-wrapper align-center">
-          <div class="h5-heading">${copy.call}</div>
-          <a dir="ltr" href="tel:${copy.tel}">${copy.phone}</a>
-        </div>
-      </div>
-      <div class="vflex contact-card radius-xs desktop-text-center">
-        <div class="contact-card-icon"><img alt="" loading="lazy" src="/images/mail-icon.svg" /></div>
-        <div class="vflex contact-card-text-wrapper align-center">
-          <div class="h5-heading">${copy.emailLabel}</div>
-          <a dir="ltr" href="mailto:${copy.email}">${copy.email}</a>
-        </div>
-      </div>
-      <div class="vflex contact-card radius-xs desktop-text-center">
-        <div class="contact-card-icon">
-          <img alt="" loading="lazy" src="/images/location-icon.svg" />
-        </div>
-        <div class="vflex contact-card-text-wrapper align-center">
-          <div class="h5-heading">${copy.find}</div>
-          <div>${copy.address}</div>
-        </div>
-      </div>
-    </div>
-    <div class="hflex contact-details-main-wrapper">
-      <div class="contact-details-left radius-xs overflow-hidden">
-        <div class="card-cover-wrap">
-          <div class="card-cover"></div>
-          <div class="card-cover"></div>
-          <div class="card-cover"></div>
-          <div class="card-cover"></div>
-          <div class="card-cover"></div>
-        </div>
-        <img
-          alt=""
-          loading="lazy"
-          sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px"
-          src="/images/contact-three-image.webp"
-          srcset="
-            /images/contact-three-image-p-500.webp   500w,
-            /images/contact-three-image-p-800.webp   800w,
-            /images/contact-three-image-p-1080.webp 1080w,
-            /images/contact-three-image.webp        1292w
-          "
-        />
-      </div>
-      <div class="vflex contact-form-box radius-xs contact-form-box-v2">
-        <div class="vflex contact-title-box">
-          <h2 class="gap-off gap-tiny">${copy.formTitle}</h2>
-          <p class="gap-off gap-s">
-            ${copy.description}
-          </p>
-        </div>
-        <div class="contact-form-v1-main ui-form">
-          <form id="contact-form" class="contact-v1-body inquiry">
-            <div class="vflex form-field-main-box">
-              <div class="hflex form-field-wrapper-v1">
-                <input
-                  aria-label="${copy.name}"
-                  class="text-field ui-input"
-                  maxlength="256"
-                  name="name" autocomplete="name" pattern=".*\\S.*"
-                  placeholder="${copy.name}"
-                  required=""
-                  type="text"
-                />
-                <input
-                  aria-label="${copy.phoneLabel}"
-                  class="text-field ui-input"
-                  maxlength="256"
-                  name="phone" autocomplete="tel" dir="ltr"
-                  placeholder="${copy.phoneLabel}"
-                  required=""
-                  type="tel"
-                />
-              </div>
-              <div class="hflex form-field-wrapper-v1">
-                <input
-                  aria-label="${copy.emailField}"
-                  class="text-field ui-input"
-                  maxlength="256"
-                  name="email" autocomplete="email" dir="ltr"
-                  placeholder="${copy.emailField}"
-                  required=""
-                  type="email"
-                />
-                <select aria-label="${escape(data.types[0].label)}" class="select-field ui-select" name="project-type" required="">
-                  ${options(data.types)}
-                </select>
-              </div>
-              <div class="hflex form-field-wrapper-v1">
-                <select aria-label="${escape(data.budgets[0].label)}" class="select-field ui-select" name="budget-range" required="">
-                  ${options(data.budgets)}
-                </select>
-              </div>
-              <div class="hflex form-field-wrapper-v1">
-                <textarea
-                  aria-label="${copy.message}"
-                  class="text-area-v1 ui-input"
-                  maxlength="5000"
-                  name="message"
-                  placeholder="${copy.message}"
-                ></textarea>
-              </div>
+  const fa = lang === "fa";
+  const data = contact[fa ? "fa" : "en"];
+  const c = key => escape(data[key]);
+  const label = key => escape(String(data[key] ?? "").replace(/\s*\*\s*$/, ""));
+  const types = data.types.filter(item => item.value);
+  const budgets = data.budgets.filter(item => item.value);
+  const budgetTitle = escape(data.budgets[0].label);
+  const typeTitle = escape(data.types[0].label);
+  const field = (key, name, type, auto) => `
+    <label class="ac-field">
+      <input type="${type}" name="${name}" required maxlength="256" placeholder=" "
+        autocomplete="${auto}" ${type === "text" ? 'pattern=".*\\S.*"' : 'dir="ltr"'}>
+      <span>${label(key)} *</span>
+    </label>`;
+  return `<div class="ac" dir="${fa ? "rtl" : "ltr"}">
+    <section class="ac-cover">
+      <div class="ac-kicker">${c("label")}</div>
+      <h1>${c("title")}</h1>
+      <p>${c("description")}</p>
+      <button type="button" aria-controls="contact-form" data-contact-start aria-label="${c("start")}">
+        ${icon("M12 3v18m-7-7 7 7 7-7")}
+      </button>
+    </section>
+    <div class="ac-body">
+      <section>
+        <h2 id="ac-heading">${c("formTitle")}</h2>
+        <form class="inquiry ac-form" id="contact-form" aria-labelledby="ac-heading" method="post">
+          <fieldset>
+            <legend>${typeTitle}</legend>
+            <div class="ac-options">
+              ${types.map(({value, label}, i) => `
+                <label>
+                  <input type="radio" name="project-type" value="${escape(value)}" required ${i === 0 ? "checked" : ""}>
+                  <span>${escape(label)} ${icon("M5 12l5 5L20 7")}</span>
+                </label>`).join("")}
             </div>
-            <div class="vflex submit-button-wrapper">
-              <div class="button-v1 radius-xs overflow-hidden">
-                <div class="vflex button-v1-icon-wrapper overflow-hidden">
-                  <img alt="" class="button-arrow-v1" loading="lazy" src="/images/button-arrow.svg" />
-                  <img alt="" class="button-arrow-v2" loading="lazy" src="/images/arrow.svg" />
-                </div>
-                <div class="vflex button-v1-text-wrapper overflow-hidden">
-                  <div class="button-text top-text">${copy.submit}</div>
-                  <div aria-hidden="true" class="button-text bottom-text">${copy.submit}</div>
-                </div>
-                <div class="button-circle radius-l"></div>
-                <input
-                  aria-label="${copy.submit}"
-                  class="submit-button ui-button"
-                  
-                  type="submit"
-                  value="${copy.submit}"
-                />
-              </div>
-            </div>
-          </form>
-        </div>
-      </div>
+          </fieldset>
+          <div class="ac-fields">
+            ${field("name", "name", "text", "name")}
+            ${field("phoneLabel", "phone", "tel", "tel")}
+            ${field("emailField", "email", "email", "email")}
+            <label class="ac-field ac-budget">
+              <select name="budget-range" aria-label="${budgetTitle}" required>
+                <option value="" selected disabled>${budgetTitle} *</option>
+                ${budgets.map(b => `<option value="${escape(b.value)}">${escape(b.label)}</option>`).join("")}
+              </select>
+              ${icon("m5 9 7 7 7-7")}
+            </label>
+            <label class="ac-field ac-message">
+              <textarea name="message" rows="1" maxlength="5000" placeholder=" "></textarea>
+              <span>${c("message")}</span>
+            </label>
+          </div>
+          <button type="submit" class="ac-send">${c("submit")} ${arrow}</button>
+          <output role="status" aria-live="polite"></output>
+        </form>
+      </section>
+      <aside>
+        <h2>${c("direct") || c("label")}</h2>
+        <a href="tel:${c("tel")}"><span>${c("call")}</span><bdi dir="ltr">${c("phone")}</bdi>${arrow}</a>
+        <a href="mailto:${c("email")}"><span>${c("emailLabel")}</span><bdi dir="ltr">${c("email")}</bdi>${arrow}</a>
+        <address><span>${c("find")}</span>${c("address")}</address>
+        <div class="ac-mark" aria-hidden="true"></div>
+      </aside>
     </div>
-  </div>
-</section>`;
+  </div>`;
 }

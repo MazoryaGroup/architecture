@@ -1,3 +1,4 @@
+import { galleryReference as asmaGalleryReference } from "../code/galleryReference.js";
 import { dashboardData, translator, dictionary } from "../code/language.js";
 import "../css/dashboard.css";
 const db = dashboardData();
@@ -345,7 +346,7 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
  <strong>${title(tab)}</strong><small>${t("preview")}</small><button id="language">${translator(fa, "dashboard")("label3")}</button>
  <button class="d-bell" data-action="bell" aria-label="${t("notifications")}">${icon("bell")}${unread() ? "<i></i>" : ""}</button><a class="d-avatar" href="${href("profile")}" aria-label="${title("profile")}">${esc((s.profile.name || l(db.user))[0])}</a></header>
  <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("welcomeBack") + name() : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("newProject"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("newDesign"), "d-btn d-new") : ""}</div>
- ${content()}<p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p></section></div>
+ ${asmaGalleryReference(tab,lang)}${content()}<p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p></section></div>
  <dialog class="d-modal"></dialog>`;
     document.title = "ASMA — " + root.querySelector("h1").textContent;
     const rail = root.querySelector(".d-nav");
