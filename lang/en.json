@@ -25,7 +25,45 @@
     "galleryEnd": "real spaces",
     "concept": "Concept Created",
     "galleryDescription": "Transform your ideas into beautifully crafted spaces that reflect your lifestyle and elevate modern living experiences.",
-    "viewGallery": "View gallery"
+    "viewGallery": "View gallery",
+    "redesign": {
+  "perspective": "A new perspective",
+  "discoverStudio": "Discover AI Studio",
+
+  "whyTitle": "More than design.",
+  "whyTitleAccent": "A different perspective.",
+  "whyDescription": "We bring architecture, creativity and intelligent technology together to shape spaces around your life.",
+
+  "benefits": [
+    {
+      "title": "Personalized Design",
+      "description": "Thoughtfully designed spaces around your lifestyle."
+    },
+    {
+      "title": "AI Innovation",
+      "description": "Explore new possibilities with intelligent design technology."
+    },
+    {
+      "title": "Immersive Experience",
+      "description": "Experience your space before it is built."
+    }
+  ],
+
+  "expertiseLabel": "Our expertise",
+  "expertiseTitle": "Spaces designed around you.",
+  "expertiseCaption": "From imagination to reality.",
+  "viewServices": "View all services",
+
+  "immersiveLabel": "Immersive experience",
+  "immersiveTitle": "Don't just imagine it. Experience it.",
+  "immersiveDescription": "Discover architectural spaces from every angle through immersive digital experiences.",
+
+  "explore360": "Explore in 360°",
+  "panoramaInstructions": "Drag to explore every angle.",
+  "panoramaComingSoon": "Interactive tour coming soon.",
+
+  "viewArticles": "View all articles"
+}
   },
   "content": {
     "blogDetails": {
@@ -1708,25 +1746,39 @@
       "label": "فارسی"
     },
     "header": {
-      "home": "Home",
-      "studio": "Studio",
-      "services": "Services",
-      "projects": "Projects",
-      "journal": "Journal",
-      "contact": "Contact",
-      "clientDashboard": "Client dashboard",
-      "signIn": "Sign in",
-      "pricing": "Pricing",
-      "faq": "FAQ",
-      "asmaHome": "ASMA home",
-      "menu": "Menu",
-      "mainNavigation": "Main navigation",
-      "more": "More",
-      "fa": "fa",
-      "switchToPersian": "Switch to Persian",
-      "label": "فا",
-      "startDesigning": "Start designing"
-    },
+  "home": "Home",
+  "studio": "About us",
+  "services": "Services",
+  "projects": "Projects",
+  "gallery": "Gallery",
+  "journal": "Journal",
+  "contact": "Contact",
+  "more": "More",
+  "pricing": "Pricing",
+  "faq": "FAQ",
+
+  "signIn": "Sign in",
+  "register": "Sign up",
+  "logout": "Sign out",
+
+  "clientDashboard": "My dashboard",
+  "myAccount": "My account",
+  "myDesigns": "My designs",
+  "profile": "Profile",
+  "settings": "Settings",
+
+  "startDesigning": "AI Studio",
+
+  "asmaHome": "ASMA Home",
+  "menu": "Main menu",
+  "mainNavigation": "Main navigation",
+
+  "switchToPersian": "Switch to Persian",
+  "switchToEnglish": "Switch to English",
+
+  "fa": "fa",
+  "label": "FA"
+},
     "main": {
       "couldNotLoadThisPage": "Could not load this page.",
       "retry": "Retry"
@@ -1756,5 +1808,41 @@
     "invalid": "Enter a valid email address.",
     "short": "Use at least 8 characters.",
     "mismatch": "Passwords do not match."
-  }
+  },
+  "footer": {
+  "brandLabel": "ARCHITECTURE STUDIO",
+  "brandLine1": "Thoughtfully designed.",
+  "brandLine2": "Beautifully lived.",
+
+  "pagesTitle": "Pages",
+  "servicesTitle": "Services",
+
+  "pages": {
+    "home": "Home",
+    "about": "About us",
+    "projects": "Projects",
+    "blog": "Journal",
+    "contact": "Contact"
+  },
+
+  "services": {
+    "architecture": "Architecture",
+    "interior": "Interior Design",
+    "ai": "AI Design Studio",
+    "visualization": "3D Visualization",
+    "consultation": "Consultation"
+  },
+
+  "whitelist": {
+    "title": "Stay inspired.",
+    "description": "Join our whitelist for exclusive updates.",
+    "placeholder": "Your email address",
+    "submit": "Join whitelist",
+    "note": "Inspiration, insights and early access.",
+    "unavailable": "Registration is not available yet."
+  },
+
+  "copyright": "All rights reserved.",
+  "developed": "Designed & Developed by"
+}
 }

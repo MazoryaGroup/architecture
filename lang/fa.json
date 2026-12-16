@@ -25,7 +25,45 @@
     "galleryEnd": "فضای واقعی تبدیل کنید",
     "concept": "از ایده تا اجرا",
     "galleryDescription": "با تیم طراحی آسما به ایده‌های خود شکل بدهید.",
-    "viewGallery": "مشاهده گالری"
+    "viewGallery": "مشاهده گالری",
+    "redesign": {
+  "perspective": "نگاهی متفاوت",
+  "discoverStudio": "ورود به استودیو هوش مصنوعی",
+
+  "whyTitle": "فراتر از طراحی",
+  "whyTitleAccent": "با نگاهی متفاوت",
+  "whyDescription": "معماری، خلاقیت و فناوری هوشمند را در کنار هم قرار می‌دهیم تا فضاهایی متناسب با سبک زندگی شما خلق کنیم.",
+
+  "benefits": [
+    {
+      "title": "طراحی شخصی‌سازی‌شده",
+      "description": "خلق فضاهایی متناسب با نیازها و سبک زندگی شما."
+    },
+    {
+      "title": "نوآوری با هوش مصنوعی",
+      "description": "کشف امکانات جدید با استفاده از فناوری طراحی هوشمند."
+    },
+    {
+      "title": "تجربه فراگیر",
+      "description": "فضای خود را پیش از ساخت تجربه کنید."
+    }
+  ],
+
+  "expertiseLabel": "تخصص ما",
+  "expertiseTitle": "فضاهایی طراحی‌شده برای شما",
+  "expertiseCaption": "از تصور تا واقعیت",
+  "viewServices": "مشاهده همه خدمات",
+
+  "immersiveLabel": "تجربه فراگیر",
+  "immersiveTitle": "فقط تصور نکنید؛ تجربه کنید.",
+  "immersiveDescription": "فضاهای معماری را از زوایای مختلف با تجربه‌های دیجیتال فراگیر کشف کنید.",
+
+  "explore360": "تجربه ۳۶۰ درجه",
+  "panoramaInstructions": "برای مشاهده زوایای مختلف، تصویر را حرکت دهید.",
+  "panoramaComingSoon": "تور تعاملی به‌زودی فعال می‌شود.",
+
+  "viewArticles": "مشاهده همه مقالات"
+}
   },
   "content": {
     "blogDetails": {
@@ -1708,25 +1746,39 @@
       "label": "EN"
     },
     "header": {
-      "home": "خانه",
-      "studio": "درباره ما",
-      "services": "خدمات",
-      "projects": "پروژه‌ها",
-      "journal": "مجله",
-      "contact": "تماس",
-      "clientDashboard": "پنل مشتری",
-      "signIn": "ورود به حساب",
-      "pricing": "تعرفه‌ها",
-      "faq": "سؤالات متداول",
-      "asmaHome": "خانه اسما",
-      "menu": "منو",
-      "mainNavigation": "منوی اصلی",
-      "more": "بیشتر",
-      "fa": "en",
-      "switchToPersian": "تغییر زبان به انگلیسی",
-      "label": "EN",
-      "startDesigning": "شروع طراحی"
-    },
+  "home": "خانه",
+  "studio": "درباره ما",
+  "services": "خدمات",
+  "projects": "پروژه‌ها",
+  "gallery": "گالری",
+  "journal": "مجله",
+  "contact": "تماس با ما",
+  "more": "بیشتر",
+  "pricing": "تعرفه‌ها",
+  "faq": "سؤالات متداول",
+
+  "signIn": "ورود",
+  "register": "ثبت‌نام",
+  "logout": "خروج از حساب",
+
+  "clientDashboard": "داشبورد من",
+  "myAccount": "حساب کاربری",
+  "myDesigns": "طراحی‌های من",
+  "profile": "پروفایل",
+  "settings": "تنظیمات",
+
+  "startDesigning": "استودیو هوش مصنوعی",
+
+  "asmaHome": "صفحه اصلی آسما",
+  "menu": "منوی اصلی",
+  "mainNavigation": "ناوبری اصلی",
+
+  "switchToPersian": "تغییر زبان به فارسی",
+  "switchToEnglish": "تغییر زبان به انگلیسی",
+
+  "fa": "en",
+  "label": "EN"
+},
     "main": {
       "couldNotLoadThisPage": "بارگیری صفحه ممکن نشد.",
       "retry": "تلاش دوباره"
@@ -1756,5 +1808,41 @@
     "invalid": "یک آدرس ایمیل معتبر وارد کنید.",
     "short": "رمز عبور باید حداقل ۸ کاراکتر باشد.",
     "mismatch": "رمز عبور و تکرار آن یکسان نیستند."
-  }
+  },
+ "footer": {
+  "brandLabel": "استودیو معماری",
+  "brandLine1": "طراحی با اندیشه،",
+  "brandLine2": "زندگی با زیبایی.",
+
+  "pagesTitle": "صفحات",
+  "servicesTitle": "خدمات",
+
+  "pages": {
+    "home": "خانه",
+    "about": "درباره ما",
+    "projects": "پروژه‌ها",
+    "blog": "مجله",
+    "contact": "تماس با ما"
+  },
+
+  "services": {
+    "architecture": "طراحی معماری",
+    "interior": "طراحی داخلی",
+    "ai": "استودیو هوش مصنوعی",
+    "visualization": "تصویرسازی سه‌بعدی",
+    "consultation": "مشاوره معماری"
+  },
+
+  "whitelist": {
+    "title": "الهام بگیرید.",
+    "description": "برای دریافت تازه‌ترین اخبار و دسترسی ویژه عضو شوید.",
+    "placeholder": "آدرس ایمیل شما",
+    "submit": "عضویت در لیست انتظار",
+    "note": "ایده‌های تازه، اخبار و دسترسی زودهنگام.",
+    "unavailable": "ثبت‌نام هنوز فعال نشده است."
+  },
+
+  "copyright": "تمامی حقوق محفوظ است.",
+  "developed": "طراحی و توسعه توسط"
+}
 }

@@ -1,4 +1,5 @@
 import { translator } from "./language.js";
+
 // =============================================
 // GLOBAL STYLES
 // =============================================
@@ -15,130 +16,236 @@ import "./fonts.js";
 // =============================================
 
 import NotFound from "../pages/NotFound.js";
-import { header } from "../components/header.js";
-import footer from "../components/footer.js";
 
-// =============================================
-// CORE MODULES
-// =============================================
+import {
+  header,
+  isAuthenticated,
+} from "../components/header.js";
+
+import footer, {
+  initFooter,
+} from "../components/footer.js";
 
 import { interactions } from "./interactions.js";
 
+// =============================================
+// PAGES
+// =============================================
+
+const pages = import.meta.glob("../pages/*.js");
+
+const routes = new Map(
+  Object.entries({
+    home: "Home",
+    about: "About",
+    service: "Services",
+    project: "Projects",
+    blog: "Blog",
+    contact: "Contact",
+    gallery: "Gallery",
+    faq: "Faq",
+
+    login: "Login",
+    register: "Register",
+
+    "forgot-password": "ForgotPassword",
+    "reset-password": "ForgotPassword",
+  }),
+);
 
 // =============================================
-// JAVASCRIPT PAGES
+// ROUTE ALIASES
 // =============================================
 
-const jsPages = {
-  dashboard: () => import("../pages/Dashboard.js"),
-  login: () => import("../pages/Login.js"),
-  register: () => import("../pages/Register.js"),
-  "reset-password": () => import("../pages/ForgotPassword.js"),
-  "forgot-password": () => import("../pages/ForgotPassword.js"),
-  home: () => import("../pages/Home.js"),
+const aliases = new Map(
+  Object.entries({
+    "home-one": "home",
+    "about-one": "about",
+    "blog-one": "blog",
+    "service-one": "service",
 
-  about: () => import("../pages/About.js"),
-  project: () => import("../pages/Projects.js"),
-  service: () => import("../pages/Services.js"),
-  blog: () => import("../pages/Blog.js"),
-  contact: () => import("../pages/Contact.js"),
-  faq: () => import("../pages/Faq.js"),
-};
+    projects: "project",
+
+    "contact-one": "contact",
+    "contact-two": "contact",
+    "contact-three": "contact",
+
+    studio: "dashboard/studio",
+    pricing: "dashboard/pricing",
+    consultation: "dashboard/consultation",
+  }),
+);
+
+// =============================================
+// AUTHENTICATION ROUTES
+// =============================================
+
+const authPages = new Set([
+  "login",
+  "register",
+  "forgot-password",
+  "reset-password",
+]);
+
+const panelPattern =
+  /^dashboard(?:\/([a-z0-9-]+))?$/;
 
 // =============================================
 // DOM ELEMENTS
 // =============================================
 
-const headerElement = document.querySelector("#header");
-const mainElement = document.querySelector("main");
-const footerElement = document.querySelector("#end");
-const viewerElement = document.querySelector("#viewer");
+const topBar = document.querySelector("#header");
+
+const main = document.querySelector("main");
+
+const end = document.querySelector("#end");
+
+const viewer = document.querySelector("#viewer");
 
 // =============================================
-// APPLICATION STATE
+// GLOBAL STATE
 // =============================================
 
 let fa = localStorage.getItem("asma-lang") === "fa";
 
-let dispose = null;
-let version = 0;
-let activeRequest = null;
+let request;
+let dispose;
 
 // =============================================
-// GET CURRENT LANGUAGE
+// CURRENT ROUTE
 // =============================================
 
-function getLanguage() {
-  return fa ? "fa" : "en";
+function currentPath() {
+  const path =
+    location.hash
+      .replace(/^#\/?/, "")
+      .split("?")[0]
+      .replace(/\/+$/, "") || "home";
+
+  return aliases.get(path) || path;
 }
 
 // =============================================
-// APPLY DOCUMENT LANGUAGE
+// RESOLVE ROUTES
 // =============================================
 
-function applyDocumentLanguage() {
-  document.documentElement.lang = getLanguage();
-  const viewerText = translator(getLanguage(), "viewer");
-  for (const key of ["dismiss", "prev", "next"]) {
-    viewerElement?.querySelector("." + key)?.setAttribute("aria-label", viewerText(key));
+function resolve(path) {
+  const panel = panelPattern.exec(path);
+
+  // Dashboard
+
+  if (panel) {
+    return {
+      name: "Dashboard",
+      tab: panel[1] || "overview",
+    };
   }
-  document.documentElement.dir = fa ? "rtl" : "ltr";
-}
 
-// =============================================
-// GET CURRENT ROUTE
-// =============================================
+  // Dynamic pages
 
-function getCurrentRoute() {
-  const path = location.hash
-    .replace(/^#\/?/, "")
-    .split("?")[0]
-    .replace(/\/+$/, "");
+  const details = [
+    [
+      /^service\/([a-z0-9-]+)$/,
+      "ServiceDetails",
+      "service",
+    ],
 
-  const aliases = {
-    home: "home",
-    "home-one": "home",
-    studio: "dashboard/studio",
-    pricing: "dashboard/pricing",
-    consultation: "dashboard/consultation",
-    "about-one": "about",
-    "blog-one": "blog",
-    "contact-one": "contact",
-    "contact-two": "contact",
-    "contact-three": "contact",
-    service: "service",
-    "service-one": "service",
-    projects: "project",
-    blog: "blog",
-    contact: "contact",
-   
+    [
+      /^project\/([a-z0-9_-]+)$/i,
+      "ProjectDetails",
+      "project",
+    ],
+
+    [
+      /^blog-post\/([^/]+)$/,
+      "BlogDetails",
+      "blog",
+    ],
+  ];
+
+  for (const [pattern, name, nav] of details) {
+    const match = pattern.exec(path);
+
+    if (match) {
+      return {
+        name,
+        nav,
+        slug: match[1],
+      };
+    }
+  }
+
+  // Public pages
+
+  return {
+    name: routes.get(path),
+    nav: path,
   };
-  if (!path) return "home";
-  return Object.hasOwn(aliases, path) ? aliases[path] : path;
 }
 
 // =============================================
-// ERROR TEMPLATE
+// HEADER SCROLL
 // =============================================
 
-function errorTemplate() {
-  return `
-    <section class="page-error" role="alert">
+function syncScroll() {
+  topBar.classList.toggle(
+    "is-scrolled",
+    window.scrollY > 24,
+  );
+}
 
-      <p>
-        ${translator(fa, "main")("couldNotLoadThisPage")}
-      </p>
+// =============================================
+// DISPLAY PAGE
+// =============================================
 
-      <button
-        type="button"
-        class="action"
-        id="retry"
-      >
-        ${translator(fa, "main")("retry")}
-      </button>
+function show(html, route, nav, standalone) {
+  // Cleanup previous page
 
-    </section>
-  `;
+  if (typeof dispose === "function") {
+    dispose();
+  }
+
+  dispose = null;
+
+  // Close image viewer
+
+  if (viewer?.open) {
+    viewer.close();
+  }
+
+  // Current page
+
+  document.body.dataset.page = route;
+
+  // Header and footer visibility
+
+  topBar.hidden = end.hidden = standalone;
+
+  // Header
+
+  topBar.innerHTML = standalone
+    ? ""
+    : header(nav, fa);
+
+  // Main content
+
+  main.innerHTML = html;
+
+  // Footer
+
+  end.innerHTML = standalone
+    ? ""
+    : footer(fa);
+
+  if (!standalone) {
+    initFooter(end, fa);
+  }
+
+  // Reset scroll
+
+  window.scrollTo(0, 0);
+
+  syncScroll();
 }
 
 // =============================================
@@ -146,187 +253,262 @@ function errorTemplate() {
 // =============================================
 
 async function render() {
-  if (!headerElement || !mainElement || !footerElement) {
-    console.error("Required layout elements not found.");
-    return;
+  // Cancel previous request
+
+  request?.abort();
+
+  request = new AbortController();
+
+  const { signal } = request;
+
+  const path = currentPath();
+
+  const lang = fa ? "fa" : "en";
+
+  // ===========================================
+  // DOCUMENT LANGUAGE
+  // ===========================================
+
+  document.documentElement.lang = lang;
+
+  document.documentElement.dir = fa
+    ? "rtl"
+    : "ltr";
+
+  const labels = translator(lang, "viewer");
+
+  for (const key of ["dismiss", "prev", "next"]) {
+    viewer
+      ?.querySelector("." + key)
+      ?.setAttribute("aria-label", labels(key));
   }
 
-  // Cancel previous API requests
-  activeRequest?.abort();
+  // ===========================================
+  // PROTECTED DASHBOARD ROUTES
+  // ===========================================
 
-  activeRequest = new AbortController();
+  if (
+    (
+      path === "dashboard" ||
+      path.startsWith("dashboard/")
+    ) &&
+    !isAuthenticated()
+  ) {
+    show("", "login", "login", true);
 
-  const { signal } = activeRequest;
-  const id = ++version;
+    location.replace(
+      "#/login?redirect=" +
+      encodeURIComponent(path),
+    );
 
-  const path = getCurrentRoute();
-  const lang = getLanguage();
-
-  const serviceMatch = /^service\/([a-z0-9-]+)$/.exec(path);
-  const projectMatch = /^project\/([a-z0-9_-]+)$/i.exec(path);
-  const blogMatch = /^blog-post\/([^/]+)$/.exec(path);
-  const panel = /^dashboard(?:\/([a-z-]+))?$/.exec(path);
-  const jsLoader = serviceMatch
-    ? () => import("../pages/ServiceDetails.js")
-    : panel
-    ? jsPages.dashboard
-    : blogMatch
-      ? () => import("../pages/BlogDetails.js")
-      : projectMatch
-        ? () => import("../pages/ProjectDetails.js")
-        : Object.hasOwn(jsPages, path)
-          ? jsPages[path]
-          : null;
-
-
-
-  let route = path;
-  let html = "";
-  let hasError = false;
-  let mount;
-
-  try {
-    // -----------------------------------------
-    // JAVASCRIPT PAGES
-    // -----------------------------------------
-
-    if (jsLoader) {
-      const module = await jsLoader();
-
-      if (signal.aborted) return;
-
-      mount = module.mount;
-      if (module.loading) {
-        headerElement.hidden = false;
-        dispose?.();
-        dispose = null;
-        viewerElement?.close();
-        applyDocumentLanguage();
-        document.body.dataset.page = route;
-        headerElement.innerHTML = header(route, fa);
-        mainElement.innerHTML = module.loading(lang);
-        footerElement.innerHTML = footer(fa);
-        window.scrollTo(0, 0);
-      }
-
-      html = await module.default({
-        ...(path === "reset-password" ? { reset: true } : {}),
-        ...(panel ? { tab: panel[1] || "overview" } : {}),
-        slug: serviceMatch?.[1] ?? blogMatch?.[1] ?? projectMatch?.[1],
-        lang,
-        signal,
-      });
-    }
-
-    // -----------------------------------------
-    // 404 PAGE
-    // -----------------------------------------
-    else {
-      route = "404";
-
-      html = NotFound({ lang });
-    }
-  } catch (error) {
-    if (signal.aborted) return;
-
-    if ((serviceMatch || projectMatch || blogMatch || panel) && error.status === 404) {
-      route = "404";
-      html = NotFound({ lang });
-    } else {
-      console.error("Page Render Error:", error);
-
-      hasError = true;
-      html = errorTemplate();
-    }
-  }
-
-  // Prevent outdated renders
-  if (id !== version || signal.aborted) {
     return;
   }
 
   // ===========================================
-  // CLEANUP PREVIOUS PAGE
+  // AUTHENTICATED USER REDIRECT
   // ===========================================
 
-  if (typeof dispose === "function") {
-    dispose();
-    dispose = null;
+  if (
+    path === "login" &&
+    isAuthenticated()
+  ) {
+    const target = new URLSearchParams(
+      location.hash.split("?")[1],
+    ).get("redirect");
+
+    location.replace(
+      "#/" +
+      (
+        panelPattern.test(target)
+          ? target
+          : "dashboard"
+      ),
+    );
+
+    return;
   }
 
-  if (viewerElement?.open) {
-    viewerElement.close();
-  }
-
   // ===========================================
-  // DOCUMENT SETTINGS
+  // RESOLVE PAGE
   // ===========================================
 
-  applyDocumentLanguage();
-
-  document.body.dataset.page = route;
-
-  // ===========================================
-  // RENDER LAYOUT
-  // ===========================================
+  const {
+    name,
+    nav,
+    tab,
+    slug,
+  } = resolve(path);
 
   const standalone =
-    !hasError &&
-    route !== "404" &&
-    (panel || ["login", "register", "forgot-password", "reset-password"].includes(route));
-  headerElement.hidden = standalone;
-  headerElement.innerHTML = standalone
-    ? ""
-    : header(
-        route === "404"
-          ? route
-          : serviceMatch || route === "service"
-            ? "service"
-          : blogMatch
-            ? "blog"
-            : projectMatch
-              ? "project"
-              : route,
-        fa,
+    Boolean(tab) ||
+    authPages.has(path);
+
+  const load = pages[
+    "../pages/" + name + ".js"
+  ];
+
+  // ===========================================
+  // GALLERY FALLBACK
+  // ===========================================
+
+  if (path === "gallery" && !load) {
+    location.replace("#/project");
+
+    return;
+  }
+
+  // ===========================================
+  // LOAD PAGE
+  // ===========================================
+
+  try {
+    if (!name || !load) {
+      throw Object.assign(
+        new Error("404"),
+        {
+          status: 404,
+        },
+      );
+    }
+
+    const page = await load();
+
+    if (signal.aborted) {
+      return;
+    }
+
+    // =========================================
+    // LOADING STATE
+    // =========================================
+
+    if (typeof page.loading === "function") {
+      show(
+        page.loading(lang),
+        path,
+        nav,
+        standalone,
+      );
+    }
+
+    // =========================================
+    // PAGE CONTENT
+    // =========================================
+
+    const html = await page.default({
+      lang,
+
+      signal,
+
+      slug,
+
+      ...(tab
+        ? { tab }
+        : {}),
+
+      ...(path === "reset-password"
+        ? { reset: true }
+        : {}),
+    });
+
+    if (signal.aborted) {
+      return;
+    }
+
+    // =========================================
+    // DISPLAY CONTENT
+    // =========================================
+
+    show(
+      html,
+      path,
+      nav,
+      standalone,
+    );
+
+    // =========================================
+    // PAGE INTERACTIONS
+    // =========================================
+
+    dispose = standalone
+      ? page.mount?.(main, lang)
+      : interactions(main, fa);
+
+  } catch (error) {
+    if (signal.aborted) {
+      return;
+    }
+
+    // =========================================
+    // NOT FOUND
+    // =========================================
+
+    if (error?.status === 404) {
+      show(
+        NotFound({ lang }),
+        "404",
+        "404",
+        false,
       );
 
-  mainElement.innerHTML = html;
+      dispose = interactions(main, fa);
 
-  footerElement.innerHTML = standalone ? "" : footer(fa);
+    } else {
+      // =======================================
+      // RENDER ERROR
+      // =======================================
 
-  // ===========================================
-  // RETRY BUTTON
-  // ===========================================
+      console.error(
+        "Page Render Error:",
+        error,
+      );
 
-  mainElement.querySelector("#retry")?.addEventListener("click", render);
+      const t = translator(fa, "main");
 
-  // ===========================================
-  // PAGE TITLE
-  // ===========================================
+      show(
+        `
+          <section
+            class="page-error"
+            role="alert"
+          >
 
-  const pageTitle = mainElement.querySelector("h1")?.textContent?.trim();
+            <p>
+              ${t("couldNotLoadThisPage")}
+            </p>
 
-  document.title = `ASMA — ${pageTitle || route}`;
+            <button
+              type="button"
+              class="action"
+              id="retry"
+            >
+              ${t("retry")}
+            </button>
 
-  // ===========================================
-  // RESET SCROLL
-  // ===========================================
+          </section>
+        `,
+        path,
+        nav,
+        false,
+      );
 
-  window.scrollTo({
-    top: 0,
-    left: 0,
-    behavior: "instant",
-  });
-
-  // ===========================================
-  // INITIALIZE ANIMATIONS & INTERACTIONS
-  // ===========================================
-
-  if (standalone) {
-    dispose = mount(mainElement, lang);
-  } else {
-    dispose = interactions(mainElement, fa);
+      main
+        .querySelector("#retry")
+        ?.addEventListener("click", render);
+    }
   }
+
+  // ===========================================
+  // DOCUMENT TITLE
+  // ===========================================
+
+  document.title =
+    "ASMA — " +
+    (
+      main
+        .querySelector("h1")
+        ?.textContent
+        ?.trim() ||
+      document.body.dataset.page
+    );
 }
 
 // =============================================
@@ -334,111 +516,164 @@ async function render() {
 // =============================================
 
 function closeMenu() {
-  const nav = headerElement?.querySelector("nav");
+  topBar
+    .querySelector("#links")
+    ?.classList.remove("open");
 
-  const button = headerElement?.querySelector("#menu");
-
-  const dropdown = headerElement?.querySelector("details");
-
-  if (dropdown) {
-    dropdown.open = false;
-  }
-
-  nav?.classList.remove("open");
-
-  button?.setAttribute("aria-expanded", "false");
-}
-
-// =============================================
-// LANGUAGE SWITCH
-// =============================================
-
-function switchLanguage() {
-  fa = !fa;
-
-  localStorage.setItem("asma-lang", getLanguage());
-
-  render();
+  topBar
+    .querySelector("#menu")
+    ?.setAttribute("aria-expanded", "false");
 }
 
 // =============================================
 // GLOBAL CLICK EVENTS
 // =============================================
 
-document.addEventListener("click", (event) => {
-  const target = event.target;
+document.addEventListener(
+  "click",
+  ({ target }) => {
+    if (!(target instanceof Element)) {
+      return;
+    }
 
-  if (!(target instanceof Element)) return;
+    // =========================================
+    // MOBILE MENU
+    // =========================================
 
-  if (target.closest("[data-contact-start]")) {
-    const form = mainElement.querySelector("#contact-form");
-    form?.scrollIntoView({
-      block: "center",
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "instant"
-        : "smooth",
-    });
-    form?.querySelector('[name="name"]')?.focus({ preventScroll: true });
-    return;
-  }
+    const button = target.closest(
+      "#header #menu",
+    );
 
-  // Language Switch
-  if (target.closest("#language")) {
-    switchLanguage();
-    return;
-  }
+    if (button) {
+      const open = topBar
+        .querySelector("#links")
+        ?.classList.toggle("open");
 
-  // Mobile Menu
-  if (target.closest("#menu")) {
-    const nav = headerElement?.querySelector("nav");
+      button.setAttribute(
+        "aria-expanded",
+        String(Boolean(open)),
+      );
 
-    const button = headerElement?.querySelector("#menu");
+      return;
+    }
 
-    if (!nav || !button) return;
-
-    const isOpen = nav.classList.toggle("open");
-
-    button.setAttribute("aria-expanded", String(isOpen));
-
-    return;
-  }
-
-  // Close Menu
-  if (!target.closest("summary")) {
     closeMenu();
-  }
 
-  // Scroll to top on current page
-  const link = target.closest("a");
+    // =========================================
+    // LANGUAGE SWITCH
+    // =========================================
 
-  if (link && link.hash === location.hash && location.hash) {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    if (
+      target.closest("#header #language")
+    ) {
+      fa = !fa;
+
+      localStorage.setItem(
+        "asma-lang",
+        fa ? "fa" : "en",
+      );
+
+      render();
+
+      return;
+    }
+
+    // =========================================
+    // CONTACT FORM
+    // =========================================
+
+    if (
+      target.closest("[data-contact-start]")
+    ) {
+      const form = main.querySelector(
+        "#contact-form",
+      );
+
+      form?.scrollIntoView({
+        block: "center",
+
+        behavior: matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches
+          ? "instant"
+          : "smooth",
+      });
+
+      form
+        ?.querySelector('[name="name"]')
+        ?.focus({
+          preventScroll: true,
+        });
+
+      return;
+    }
+
+    // =========================================
+    // CURRENT PAGE SCROLL
+    // =========================================
+
+    if (
+      location.hash &&
+      target.closest("a")?.hash === location.hash
+    ) {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  },
+);
+
+// =============================================
+// ESCAPE KEY
+// =============================================
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeMenu();
   }
 });
 
 // =============================================
-// KEYBOARD EVENTS
+// RESPONSIVE MENU RESET
 // =============================================
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeMenu();
-  }
-});
+matchMedia(
+  "(max-width: 1100px)",
+).addEventListener("change", closeMenu);
 
 // =============================================
-// ROUTER EVENTS
+// HEADER SCROLL EVENT
 // =============================================
 
-window.addEventListener("hashchange", render);
+window.addEventListener(
+  "scroll",
+  syncScroll,
+  {
+    passive: true,
+  },
+);
 
 // =============================================
-// START APPLICATION
+// ROUTER
 // =============================================
 
-applyDocumentLanguage();
+window.addEventListener(
+  "hashchange",
+  render,
+);
+
+// =============================================
+// AUTHENTICATION EVENTS
+// =============================================
+
+window.addEventListener(
+  "asma:auth-changed",
+  render,
+);
+
+// =============================================
+// INITIALIZE APPLICATION
+// =============================================
 
 render();
