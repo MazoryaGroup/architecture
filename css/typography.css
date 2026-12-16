@@ -1,144 +1,346 @@
+/* =============================================
+   ASMA — TYPOGRAPHY
+============================================= */
+
 body {
   font-family: var(--body);
+
   font-weight: 400;
+
   letter-spacing: -0.012em;
+
   font-synthesis: none;
 }
+
+/* =============================================
+   GLOBAL TYPOGRAPHY
+============================================= */
+
 #header,
 .action,
 .button-text {
   font-weight: 550;
 }
+
 .wordmark,
 .footer .nav-logo {
-  font: 550 32px/1 var(--display);
+  font: 550 32px/1 var(--en-heading, var(--display));
+
   letter-spacing: 0.04em;
+
+  direction: ltr;
 }
+
+/* =============================================
+   LANGUAGE SWITCH
+============================================= */
+
 #language {
-  font-family: var(--persian);
   font-weight: 500;
 }
-html[lang="en"]
-  :is(h1, h2, h3, .h1-heading, .h2-heading, .h3-heading, .h4-heading) {
+
+html[lang="en"] #language {
+  font-family: var(--fa-text, var(--persian));
+}
+
+html[lang="fa"] #language {
+  font-family: var(--en-text, Arial, sans-serif);
+}
+
+/* =============================================
+   ENGLISH TYPOGRAPHY
+============================================= */
+
+html[lang="en"] body {
+  font-family: var(--en-text, var(--body));
+
+  letter-spacing: -0.012em;
+}
+
+html[lang="en"] :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1-heading,
+  .h2-heading,
+  .h3-heading,
+  .h4-heading
+) {
+  font-family: var(--en-heading, var(--display));
+
   font-weight: var(--heading-weight);
+
   letter-spacing: -0.034em;
+
   line-height: 1.04;
 }
-html[lang="en"] :is(.hero-v7, .hero-v13) :is(h1, .h1-heading) {
+
+/* =============================================
+   PERSIAN TYPOGRAPHY
+============================================= */
+
+html[lang="fa"] body {
+  font-family: var(--fa-text, var(--persian));
+
+  font-weight: 400;
+
+  letter-spacing: normal;
+
+  line-height: 1.86;
+}
+
+html[lang="fa"] :is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1-heading,
+  .h2-heading,
+  .h3-heading,
+  .h4-heading
+) {
+  font-family: var(--fa-heading, var(--display));
+
+  font-weight: var(--heading-weight, 600);
+
+  letter-spacing: normal;
+
+  line-height: 1.55;
+}
+
+html[lang="fa"] :is(
+  p,
+  li,
+  label,
+  input,
+  textarea,
+  select
+) {
+  letter-spacing: normal;
+}
+
+/* =============================================
+   HERO — ENGLISH
+============================================= */
+
+html[lang="en"]
+:is(.hero-v7, .hero-v13)
+:is(h1, .h1-heading) {
   font-size: clamp(26px, 3.55vw, 60px);
 }
-html[lang="fa"] body {
-  font-family: var(--persian);
+
+html[lang="en"]
+.hero-v7
+:is(h1, .h1-heading) {
+  font-size: clamp(24px, 3.35vw, 51px);
+}
+
+html[lang="en"] .hero-v10 .large-text-v1 {
+  font-family: var(--en-heading, var(--display));
+
+  font-size: clamp(56px, 8.5vw, 160px);
+
+  line-height: 1.1;
+}
+
+/* =============================================
+   HERO — PERSIAN
+============================================= */
+
+html[lang="fa"]
+:is(.hero-v7, .hero-v13)
+:is(h1, .h1-heading) {
+  font-family: var(--fa-heading, var(--display));
+
+  font-size: clamp(22px, 2.85vw, 51px);
+
+  font-weight: 520;
+
+  line-height: 1.58;
+
   letter-spacing: normal;
-  line-height: 1.86;
-  font-weight: 400;
 }
-html[lang="fa"] #language {
-  font-family: var(--body);
-}
-html[lang="fa"] :is(.hero-v7, .hero-v13) :is(h1, .h1-heading) {
-  font: 520 clamp(22px, 2.85vw, 51px)/1.58 var(--persian);
-}
-html[lang="fa"] :is(.hero-v7-description, .studio p, .hero-v10 p) {
+
+html[lang="fa"] :is(
+  .hero-v7-description,
+  .studio p,
+  .hero-v10 p
+) {
   line-height: 1.95;
 }
+
 html[lang="fa"] .hero-v10 .large-text-v1 {
-  font: 420 clamp(52px, 7vw, 128px)/1.5 var(--persian);
+  font-family: var(--fa-heading, var(--display));
+
+  font-size: clamp(52px, 7vw, 128px);
+
+  font-weight: 420;
+
+  line-height: 1.5;
+
+  letter-spacing: normal;
 }
+
 html[lang="fa"] .hero-v10 .top-text-wrap {
   margin: 0;
 }
-html[lang="fa"] .hero-v10-card {
-  left: 0;
-  right: auto;
-}
-html[lang="fa"] .hero-v10-card h1 {
-  direction: ltr;
-}
+
 html[lang="fa"] .hero-v10-main-wrapper {
   justify-content: flex-start;
 }
-html[lang="fa"] .studio h1 {
-  font-size: clamp(24px, 3vw, 48px);
-}
-html[lang="en"] .hero-v10 .large-text-v1 {
-  font-size: clamp(56px, 8.5vw, 160px);
-  line-height: 1.1;
-}
-@media (max-width: 767px) {
-  .wordmark {
-    font-size: 24px;
-  }
-  html[lang="fa"] .hero-v10-card {
-    margin: auto;
-    left: 0;
-    right: 0;
-  }
-  html[lang="en"] .hero-v10 .top-text-wrap {
-    margin: 0;
-  }
-}
-.hero-v10 .large-text-v1.text-color-white.text-opacity {
-  color: #fff;
-  text-shadow: 0 2px 22px #0005;
-}
-.hero-v10 .bottom-text-wrap {
-  opacity: 1;
-}
-.hero-v10 .blur-v3 {
-  background: rgba(22, 18, 14, 0.36);
-}
-.hero-v10-description p {
-  line-height: 1.6;
-  text-shadow: 0 1px 5px #0007;
-}
-.hero-v7-top,
-.hero-v7-bottom {
-  column-gap: 0.7rem;
-  justify-content: center;
-}
-html[lang="en"] .hero-v7 :is(h1, .h1-heading) {
-  font-size: clamp(24px, 3.35vw, 51px);
-}
+
 html[lang="fa"] .hero-v7-description {
   max-width: 48ch;
 }
+
+/* =============================================
+   HERO CARD — BILINGUAL
+============================================= */
+
+.hero-v10-card {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.hero-v10-card h1:not([dir]),
+.hero-v10-card p:not([dir]) {
+  direction: inherit;
+
+  text-align: start;
+}
+
+/* =============================================
+   HERO VISUAL SETTINGS
+============================================= */
+
+.hero-v10 .large-text-v1.text-color-white.text-opacity {
+  color: #fff;
+
+  text-shadow: 0 2px 22px #0005;
+}
+
+.hero-v10 .bottom-text-wrap {
+  opacity: 1;
+}
+
+.hero-v10 .blur-v3 {
+  background: rgba(22, 18, 14, 0.36);
+}
+
+.hero-v10-description p {
+  line-height: 1.6;
+
+  text-shadow: 0 1px 5px #0007;
+}
+
+.hero-v7-top,
+.hero-v7-bottom {
+  column-gap: 0.7rem;
+
+  justify-content: center;
+}
+
+/* =============================================
+   AI STUDIO
+============================================= */
+
+html[lang="fa"] .studio h1 {
+  font-family: var(--fa-heading, var(--display));
+
+  font-size: clamp(24px, 3vw, 48px);
+
+  font-weight: 500;
+
+  line-height: 1.6;
+}
+
+/* =============================================
+   LARGE DESKTOP
+============================================= */
+
 @media (min-width: 1200px) {
+
   .hero-v10 .top-text-wrap {
     margin-bottom: 0;
   }
-  .hero-v10 .large-text-v1 {
+
+  html[lang="en"] .hero-v10 .large-text-v1 {
     letter-spacing: -0.03em;
   }
+
   .studio h1 {
     font-size: clamp(40px, 4.35vw, 80px);
   }
+
   html[lang="fa"] .studio h1 {
     font-size: clamp(36px, 3vw, 60px);
   }
+
   .studio .choices span {
     font-size: 1.2rem;
+
     font-weight: 520;
   }
+
 }
+
+/* =============================================
+   TABLET & MOBILE
+============================================= */
+
+@media (max-width: 767px) {
+
+  .wordmark {
+    font-size: 24px;
+  }
+
+  .hero-v10-card {
+    margin-inline: auto;
+
+    inset-inline: 0;
+  }
+
+  .hero-v10 .top-text-wrap {
+    margin: 0;
+  }
+
+}
+
+/* =============================================
+   MOBILE
+============================================= */
+
 @media (max-width: 600px) {
+
   .hero-v10 .blur-v3 {
     width: 100%;
+
     backdrop-filter: none;
   }
+
   .hero-v10 .hero-v10-main-wrapper {
     padding-top: 90px;
+
     align-items: flex-start;
   }
+
   .hero-v10 .hero-v10-inner-text-wrap {
     margin-bottom: 0.75rem;
   }
+
   .hero-v10 .hero-v10-card {
     padding: 14px;
+
     gap: 8px;
   }
+
   .hero-v10 .hero-v10-card p {
     font-size: 14px;
   }
+
 }
-html[lang="fa"] .studio h1 { font-weight: 500; line-height: 1.6; }

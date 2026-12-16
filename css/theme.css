@@ -1,75 +1,251 @@
-/* ASMA · Forest & Ivory — brand colours */
+/* =============================================
+   ASMA — FOREST & IVORY
+   GLOBAL THEME
+============================================= */
+
 html:root {
+
+  /* Primary Colors */
+
   --primary: #173F35;
+  --primary-deep: #102F28;
+
+  /* Background Colors */
+
   --bg: #F6F3EB;
   --surface: #FFFDF8;
+
+  /* Typography Colors */
+
   --ink: #1B231F;
+  --subtle: #52645D;
+
+  /* Accent Colors */
+
   --accent: #C4A67C;
 
-  --primary-deep: #102F28;
-  --subtle: #52645D;
+  /* Borders */
+
   --line: #DCDDD3;
   --field-edge: #87958C;
+
+  /* Secondary Backgrounds */
+
   --wash: #E5EEE7;
   --warm: #EEE4D3;
-  --shade: linear-gradient(125deg, var(--primary), var(--primary-deep));
+
+  /* Gradients */
+
+  --shade: linear-gradient(
+    125deg,
+    var(--primary),
+    var(--primary-deep)
+  );
+
+  /* Border Radius */
+
   --photo-radius: clamp(16px, 2vw, 24px);
   --card-radius: 20px;
+  --input-radius: 12px;
   --pill: 999px;
 }
 
-html:root, html:root body {
+/* =============================================
+   LEGACY COLOR VARIABLES
+============================================= */
+
+html:root,
+html:root body {
+
   --olive: var(--primary);
   --white: var(--surface);
   --sand: var(--accent);
+
   --colors-ivory: var(--bg);
+
   --colors-white: var(--surface);
   --colors-linen-white: var(--surface);
+
   --colors-forest-slate: var(--primary);
   --colors-deep-teal-green: var(--primary);
   --colors-deep-slate-green: var(--primary);
   --colors-midnight-green: var(--primary);
+
   --colors-dark-olive-green: var(--ink);
   --colors-dark-slate-green: var(--ink);
   --colors-smoky-black: var(--ink);
+
   --colors-peach-beige: var(--accent);
+
   --colors-pale-stone: var(--line);
   --colors-cloud-gray: var(--line);
   --colors-soft-ash: var(--line);
+
   --colors-light-gray: var(--bg);
   --colors-dark-gray: var(--subtle);
+
   --colors-soft-ice-white: var(--wash);
+
   --colors-brown: var(--primary-deep);
   --colors-fiery-orange: var(--primary);
 }
 
-html:root body { background-color: var(--bg); color: var(--ink); }
-::selection { color: var(--ink); background: var(--accent); }
-body main :is(.button-v1, .action, .sd-cta, .auth-submit, .d-btn) {
+/* =============================================
+   GLOBAL BACKGROUND
+============================================= */
+
+html:root body {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+/* =============================================
+   TEXT SELECTION
+============================================= */
+
+::selection {
+  color: var(--ink);
+  background: var(--accent);
+}
+
+/* =============================================
+   BUTTONS
+============================================= */
+
+body main :is(
+  .button-v1,
+  .action,
+  .sd-cta,
+  .auth-submit,
+  .d-btn
+) {
   border-radius: var(--pill);
 }
-body main :is(.gallery-card, .sd-photo, .hero-v1-main-image-wrapper,
-  .service-v1-image-wrapper, .service-v6-main-image-wrapper, .form-image-wrap,
-  .radius-xs.overflow-hidden:not(.button-v1)) {
+
+/* =============================================
+   IMAGES & MEDIA
+============================================= */
+
+body main :is(
+  .gallery-card,
+  .sd-photo,
+  .hero-v1-main-image-wrapper,
+  .service-v1-image-wrapper,
+  .service-v6-main-image-wrapper,
+  .form-image-wrap,
+  .radius-xs.overflow-hidden:not(.button-v1)
+) {
   border-radius: var(--photo-radius);
 }
-body main .hero-v1-main-image-wrapper { overflow: hidden; }
-body main :is(.service-v1:not(.about-two-service), .service-v6, .d-balance),
-body .asma-footer { background-image: var(--shade); }
-body main .auth-page { background-color: var(--bg); }
-body main .d-balance :is(progress, a) { accent-color: var(--accent); }
-body main .dash :is(.d-box, .d-card, .d-modal, .d-project, .d-studio,
-  .d-option, .d-advisor, .d-balance) { border-radius: var(--card-radius); }
-body main .dash :is(input:not([type=checkbox],[type=radio],[type=range]), textarea, select),
-body main .auth-control { border-radius: 12px; }
-body .asma-footer .af-cta:hover,
-body #header .asma-start:hover { background: var(--accent); color: var(--ink); }
-body #header .asma-start, body .asma-footer .af-cta { border-radius: var(--pill); }
-body #header :focus-visible, body main .auth-page :focus-visible {
+
+body main .hero-v1-main-image-wrapper {
+  overflow: hidden;
+}
+
+/* =============================================
+   GRADIENT SECTIONS
+============================================= */
+
+body main :is(
+  .service-v1:not(.about-two-service),
+  .service-v6,
+  .d-balance
+),
+body .asma-footer {
+  background-image: var(--shade);
+}
+
+/* =============================================
+   AUTHENTICATION
+============================================= */
+
+body main .auth-page {
+  background-color: var(--bg);
+}
+
+body main .auth-control {
+  border-radius: var(--input-radius);
+}
+
+/* =============================================
+   DASHBOARD
+============================================= */
+
+body main .dash :is(
+  .d-box,
+  .d-card,
+  .d-modal,
+  .d-project,
+  .d-studio,
+  .d-option,
+  .d-advisor,
+  .d-balance
+) {
+  border-radius: var(--card-radius);
+}
+
+body main .d-balance :is(
+  progress,
+  a
+) {
+  accent-color: var(--accent);
+}
+
+/* =============================================
+   DASHBOARD FORM ELEMENTS
+============================================= */
+
+body main .dash :is(
+  input:not(
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"]
+  ),
+  textarea,
+  select
+) {
+  border-radius: var(--input-radius);
+}
+
+/* =============================================
+   AI STUDIO
+============================================= */
+
+body main .d-studio .d-btn:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* =============================================
+   FOOTER
+============================================= */
+
+body .asma-footer .af-cta {
+  border-radius: var(--pill);
+}
+
+body .asma-footer .af-cta:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* =============================================
+   ACCESSIBILITY
+============================================= */
+
+body main .auth-page :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
-body #header #links details div {border-radius: 16px}
-body main .auth-page .auth-photo .auth-logo:focus-visible {outline-color: var(--surface)}
-body main .dash .d-balance :focus-visible {outline-color: var(--surface)}
-body main .d-studio .d-btn:hover {background: var(--accent); color: var(--ink)}
+
+body main .auth-page
+.auth-photo
+.auth-logo:focus-visible {
+  outline-color: var(--surface);
+}
+
+body main .dash
+.d-balance
+:focus-visible {
+  outline-color: var(--surface);
+}

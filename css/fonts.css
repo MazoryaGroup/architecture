@@ -192,38 +192,147 @@ html[lang="fa"] {
   font-weight: 700;
   font-display: swap;
 }
+/* =============================================
+   ASMA — GLOBAL FONT SYSTEM
+============================================= */
 
-html[lang] body,
-html[lang] body :where(*):not(svg, svg *) {
-  font-family: var(--body) !important;
+body {
+  font-family: var(--body);
+  font-weight: var(--text-weight);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html[lang] body :is(p, textarea, input, select),
-html[lang] body,
-html[lang] body .dash {
+/* =============================================
+   BODY TEXT
+============================================= */
+
+p,
+textarea,
+input,
+select,
+button,
+.dash {
+  font-family: var(--body);
+}
+
+textarea,
+input,
+select {
   font-weight: var(--text-weight);
 }
 
-html[lang] body :is(
-  h1, h2, h3, h4, h5, h6, .h1-heading, .h2-heading, .h3-heading,
-  .h4-heading, .h5-heading, .h6-heading, .large-text-v1, .large-text-v2,
-  .large-text-v3, .wordmark, .d-top strong
+/* =============================================
+   HEADINGS
+============================================= */
+
+:is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1-heading,
+  .h2-heading,
+  .h3-heading,
+  .h4-heading,
+  .h5-heading,
+  .h6-heading,
+  .large-text-v1,
+  .large-text-v2,
+  .large-text-v3,
+  .d-top strong
 ) {
-  font-family: var(--display) !important;
-  font-weight: var(--heading-weight) !important;
+  font-family: var(--display);
+  font-weight: var(--heading-weight);
 }
+
+/* =============================================
+   HEADING CHILDREN
+============================================= */
+
+:is(
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1-heading,
+  .h2-heading,
+  .h3-heading,
+  .h4-heading,
+  .h5-heading,
+  .h6-heading,
+  .large-text-v1,
+  .large-text-v2,
+  .large-text-v3
+) :is(
+  span,
+  a,
+  em,
+  bdi
+) {
+  font-family: inherit;
+}
+
+/* =============================================
+   ENGLISH
+============================================= */
+
+html[lang="en"] body {
+  font-family: var(--en-text);
+}
+
+/* =============================================
+   PERSIAN
+============================================= */
+
+html[lang="fa"] body {
+  font-family: var(--fa-text);
+
+  letter-spacing: normal;
+}
+
+/* =============================================
+   BRAND & LOGO
+============================================= */
 
 html[lang] body :is(
-  h1, h2, h3, h4, h5, h6, .h1-heading, .h2-heading, .h3-heading,
-  .h4-heading, .h5-heading, .h6-heading, .large-text-v1, .large-text-v2, .large-text-v3
-) :is(span, a, em, bdi) {
-  font-family: inherit !important;
-  font-weight: inherit !important;
+  .asma-brand,
+  .af-brand,
+  .d-logo,
+  .auth-logo,
+  .wordmark,
+  .footer .nav-logo
+) {
+  font-family: var(--en-heading) !important;
+
+  font-weight: 500;
+
+  direction: ltr;
 }
 
-html[lang] body :is(.asma-brand, .af-brand, .d-logo, .auth-logo) {
-  font-family: var(--en-heading) !important;
-  font-weight: 500 !important;
+:is(
+  .asma-brand,
+  .af-brand,
+  .d-logo,
+  .auth-logo,
+  .wordmark
+) span {
+  font-family: inherit;
 }
-html[lang="en"] body #language { font-family: var(--fa-text) !important; }
-html[lang="fa"] body #language { font-family: var(--en-text) !important; }
+
+/* =============================================
+   LANGUAGE SWITCH
+============================================= */
+
+html[lang="en"] body #language {
+  font-family: var(--fa-text);
+}
+
+html[lang="fa"] body #language {
+  font-family: var(--en-text);
+}

@@ -36,6 +36,9 @@ const pages = import.meta.glob("../pages/*.js");
 
 const routes = new Map(
   Object.entries({
+
+    // Public pages
+
     home: "Home",
     about: "About",
     service: "Services",
@@ -45,11 +48,14 @@ const routes = new Map(
     gallery: "Gallery",
     faq: "Faq",
 
+    // Authentication
+
     login: "Login",
     register: "Register",
 
     "forgot-password": "ForgotPassword",
     "reset-password": "ForgotPassword",
+
   }),
 );
 
@@ -59,6 +65,7 @@ const routes = new Map(
 
 const aliases = new Map(
   Object.entries({
+
     "home-one": "home",
     "about-one": "about",
     "blog-one": "blog",
@@ -73,6 +80,7 @@ const aliases = new Map(
     studio: "dashboard/studio",
     pricing: "dashboard/pricing",
     consultation: "dashboard/consultation",
+
   }),
 );
 
@@ -106,16 +114,54 @@ const viewer = document.querySelector("#viewer");
 // GLOBAL STATE
 // =============================================
 
-let fa = localStorage.getItem("asma-lang") === "fa";
+const root = document.documentElement;
+
+let fa = root.lang === "fa";
 
 let request;
+
 let dispose;
+
+// =============================================
+// GLOBAL LANGUAGE MANAGEMENT
+// =============================================
+
+function applyLanguage() {
+
+  const lang = fa ? "fa" : "en";
+
+  // Document language
+
+  root.lang = lang;
+
+  // Document direction
+
+  root.dir = fa ? "rtl" : "ltr";
+
+  // Image viewer translations
+
+  const labels = translator(lang, "viewer");
+
+  for (const key of ["dismiss", "prev", "next"]) {
+
+    viewer
+      ?.querySelector("." + key)
+      ?.setAttribute(
+        "aria-label",
+        labels(key),
+      );
+
+  }
+
+  return lang;
+}
 
 // =============================================
 // CURRENT ROUTE
 // =============================================
 
 function currentPath() {
+
   const path =
     location.hash
       .replace(/^#\/?/, "")
@@ -123,6 +169,7 @@ function currentPath() {
       .replace(/\/+$/, "") || "home";
 
   return aliases.get(path) || path;
+
 }
 
 // =============================================
@@ -130,20 +177,28 @@ function currentPath() {
 // =============================================
 
 function resolve(path) {
+
   const panel = panelPattern.exec(path);
 
-  // Dashboard
+  // ===========================================
+  // DASHBOARD
+  // ===========================================
 
   if (panel) {
+
     return {
       name: "Dashboard",
       tab: panel[1] || "overview",
     };
+
   }
 
-  // Dynamic pages
+  // ===========================================
+  // DYNAMIC PAGES
+  // ===========================================
 
   const details = [
+
     [
       /^service\/([a-z0-9-]+)$/,
       "ServiceDetails",
@@ -161,26 +216,34 @@ function resolve(path) {
       "BlogDetails",
       "blog",
     ],
+
   ];
 
   for (const [pattern, name, nav] of details) {
+
     const match = pattern.exec(path);
 
     if (match) {
+
       return {
         name,
         nav,
         slug: match[1],
       };
+
     }
+
   }
 
-  // Public pages
+  // ===========================================
+  // PUBLIC PAGES
+  // ===========================================
 
   return {
     name: routes.get(path),
     nav: path,
   };
+
 }
 
 // =============================================
@@ -188,10 +251,12 @@ function resolve(path) {
 // =============================================
 
 function syncScroll() {
+
   topBar.classList.toggle(
     "is-scrolled",
     window.scrollY > 24,
   );
+
 }
 
 // =============================================
@@ -199,7 +264,10 @@ function syncScroll() {
 // =============================================
 
 function show(html, route, nav, standalone) {
-  // Cleanup previous page
+
+  // ===========================================
+  // CLEANUP PREVIOUS PAGE
+  // ===========================================
 
   if (typeof dispose === "function") {
     dispose();
@@ -207,31 +275,43 @@ function show(html, route, nav, standalone) {
 
   dispose = null;
 
-  // Close image viewer
+  // ===========================================
+  // CLOSE IMAGE VIEWER
+  // ===========================================
 
   if (viewer?.open) {
     viewer.close();
   }
 
-  // Current page
+  // ===========================================
+  // CURRENT PAGE
+  // ===========================================
 
   document.body.dataset.page = route;
 
-  // Header and footer visibility
+  // ===========================================
+  // HEADER & FOOTER VISIBILITY
+  // ===========================================
 
   topBar.hidden = end.hidden = standalone;
 
-  // Header
+  // ===========================================
+  // HEADER
+  // ===========================================
 
   topBar.innerHTML = standalone
     ? ""
     : header(nav, fa);
 
-  // Main content
+  // ===========================================
+  // MAIN CONTENT
+  // ===========================================
 
   main.innerHTML = html;
 
-  // Footer
+  // ===========================================
+  // FOOTER
+  // ===========================================
 
   end.innerHTML = standalone
     ? ""
@@ -241,11 +321,14 @@ function show(html, route, nav, standalone) {
     initFooter(end, fa);
   }
 
-  // Reset scroll
+  // ===========================================
+  // RESET SCROLL
+  // ===========================================
 
   window.scrollTo(0, 0);
 
   syncScroll();
+
 }
 
 // =============================================
@@ -253,7 +336,10 @@ function show(html, route, nav, standalone) {
 // =============================================
 
 async function render() {
-  // Cancel previous request
+
+  // ===========================================
+  // CANCEL PREVIOUS REQUEST
+  // ===========================================
 
   request?.abort();
 
@@ -261,27 +347,17 @@ async function render() {
 
   const { signal } = request;
 
+  // ===========================================
+  // CURRENT PATH
+  // ===========================================
+
   const path = currentPath();
 
-  const lang = fa ? "fa" : "en";
-
   // ===========================================
-  // DOCUMENT LANGUAGE
+  // APPLY LANGUAGE & DIRECTION
   // ===========================================
 
-  document.documentElement.lang = lang;
-
-  document.documentElement.dir = fa
-    ? "rtl"
-    : "ltr";
-
-  const labels = translator(lang, "viewer");
-
-  for (const key of ["dismiss", "prev", "next"]) {
-    viewer
-      ?.querySelector("." + key)
-      ?.setAttribute("aria-label", labels(key));
-  }
+  const lang = applyLanguage();
 
   // ===========================================
   // PROTECTED DASHBOARD ROUTES
@@ -294,7 +370,13 @@ async function render() {
     ) &&
     !isAuthenticated()
   ) {
-    show("", "login", "login", true);
+
+    show(
+      "",
+      "login",
+      "login",
+      true,
+    );
 
     location.replace(
       "#/login?redirect=" +
@@ -302,6 +384,7 @@ async function render() {
     );
 
     return;
+
   }
 
   // ===========================================
@@ -312,6 +395,7 @@ async function render() {
     path === "login" &&
     isAuthenticated()
   ) {
+
     const target = new URLSearchParams(
       location.hash.split("?")[1],
     ).get("redirect");
@@ -326,6 +410,7 @@ async function render() {
     );
 
     return;
+
   }
 
   // ===========================================
@@ -339,9 +424,17 @@ async function render() {
     slug,
   } = resolve(path);
 
+  // ===========================================
+  // STANDALONE PAGES
+  // ===========================================
+
   const standalone =
     Boolean(tab) ||
     authPages.has(path);
+
+  // ===========================================
+  // PAGE LOADER
+  // ===========================================
 
   const load = pages[
     "../pages/" + name + ".js"
@@ -351,10 +444,15 @@ async function render() {
   // GALLERY FALLBACK
   // ===========================================
 
-  if (path === "gallery" && !load) {
+  if (
+    path === "gallery" &&
+    !load
+  ) {
+
     location.replace("#/project");
 
     return;
+
   }
 
   // ===========================================
@@ -362,14 +460,25 @@ async function render() {
   // ===========================================
 
   try {
+
+    // =========================================
+    // CHECK PAGE
+    // =========================================
+
     if (!name || !load) {
+
       throw Object.assign(
         new Error("404"),
         {
           status: 404,
         },
       );
+
     }
+
+    // =========================================
+    // IMPORT PAGE MODULE
+    // =========================================
 
     const page = await load();
 
@@ -382,12 +491,14 @@ async function render() {
     // =========================================
 
     if (typeof page.loading === "function") {
+
       show(
         page.loading(lang),
         path,
         nav,
         standalone,
       );
+
     }
 
     // =========================================
@@ -395,6 +506,7 @@ async function render() {
     // =========================================
 
     const html = await page.default({
+
       lang,
 
       signal,
@@ -408,7 +520,12 @@ async function render() {
       ...(path === "reset-password"
         ? { reset: true }
         : {}),
+
     });
+
+    // =========================================
+    // CHECK REQUEST STATUS
+    // =========================================
 
     if (signal.aborted) {
       return;
@@ -434,6 +551,11 @@ async function render() {
       : interactions(main, fa);
 
   } catch (error) {
+
+    // =========================================
+    // CANCELLED REQUEST
+    // =========================================
+
     if (signal.aborted) {
       return;
     }
@@ -443,6 +565,7 @@ async function render() {
     // =========================================
 
     if (error?.status === 404) {
+
       show(
         NotFound({ lang }),
         "404",
@@ -453,6 +576,7 @@ async function render() {
       dispose = interactions(main, fa);
 
     } else {
+
       // =======================================
       // RENDER ERROR
       // =======================================
@@ -490,10 +614,17 @@ async function render() {
         false,
       );
 
+      // Retry button
+
       main
         .querySelector("#retry")
-        ?.addEventListener("click", render);
+        ?.addEventListener(
+          "click",
+          render,
+        );
+
     }
+
   }
 
   // ===========================================
@@ -509,6 +640,7 @@ async function render() {
         ?.trim() ||
       document.body.dataset.page
     );
+
 }
 
 // =============================================
@@ -516,13 +648,18 @@ async function render() {
 // =============================================
 
 function closeMenu() {
+
   topBar
     .querySelector("#links")
     ?.classList.remove("open");
 
   topBar
     .querySelector("#menu")
-    ?.setAttribute("aria-expanded", "false");
+    ?.setAttribute(
+      "aria-expanded",
+      "false",
+    );
+
 }
 
 // =============================================
@@ -532,6 +669,7 @@ function closeMenu() {
 document.addEventListener(
   "click",
   ({ target }) => {
+
     if (!(target instanceof Element)) {
       return;
     }
@@ -545,6 +683,7 @@ document.addEventListener(
     );
 
     if (button) {
+
       const open = topBar
         .querySelector("#links")
         ?.classList.toggle("open");
@@ -555,7 +694,12 @@ document.addEventListener(
       );
 
       return;
+
     }
+
+    // =========================================
+    // CLOSE MOBILE MENU
+    // =========================================
 
     closeMenu();
 
@@ -566,16 +710,27 @@ document.addEventListener(
     if (
       target.closest("#header #language")
     ) {
+
       fa = !fa;
 
-      localStorage.setItem(
-        "asma-lang",
-        fa ? "fa" : "en",
-      );
+      try {
+
+        localStorage.setItem(
+          "asma-lang",
+          fa ? "fa" : "en",
+        );
+
+      } catch {
+
+        // Keep language in memory when
+        // localStorage is unavailable.
+
+      }
 
       render();
 
       return;
+
     }
 
     // =========================================
@@ -585,11 +740,13 @@ document.addEventListener(
     if (
       target.closest("[data-contact-start]")
     ) {
+
       const form = main.querySelector(
         "#contact-form",
       );
 
       form?.scrollIntoView({
+
         block: "center",
 
         behavior: matchMedia(
@@ -597,6 +754,7 @@ document.addEventListener(
         ).matches
           ? "instant"
           : "smooth",
+
       });
 
       form
@@ -606,6 +764,7 @@ document.addEventListener(
         });
 
       return;
+
     }
 
     // =========================================
@@ -616,11 +775,14 @@ document.addEventListener(
       location.hash &&
       target.closest("a")?.hash === location.hash
     ) {
+
       window.scrollTo({
         top: 0,
         behavior: "smooth",
       });
+
     }
+
   },
 );
 
@@ -629,9 +791,11 @@ document.addEventListener(
 // =============================================
 
 document.addEventListener("keydown", (e) => {
+
   if (e.key === "Escape") {
     closeMenu();
   }
+
 });
 
 // =============================================
@@ -640,7 +804,10 @@ document.addEventListener("keydown", (e) => {
 
 matchMedia(
   "(max-width: 1100px)",
-).addEventListener("change", closeMenu);
+).addEventListener(
+  "change",
+  closeMenu,
+);
 
 // =============================================
 // HEADER SCROLL EVENT

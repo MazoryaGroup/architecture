@@ -1,101 +1,109 @@
 @import "./theme.css";
 
-:root, body {
+/* =============================================
+   ASMA — GLOBAL SETTINGS
+============================================= */
+
+:root,
+body {
   --typography-font-family--secondary-font: var(--body);
   --typography-font-family--primary-font: var(--display);
 }
-#header,
-.tools,
-#links {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.4vw, 48px);
+
+/* =============================================
+   LANGUAGE & DIRECTION
+============================================= */
+
+html[dir="ltr"] body {
+  direction: ltr;
 }
-#header {
-  height: 80px;
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 1000;
-  background: var(--white);
-  padding-inline: 3.7%;
-  justify-content: space-between;
-  font-size: 16px;
+
+html[dir="rtl"] body {
+  direction: rtl;
 }
+
+main,
+#content,
+#end {
+  direction: inherit;
+}
+
+/* =============================================
+   FOOTER
+============================================= */
+
 .wordmark,
 .footer .nav-logo {
-  font:
-    400 36px/1 var(--display);
+  font: 400 36px/1 var(--display);
   letter-spacing: 0.045em;
 }
+
 .footer .nav-logo,
 .footer-bottom {
   color: var(--surface);
 }
-#links a:hover,
-#links [aria-current],
-summary:hover {
-  color: var(--olive);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
-#links details {
-  position: relative;
-}
-summary {
-  cursor: pointer;
-  list-style: none;
-}
-summary:after {
-  content: "⌄";
-  margin-inline-start: 0.35em;
-}
-#links details div {
-  position: absolute;
-  background: var(--surface);
-  padding: 22px;
-  display: grid;
-  gap: 14px;
-  min-width: 170px;
-  top: calc(100% + 15px);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
+
+/* =============================================
+   GLOBAL ACTION BUTTON
+============================================= */
+
 .action {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
+
   gap: 16px;
+
   background: var(--olive);
+
   border-radius: var(--pill);
+
   color: var(--surface);
+
   padding: 12px 19px;
+
   font-size: 15px;
+
   transition: background 0.25s;
 }
+
 .action:hover {
   background: var(--primary-deep);
 }
-#menu {
-  display: none;
-}
-#language {
-  font-family: var(--persian);
-}
+
+/* =============================================
+   MAIN CONTENT
+============================================= */
+
 #content {
   outline: none;
+
   overflow: clip;
+
   display: flow-root;
 }
+
+/* =============================================
+   MARQUEE
+============================================= */
+
 .gallery-marquee,
 .testimonial-top-marquee,
 .testimonial-bottom-marquee {
   direction: ltr;
 }
+
 .gallery-marque-train,
 .marquee-top-train,
 .marquee-bottom-train {
   flex-shrink: 0;
 }
+
+/* =============================================
+   GLOBAL TRANSITIONS
+============================================= */
+
 .button-text,
 .button-arrow-v1,
 .button-arrow-v2,
@@ -106,257 +114,413 @@ summary:after {
     transform 0.35s,
     opacity 0.45s;
 }
-.button-v1:hover .top-text,
-.button-v2:hover .top-text {
-  transform: translateY(-110%);
-}
-.button-v1:hover .bottom-text,
-.button-v2:hover .bottom-text {
-  transform: translateY(0);
-}
-.button-v1:hover .button-arrow-v1 {
-  transform: translateY(110%);
-}
-.button-v1:hover .button-arrow-v2 {
-  transform: translateY(0);
-}
-.gallery-image-box img,
-.blog-v1-image-wrapper img,
-.gallery-box img {
-  transition: scale 0.7s;
-}
-:is(.gallery-image-box, .blog-v1-image-wrapper, .gallery-box):hover img {
-  scale: 1.045;
-}
-.faq-item-text,
-.faq-v1-content {
-  height: auto;
-}
-.ui-tab-link:not(.ui-current) .pricing-v2-tab-circle {
-  opacity: 0.15;
-}
-.ui-slider-nav {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  position: absolute;
-  inset: auto 0 1rem;
-  z-index: 4;
-}
-.ui-slider-nav button {
-  background: #ccc;
-  border: 1px solid var(--surface);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-}
-.ui-slider-nav .ui-current {
-  background: var(--olive);
-}
-#viewer {
-  padding: 0;
-  border: 0;
-  background: var(--ink);
-  width: fit-content;
-  max-width: 94vw;
-  max-height: 92vh;
-}
-#viewer::backdrop {
-  background: #000c;
-}
-#viewer img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-height: 90vh;
-  max-width: 92vw;
-  object-fit: contain;
-}
-#viewer button {
-  position: absolute;
-  color: var(--surface);
-  background: #0009;
-  border-radius: 50%;
-  width: 44px;
-  height: 44px;
-  font-size: 28px;
-  top: 45%;
-}
-#viewer .dismiss {
-  top: 12px;
-  right: 12px;
-}
-#viewer .prev {
-  left: 10px;
-}
-#viewer .next {
-  right: 10px;
-}
-.inquiry output {
-  display: block;
-  margin: 16px 0;
-  padding: 12px;
-  background: var(--bg);
-  color: var(--ink);
-}
-html[dir="rtl"] body {
-  --typography-font-family--primary-font: var(--persian);
-  --typography-font-family--secondary-font: var(--persian);
-}
-[dir="rtl"] :is(main, #end) * {
-  letter-spacing: normal !important;
-}
-[dir="rtl"] :is(h1, h2, h3, h4, .h4-heading) {
-  line-height: 1.55;
-  font-size: min(5vw, 2.4rem);
-}
-[dir="rtl"] .button-v1-icon-wrapper {
-  transform: scaleX(-1);
-}
-[dir="rtl"] :is(.gallery-marquee, .testimonial-top-marquee, .testimonial-bottom-marquee) * {
-  font-family: var(--persian);
-}
-@media (max-width: 1000px) {
-  #menu {
-    display: block;
-    font-size: 24px;
-  }
-  #links {
-    display: none;
-  }
-  #links.open {
-    display: grid;
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    background: var(--surface);
-    max-height: 75vh;
-    overflow: auto;
-    padding: 24px;
-  }
-  #links details div {
-    position: static;
-    border: 0;
-  }
-  #header {
-    height: 70px;
-  }
-}
-@media (max-width: 600px) {
-  .wordmark {
-    font-size: 26px;
-  }
-  .tools {
-    gap: 13px;
-  }
-  .action {
-    font-size: 13px;
-    gap: 6px;
-    padding: 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-  .gallery-v1 {
-    height: auto;
-  }
-}
-.card-cover {
-  transform: scaleY(0);
-  background: var(--sand);
-}
+
+/* =============================================
+   BUTTON INTERACTIONS
+============================================= */
+
 .button-v1 .bottom-text,
 .button-v2 .bottom-text {
   display: none;
 }
+
 .button-v1:hover .top-text,
 .button-v2:hover .top-text {
   transform: none;
 }
+
+.button-v1:hover .button-arrow-v1 {
+  transform: translateY(110%);
+}
+
+.button-v1:hover .button-arrow-v2 {
+  transform: translateY(0);
+}
+
 .button-v1 {
   transition:
     box-shadow 0.3s,
     translate 0.3s;
 }
+
 .button-v1:hover {
   translate: 0 -2px;
+
   box-shadow: 0 6px 12px #0002;
 }
+
+/* =============================================
+   GALLERY & BLOG IMAGES
+============================================= */
+
+.gallery-image-box img,
+.blog-v1-image-wrapper img,
+.gallery-box img {
+  transition: scale 0.7s;
+}
+
+:is(
+  .gallery-image-box,
+  .blog-v1-image-wrapper,
+  .gallery-box
+):hover img {
+  scale: 1.045;
+}
+
 .gallery-image-box .blur-v1,
 .gallery-image-box .small-image-wrap {
   opacity: 0;
+
   transition: opacity 0.4s;
 }
-.gallery-image-box:hover :is(.blur-v1, .small-image-wrap) {
+
+.gallery-image-box:hover :is(
+  .blur-v1,
+  .small-image-wrap
+) {
   opacity: 1;
 }
+
+/* =============================================
+   FAQ
+============================================= */
+
+.faq-item-text,
+.faq-v1-content {
+  height: auto;
+}
+
+/* =============================================
+   PRICING TABS
+============================================= */
+
+.ui-tab-link:not(.ui-current)
+.pricing-v2-tab-circle {
+  opacity: 0.15;
+}
+
+/* =============================================
+   SLIDER NAVIGATION
+============================================= */
+
+.ui-slider-nav {
+  display: flex;
+
+  gap: 10px;
+
+  justify-content: center;
+
+  position: absolute;
+
+  inset: auto 0 1rem;
+
+  z-index: 4;
+}
+
+.ui-slider-nav button {
+  background: #ccc;
+
+  border: 1px solid var(--surface);
+
+  width: 14px;
+  height: 14px;
+
+  border-radius: 50%;
+}
+
+.ui-slider-nav .ui-current {
+  background: var(--olive);
+}
+
+/* =============================================
+   IMAGE VIEWER
+============================================= */
+
+#viewer {
+  padding: 0;
+
+  border: 0;
+
+  background: var(--ink);
+
+  width: fit-content;
+
+  max-width: 94vw;
+  max-height: 92vh;
+
+  direction: inherit;
+}
+
+#viewer::backdrop {
+  background: #000c;
+}
+
+#viewer img {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-height: 90vh;
+  max-width: 92vw;
+
+  object-fit: contain;
+}
+
+#viewer button {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--surface);
+
+  background: #0009;
+
+  border-radius: 50%;
+
+  width: 44px;
+  height: 44px;
+
+  font-size: 28px;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+#viewer .dismiss {
+  top: 12px;
+
+  inset-inline-end: 12px;
+
+  transform: none;
+}
+
+#viewer .prev {
+  inset-inline-start: 10px;
+}
+
+#viewer .next {
+  inset-inline-end: 10px;
+}
+
+/* =============================================
+   INQUIRY FORM
+============================================= */
+
+.inquiry output {
+  display: block;
+
+  margin-block: 16px;
+
+  padding: 12px;
+
+  background: var(--bg);
+
+  color: var(--ink);
+
+  text-align: start;
+}
+
+/* =============================================
+   PERSIAN SETTINGS
+============================================= */
+
+html[dir="rtl"] body {
+  --typography-font-family--primary-font:
+    var(--display);
+
+  --typography-font-family--secondary-font:
+    var(--body);
+}
+
+html[dir="rtl"] :is(main, #end) {
+  letter-spacing: normal;
+}
+
+html[dir="rtl"] .button-v1-icon-wrapper {
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] :is(
+  .gallery-marquee,
+  .testimonial-top-marquee,
+  .testimonial-bottom-marquee
+) {
+  font-family: var(--persian);
+}
+
+/* =============================================
+   CARD COVER
+============================================= */
+
+.card-cover {
+  transform: scaleY(0);
+
+  background: var(--sand);
+}
+
+/* =============================================
+   404 PAGE
+============================================= */
+
 [data-page="404"] main {
   padding: 130px 7vw 70px;
+
   text-align: center;
 }
+
 [data-page="404"] .utility-page-content {
   margin: auto;
+
   align-items: center;
 }
+
 [data-page="404"] .error-icon {
   max-width: 480px;
 }
+
+/* =============================================
+   AI STUDIO
+============================================= */
+
 .studio {
   max-width: 1220px;
-  margin: auto;
-  padding: clamp(125px, 12vw, 190px) 5vw 90px;
+
+  margin-inline: auto;
+
+  padding:
+    clamp(125px, 12vw, 190px)
+    5vw
+    90px;
+
   min-height: 90svh;
+
+  direction: inherit;
+
+  text-align: start;
 }
+
 .studio > p:first-child {
   color: var(--olive);
+
   font-size: 16px;
 }
+
 .studio h1 {
-  margin: 24px 0;
+  margin-block: 24px;
 }
+
 .studio label,
 .studio input {
   display: block;
-  margin: 20px 0;
+
+  margin-block: 20px;
 }
+
+/* =============================================
+   STUDIO CHOICES
+============================================= */
+
 .choices,
 .comparison,
 .studio-actions {
   display: flex;
+
   gap: 18px;
+
   margin-block: 28px;
+
   align-items: center;
 }
+
 .choices button,
 .comparison figure {
   flex: 1;
+
   min-width: 0;
+
   text-align: start;
 }
+
 .choices img,
 .comparison img {
   border-radius: 8px;
-  aspect-ratio: 4/3;
+
+  aspect-ratio: 4 / 3;
+
   height: auto;
+
   margin-bottom: 12px;
 }
+
 .choices button:hover img {
   outline: 3px solid var(--olive);
+
   outline-offset: 3px;
 }
+
 .studio-actions {
   justify-content: space-between;
 }
+
+/* =============================================
+   MOBILE — STUDIO
+============================================= */
+
 @media (max-width: 640px) {
+
   .choices,
   .comparison {
     display: grid;
+
     grid-template-columns: 100%;
   }
+
   .choices img {
     aspect-ratio: 2.6;
   }
+
+}
+
+/* =============================================
+   MOBILE — GLOBAL
+============================================= */
+
+@media (max-width: 600px) {
+
+  .wordmark {
+    font-size: 26px;
+  }
+
+  .action {
+    font-size: 13px;
+
+    gap: 6px;
+
+    padding: 10px;
+  }
+
+}
+
+/* =============================================
+   ACCESSIBILITY
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+
+    animation: none !important;
+  }
+
+  .gallery-v1 {
+    height: auto;
+  }
+
 }

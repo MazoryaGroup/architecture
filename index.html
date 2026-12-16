@@ -1,22 +1,123 @@
 <!doctype html>
 <html lang="en" dir="ltr">
+
   <head>
+
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#656d4a" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta
+      name="theme-color"
+      content="#173F35"
+    />
+
     <title>ASMA — Architecture & Interiors</title>
-    <link rel="icon" href="/mark.svg" />
+
+    <link
+      rel="icon"
+      href="/mark.svg"
+      type="image/svg+xml"
+    />
+
+    <!-- =========================================
+         INITIAL LANGUAGE & DIRECTION
+    ========================================== -->
+
+    <script>
+      (() => {
+        let lang = "en";
+
+        try {
+          const savedLang =
+            localStorage.getItem("asma-lang");
+
+          if (savedLang === "fa") {
+            lang = "fa";
+          }
+        } catch {}
+
+        const root = document.documentElement;
+
+        root.lang = lang;
+        root.dir = lang === "fa" ? "rtl" : "ltr";
+      })();
+    </script>
+
   </head>
+
   <body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
     <header id="header"></header>
-    <main id="content" tabindex="-1"></main>
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main
+      id="content"
+      tabindex="-1"
+    ></main>
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
     <div id="end"></div>
-    <dialog id="viewer">
-      <button class="dismiss" aria-label="Close">×</button>
-      <button class="prev" aria-label="Previous">‹</button>
+
+    <!-- =========================================
+         IMAGE VIEWER
+    ========================================== -->
+
+    <dialog
+      id="viewer"
+      aria-label="Image viewer"
+    >
+
+      <button
+        type="button"
+        class="dismiss"
+        aria-label="Close"
+      >
+        ×
+      </button>
+
+      <button
+        type="button"
+        class="prev"
+        aria-label="Previous"
+      >
+        ‹
+      </button>
+
       <img alt="" />
-      <button class="next" aria-label="Next">›</button>
+
+      <button
+        type="button"
+        class="next"
+        aria-label="Next"
+      >
+        ›
+      </button>
+
     </dialog>
-    <script type="module" src="/code/main.js"></script>
+
+    <!-- =========================================
+         APPLICATION
+    ========================================== -->
+
+    <script
+      type="module"
+      src="/code/main.js"
+    ></script>
+
   </body>
+
 </html>

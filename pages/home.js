@@ -192,18 +192,7 @@ function hero(copy, t) {
 
       </div>
 
-      <div class="ah-hero-bottom">
-
-        <span>
-          ${escape(t.perspective)}
-        </span>
-
-        <a href="#/studio">
-          ${escape(t.discoverStudio)}
-          ${icons.arrow}
-        </a>
-
-      </div>
+      
 
     </section>
   `;
