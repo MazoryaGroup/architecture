@@ -1,6 +1,6 @@
 import { galleryReference as asmaGalleryReference } from "../code/galleryReference.js";
 import { dashboardData, translator, dictionary } from "../code/language.js";
-import { setHeaderAuth } from "../components/header.js";
+import { header, setHeaderAuth } from "../components/header.js";
 import "../css/dashboard.css";
 const db = dashboardData();
 
@@ -52,7 +52,80 @@ function fresh() {
   };
 }
 const state = fresh();
+let folded = false;
+try { folded = sessionStorage.getItem("asma:rail")==="1"; } catch {}
+const panelLabels = {
+  "menu": [
+    "Panel menu",
+    "منوی پنل"
+  ],
+  "quick": [
+    "Quick access",
+    "دسترسی سریع"
+  ],
+  "fold": [
+    "Collapse menu",
+    "جمع کردن منو"
+  ],
+  "expand": [
+    "Expand menu",
+    "باز کردن منو"
+  ],
+  "overview": [
+    "Home",
+    "داشبورد"
+  ],
+  "projects": [
+    "Projects",
+    "پروژه‌ها"
+  ],
+  "studio": [
+    "Design",
+    "طراحی"
+  ],
+  "messages": [
+    "Messages",
+    "پیام‌ها"
+  ],
+  "profile": [
+    "Profile",
+    "پروفایل"
+  ],
+  "hello": [
+    "Hello,",
+    "سلام"
+  ],
+  "credits": [
+    "credits",
+    "اعتبار"
+  ],
+  "start": [
+    "New design",
+    "شروع طراحی"
+  ],
+  "current": [
+    "Current project",
+    "پروژه جاری"
+  ],
+  "review": [
+    "Review designs",
+    "بررسی طرح‌ها"
+  ],
+  "tour": [
+    "360° tour",
+    "تور ۳۶۰°"
+  ],
+  "progress": [
+    "Project progress",
+    "مراحل پروژه"
+  ]
+};
 const paths = {
+  exit: "M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5",
+  fold: "M3 4h18v16H3zM15 4v16M8 9l3 3-3 3",
+  down: "M5 9l7 7 7-7",
+  "change-password":"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3",
+
   profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
   settings: "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
   transactions: "M3 7h18l-4-4M21 17H3l4 4",
@@ -88,7 +161,11 @@ const esc = (v) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const img = (d) => "/images/" + d.image + ".webp";
+const originalImage = d => "/images/" + d.image + ".webp";
+const panelPhotos = new Map(db.designs.slice(0,3).map((design,i) =>
+  [design, "/images/asma-panel/" + ["wide-0","frame-3","detail-4"][i]+".webp"]));
+panelPhotos.set(db.projects[0], "/images/asma-panel/wide-1.webp");
+const img = d => panelPhotos.get(d) || originalImage(d);
 const href = (k) => "#/dashboard" + (k === "overview" ? "" : "/" + k);
 const navKeys = Object.keys(db.nav);
 export default function Dashboard({ tab = "overview" } = {}) {
@@ -110,7 +187,7 @@ export function mount(main, lang) {
     `<a class="${cls}" href="${href(k)}">${label}${icon("arrow")}</a>`;
   const btn = (act, text, cls = "d-btn") =>
     `<button type="button" class="${cls}" data-action="${act}">${text}</button>`;
-  const pic = (d, alt = "") => `<img src="${img(d)}" alt="${alt}">`;
+  const pic = (d, alt = "") => `<img src="${img(d)}" data-backup="${originalImage(d)}" alt="${alt}">`;
   const current =
     {
       "change-password": "settings",
@@ -118,13 +195,93 @@ export function mount(main, lang) {
       "payment-result": "pricing",
       "project-details": "projects",
     }[tab] || tab;
+  // Optional overrides in ui.dashboard.panel. Existing language files work as-is.
+  const text = (key) => esc(dictionary(lang).ui.dashboard.panel?.[key] ?? panelLabels[key][+fa]);
+  const small = window.matchMedia("(max-width: 960px)");
+  const bar = document.getElementById("header");
+  if (bar && (bar.hidden || !bar.children.length)) {
+    bar.innerHTML = header("dashboard", fa);
+    bar.hidden = false;
+  }
+  root.dir = fa ? "rtl" : "ltr";
+  const sizeHeader = () => root.style.setProperty("--panel-top", (bar?.offsetHeight || 0) + "px");
+  const observer = new ResizeObserver(sizeHeader);
+  if (bar) observer.observe(bar);
+  sizeHeader();
+
+  const activeAttr = key => current === key ? ' aria-current="page"' : "";
+  const item = (key, label = title(key), glyph = key) =>
+    `<a href="${href(key)}" aria-label="${label}" title="${label}"${activeAttr(key)}>${icon(glyph)}<span>${label}</span></a>`;
   const group = (key, label, keys) => {
     const active = keys.includes(current);
-    const item = (k) =>
-      `<a href="${href(k)}" ${current === k ? 'aria-current="page"' : ""}>${icon({ notifications: "bell", "my-consultations": "consultation" }[k] || k)}${title(k)}</a>`;
-    if (keys.length === 1) return item(keys[0]);
-    return `<details class="d-group" ${active || key === "overview" || key === "projects" ? "open" : ""}><summary>${label}</summary>${keys.map(item).join("")}</details>`;
+    return `<details class="ax-group" ${active ? "open" : ""}>
+      <summary aria-label="${label}" title="${label}" class="${active ? "ax-current" : ""}">${icon(key)}<span>${label}</span>${icon("down")}</summary>
+      <div>${keys.map(k => item(k, title(k), k === "my-consultations" ? "consultation" : k)).join("")}</div>
+    </details>`;
   };
+  function railHTML() {
+    return `<nav class="ax-rail" id="customer-nav" aria-label="${text("menu")}">
+      <div class="ax-user">
+        <a href="${href("profile")}"><b>${esc((s.profile.name || l(db.user)).trim().slice(0,1))}</b>
+          <span>${name()}<small>${t("account")}</small></span></a>
+        <button type="button" class="ax-fold" data-action="fold" aria-label="${text("fold")}">${icon("fold")}</button>
+        <button type="button" class="ax-hide" data-action="menu" aria-label="${t("close")}">${icon("close")}</button>
+      </div>
+      ${item("overview")}
+      ${group("projects",title("projects"),["projects","designs"])}
+      ${group("studio",title("studio"),["studio","questionnaire","results","comparison","tour"])}
+      ${item("favorites")}${item("files")}<hr>
+      ${group("consultation",t("consultations"),["consultation","my-consultations"])}
+      ${item("messages")}<hr>
+      ${group("pricing",t("billing"),["pricing","transactions","invoices"])}
+      ${item("referral")}
+      ${group("settings",title("settings"),["profile","settings","change-password"])}
+      <button type="button" data-action="logout" title="${t("exitDemo")}">${icon("exit")}<span>${t("exitDemo")}</span></button>
+    </nav>`;
+  }
+  function quickNav(){
+    return `<nav class="ax-quick" aria-label="${text("quick")}">${["overview","projects","studio","messages","profile"].map(k =>
+      item(k, text(k))).join("")}</nav>`;
+  }
+  function toolbar(){
+    const unreadCount = s.events.filter(e => !e.read).length;
+    return `<div class="ax-toolbar">
+      <button type="button" data-action="menu" class="ax-menu" aria-controls="customer-nav" aria-expanded="false">${icon("overview")}${text("menu")}${icon("down")}</button>
+      <h1>${tab === "overview" ? text("hello") + " " + name() : title(tab)}</h1>
+      <div class="ax-tools">
+        <a class="ax-bell" href="${href("notifications")}" aria-label="${t("notifications")} (${n(unreadCount)})">${icon("bell")}${unreadCount ? "<i></i>" : ""}</a>
+        <a class="ax-wallet" href="${href("pricing")}" title="${title("pricing")}">${icon("pricing")}${n(s.credits)} ${text("credits")}${icon("arrow")}</a>
+        ${tab==="projects" ? btn("newProject",icon("plus")+t("newProject"),"d-btn ax-start d-new") : tab==="overview" ? `<a class="d-btn ax-start" href="${href("studio")}">${icon("studio")}${text("start")}</a>` : ""}
+      </div>
+    </div>`;
+  }
+  function overview(){
+    const p = db.projects[s.project];
+    if (!p) return btn("newProject", t("newProject"));
+    const steps = db.stages.map((pair,i) =>
+      `<li class="${i<p.stage?"done":""}" ${i===p.stage?'aria-current="step"':""}><b>${i<p.stage?icon("check"):""}</b>${l(pair)}</li>`).join("");
+    return `<section class="ax-feature">
+      <div class="ax-info">
+        <label class="ax-switch">${text("current")}${icon("down")}
+          <select aria-label="${text("current")}" name="project" data-project-switch>
+          ${db.projects.map((v,i)=>`<option value="${i}" ${i===s.project?"selected":""}>${l(v.name)}</option>`).join("")}</select>
+        </label>
+        <h2><a href="${href("project-details")}">${l(p.name)}</a></h2>
+        <div>${n(p.size)} ${t("m")}</div>
+        <ol aria-label="${text("progress")}">${steps}</ol>
+        <div class="ax-links"><a href="${href("designs")}">${text("review")} ${icon("arrow")}</a>
+          <a href="${href("messages")}">${icon("messages")}${t("messageArchitect")}</a></div>
+      </div>
+      <div class="ax-scene">
+        <a href="${href("project-details")}" aria-label="${t("viewProject")}">
+          <img alt="" src="${s.project===0?"/images/asma-panel/wide-1.webp":img(p)}" data-backup="${originalImage(p)}">
+        </a>
+        <a href="${href("tour")}">${icon("tour")}${text("tour")}</a>
+      </div>
+    </section>
+    <div class="d-line d-sub"><h2>${t("recentDesigns")}</h2>${link("designs", t("viewAll"), "d-text")}</div>
+    ${grid(latest().slice(0,3))}`;
+  }
   const name = () => esc(s.profile.name || l(db.user));
   const unread = () => s.events.some((e) => !e.read);
   const notify = (kind, target, key) => {
@@ -238,9 +395,7 @@ export function mount(main, lang) {
 
   function content() {
     switch (tab) {
-      case "overview":
-        return `<div class="d-feature">${project(db.projects[s.project], s.project)}<div class="d-sidecards">${balance()}<div class="d-advisor">${author()}${link("messages", t("messageArchitect"), "d-text")}</div></div></div>
- <div class="d-line d-sub"><h2>${t("recentDesigns")}</h2>${link("designs", t("viewAll"), "d-text")}</div>${grid(latest().slice(0, 3))}`;
+      case "overview": return overview();
       case "projects":
         return `<div class="d-grid">${db.projects.map(project).join("")}</div>`;
       case "designs":
@@ -327,35 +482,60 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
   function messageForm(i) {
     return `<form data-form="msg" data-design="${i ?? ""}">${i != null ? field("project", db.projects) : ""}<textarea name="text" aria-label="${title("messages")}" required maxlength="1500" placeholder="${t("writeANote")}"></textarea><button class="d-btn">${i != null ? t("saveRevisionRequest") : t("addSampleMessage")}</button></form>`;
   }
+  function setFold(value) {
+    folded = value;
+    try { sessionStorage.setItem("asma:rail", value ? "1" : "0"); } catch {}
+    syncFold();
+  }
+  function syncFold(){
+    const mini = folded && !small.matches;
+    root.classList.toggle("ax-mini",mini);
+    const toggle = root.querySelector(".ax-fold");
+    toggle.setAttribute("aria-expanded",String(!mini));
+    toggle.setAttribute("aria-label",text(mini?"expand":"fold"));
+    toggle.title = toggle.getAttribute("aria-label");
+  }
+  function drawer(open, focus = true){
+    const wasOpen = root.classList.contains("ax-open");
+    root.classList.toggle("ax-open",open);
+    const trigger = root.querySelector(".ax-menu");
+    trigger.setAttribute("aria-expanded",String(open));
+    for (const el of [bar,root.querySelector(".ax-main"),root.querySelector(".ax-quick")]){
+      if (el && (open || wasOpen)) el.inert = open;
+    }
+    if (open) root.querySelector(".ax-hide").focus();
+    else if (wasOpen && focus) trigger.focus({preventScroll:true});
+  }
+  function breakpoint(){drawer(false,false);syncFold()}
+  small.addEventListener("change",breakpoint);
+  root.addEventListener("error",event=>{
+    const image=event.target;
+    if(image.dataset?.backup){
+      const backup=image.dataset.backup;
+      delete image.dataset.backup;
+      image.src=backup;
+    }
+  },true);
+
   let stop = () => {};
   function draw() {
-    const pos = root.querySelector(".d-nav")?.scrollTop;
+    const pos = root.querySelector(".ax-rail")?.scrollTop;
+    if(root.classList.contains("ax-open"))drawer(false,false);
     stop();
-    root.innerHTML = `<aside class="d-nav" id="customer-nav">
- <a class="d-logo" dir="ltr" href="#/home"><svg width="30" height="36" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 38V17a16 16 0 0 1 32 0v21H2ZM9 38V19a12.5 12.5 0 0 1 25 0M16 38V21a9 9 0 0 1 18 0M23 38V23a5.5 5.5 0 0 1 11 0"/></svg>ASMA</a>
- ${group("overview", t("overview"), ["overview", "notifications"])}
- ${group("projects", title("projects"), ["projects", "designs", "favorites", "files"])}
- ${group("studio", title("studio"), ["studio", "questionnaire", "results", "comparison", "tour"])}
- ${group("consultation", t("consultations"), ["consultation", "my-consultations", "messages"])}
- ${group("pricing", t("billing"), ["pricing", "transactions", "invoices"])}
- ${group("referral", "", ["referral"])}
- ${group("profile", t("account"), ["profile", "settings"])}
- ${btn("logout", t("exitDemo"), "d-text d-exit")}
- <a class="d-home" href="#/home">${icon("home")}${t("backToSite")}</a></aside>
- <button class="d-shade" data-action="menu" aria-label="${t("close")}"></button>
- <div class="d-main"><header class="d-top"><button class="d-menu" data-action="menu" aria-label="${t("menu")}" aria-controls="customer-nav" aria-expanded="false">${icon("menu")}</button>
- <strong>${title(tab)}</strong><small>${t("preview")}</small><button id="language">${translator(fa, "dashboard")("label3")}</button>
- <button class="d-bell" data-action="bell" aria-label="${t("notifications")}">${icon("bell")}${unread() ? "<i></i>" : ""}</button><a class="d-avatar" href="${href("profile")}" aria-label="${title("profile")}">${esc((s.profile.name || l(db.user))[0])}</a></header>
- <section class="d-body"><div class="d-heading"><h1>${tab === "overview" ? t("welcomeBack") + name() : title(tab)}</h1>${tab === "projects" ? btn("newProject", icon("plus") + t("newProject"), "d-btn d-new") : tab === "overview" ? link("studio", icon("plus") + t("newDesign"), "d-btn d-new") : ""}</div>
- ${asmaGalleryReference(tab,lang)}${content()}<p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p></section></div>
- <dialog class="d-modal"></dialog>`;
+    root.innerHTML = `${railHTML()}
+      <button class="ax-shade" tabindex="-1" data-action="menu" aria-label="${t("close")}"></button>
+      <section class="ax-main d-body">${toolbar()}${asmaGalleryReference(tab,lang)}${content()}
+        <p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p>
+      </section>
+      ${quickNav()}<dialog class="d-modal"></dialog>`;
     document.title = "ASMA — " + root.querySelector("h1").textContent;
-    const rail = root.querySelector(".d-nav");
+    syncFold();
+    const rail = root.querySelector(".ax-rail");
     if (pos != null) rail.scrollTop = pos;
-    else
-      rail
-        .querySelector("[aria-current]")
-        ?.scrollIntoView({ block: "nearest" });
+    else {
+      const active=rail.querySelector("[aria-current],.ax-current");
+      if(active && active.offsetTop > rail.clientHeight - 55) rail.scrollTop=active.offsetTop-90;
+    }
     if (tab === "tour") stop = panorama(root, s.tour);
   }
   function modal(html) {
@@ -371,9 +551,12 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
     });
   }
   root.onclick = async (e) => {
-    if (e.target.closest(".d-nav a")) {
-      root.classList.remove("open");
-      root.querySelector(".d-menu").setAttribute("aria-expanded", "false");
+    if (e.target.closest(".ax-rail a")) drawer(false,false);
+    if (e.target.closest(".ax-group summary") && root.classList.contains("ax-mini")) {
+      e.preventDefault();
+      setFold(false);
+      e.target.closest("details").open=true;
+      return;
     }
     const b = e.target.closest("[data-action]");
     if (!b) return;
@@ -387,39 +570,30 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
           `<h2>${t("newProject")}</h2><form data-form="project"><label>${t("projectName")}<input name="name" required maxlength="70" pattern=".*[^ ]+.*"></label><label>${t("areaM")}<input type="number" min="1" max="1000000" step="any" name="size" required></label><button class="d-btn">${t("addProject")}</button></form>`,
         );
         return;
+      case "fold":
+        setFold(!folded);
+        return;
       case "menu":
-        root
-          .querySelector(".d-menu")
-          .setAttribute("aria-expanded", root.classList.toggle("open"));
-        if (root.classList.contains("open"))
-          root
-            .querySelector(".d-nav [aria-current]")
-            ?.scrollIntoView({ block: "nearest" });
+        drawer(!root.classList.contains("ax-open"));
         return;
       case "close":
         root.querySelector("dialog").close();
         return;
       case "language":
-        root.querySelector("#language").click();
+        bar?.querySelector("#language")?.click();
         return;
       case "logout":
+        drawer(false);
         modal(
           `<h2>${t("exitDemo2")}</h2><p>${t("thisClearsAllDemoChanges")}</p>${btn("exit", t("exit"))}`,
         );
         return;
       case "exit":
-  db.projects.splice(initialProjects);
-
-  Object.assign(s, fresh(), {
-    tour: null,
-    paidAnnual: false,
-  });
-
-  history.replaceState(null, "", "#/login");
-
-  setHeaderAuth(false);
-
-  return;
+        db.projects.splice(initialProjects);
+        Object.assign(s, fresh(), {tour:null, paidAnnual:false});
+        history.replaceState(null, "", "#/login");
+        setHeaderAuth(false);
+        return;
       case "bell":
         location.hash = href("notifications");
         return;
@@ -580,7 +754,10 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
       key = input.dataset.file;
     if (input.name === "project") {
       s.project = +input.value;
-      if (!input.closest("dialog")) draw();
+      if (!input.closest("dialog")) {
+        draw();
+        if (input.hasAttribute?.("data-project-switch")) root.querySelector("[data-project-switch]")?.focus({preventScroll:true});
+      }
       return;
     }
     if (input.matches("select") && tab === "comparison") {
@@ -708,14 +885,23 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
     }
     draw();
   };
-  root.onkeydown = (e) => {
-    if (e.key === "Escape") {
-      root.classList.remove("open");
-      root.querySelector(".d-menu").setAttribute("aria-expanded", "false");
+  root.onkeydown = e => {
+    if (!root.classList.contains("ax-open")) return;
+    if(e.key==="Escape")drawer(false);
+    if(e.key==="Tab"){
+      const nodes=[...root.querySelectorAll(".ax-rail :is(a,button,summary)")].filter(el=>el.getClientRects().length);
+      const first=nodes[0],last=nodes.at(-1);
+      if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus()}
+      if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
     }
   };
   draw();
-  return () => stop();
+  return () => {
+    if(root.classList.contains("ax-open"))drawer(false,false);
+    observer.disconnect();
+    small.removeEventListener("change",breakpoint);
+    stop();
+  };
 }
 
 // Perspective view of an equirectangular image, with a local cylindrical gallery as the demo.

@@ -1,0 +1,533 @@
+{
+  "coastal-luxury-lifestyle": {
+    "slug": "coastal-luxury-lifestyle",
+    "title": "زندگی لوکس ساحلی",
+    "overview": "خانه‌ای آفتاب‌گیر در کنار دریا با زیبایی ساده و بی‌تکلف",
+    "cover": {
+      "src": "/asma-demo/gallery-0.webp",
+      "alt": "زندگی لوکس ساحلی"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "ocean-crest-living",
+        "title": "خانه‌ی اوشن کرست",
+        "image": {
+          "src": "/asma-demo/wide-1.webp",
+          "alt": "خانه‌ی اوشن کرست"
+        }
+      }
+    ]
+  },
+  "ocean-crest-living": {
+    "slug": "ocean-crest-living",
+    "title": "خانه‌ی اوشن کرست",
+    "overview": "طراحی داخلی ظریف رو به چشم‌انداز دریا",
+    "cover": {
+      "src": "/asma-demo/wide-1.webp",
+      "alt": "خانه‌ی اوشن کرست"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "azure-bay-residence",
+        "title": "اقامتگاه آزور بی",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "اقامتگاه آزور بی"
+        }
+      }
+    ]
+  },
+  "azure-bay-residence": {
+    "slug": "azure-bay-residence",
+    "title": "اقامتگاه آزور بی",
+    "overview": "آرامش ساحل در خانه‌ای مدرن",
+    "cover": {
+      "src": "/asma-demo/villa.webp",
+      "alt": "اقامتگاه آزور بی"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "the-art-of-living",
+        "title": "هنر زندگی",
+        "image": {
+          "src": "/asma-demo/gallery-1.webp",
+          "alt": "هنر زندگی"
+        }
+      }
+    ]
+  },
+  "the-art-of-living": {
+    "slug": "the-art-of-living",
+    "title": "هنر زندگی",
+    "overview": "خانه‌ای دنج با تلفیقی از راحتی و ظرافت",
+    "cover": {
+      "src": "/asma-demo/gallery-1.webp",
+      "alt": "هنر زندگی"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "هارمونی",
+        "image": {
+          "src": "/asma-demo/dining.webp",
+          "alt": "هارمونی"
+        }
+      }
+    ]
+  },
+  "harmony-interiors": {
+    "slug": "harmony-interiors",
+    "title": "هارمونی",
+    "overview": "تعادل میان زیبایی و آسایش",
+    "cover": {
+      "src": "/asma-demo/dining.webp",
+      "alt": "هارمونی"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "vistara-spaces",
+        "title": "ویستارا",
+        "image": {
+          "src": "/asma-demo/gallery-2.webp",
+          "alt": "ویستارا"
+        }
+      }
+    ]
+  },
+  "vistara-spaces": {
+    "slug": "vistara-spaces",
+    "title": "ویستارا",
+    "overview": "از ایده تا طراحی فضایی برای زندگی",
+    "cover": {
+      "src": "/asma-demo/gallery-2.webp",
+      "alt": "ویستارا"
+    },
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "ویلای دامنه",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "نمای رو به استخر"
+        }
+      },
+      {
+        "slug": "coastal-luxury-lifestyle",
+        "title": "زندگی لوکس ساحلی",
+        "image": {
+          "src": "/asma-demo/gallery-0.webp",
+          "alt": "زندگی لوکس ساحلی"
+        }
+      }
+    ]
+  },
+  "villa-damaneh": {
+    "slug": "villa-damaneh",
+    "title": "ویلای دامنه",
+    "overview": "از نشیمن تا لبهٔ استخر، کف سنگی خانه بی‌وقفه ادامه پیدا می‌کند. وقتی درهای شیشه‌ای باز می‌شوند، حیاط بخشی از نشیمن می‌شود. چوب بلوط و سنگ روشن، رنگ‌های دامنه را به فضای خانه می‌آورند.",
+    "overviewTitle": "خانه‌ای رو به کوه",
+    "cover": {
+      "src": "/asma-demo/villa.webp",
+      "alt": "نمای رو به استخر"
+    },
+    "client": "خصوصی",
+    "location": "لواسان، تهران",
+    "area": "۲۸۰ متر مربع",
+    "year": "۱۴۰۴",
+    "status": "تکمیل شده",
+    "labels": {
+      "client": "کارفرما",
+      "location": "موقعیت",
+      "area": "مساحت",
+      "year": "سال ساخت",
+      "status": "وضعیت",
+      "work": "معماری مسکونی",
+      "project": "پروژه‌ها",
+      "overview": "روایت پروژه",
+      "more": "پروژه‌های مرتبط",
+      "heading": "پروژه‌های مرتبط",
+      "accent": "پروژه‌ها",
+      "description": "پروژه‌های مرتبط",
+      "button": "همه پروژه‌ها"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "نشیمن · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "آشپزخانه · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "اتاق خواب · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "جزئیات · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "نشیمن · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "جزئیات · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "ocean-crest-living",
+        "title": "خانه‌ی اوشن کرست",
+        "image": {
+          "src": "/asma-demo/wide-1.webp",
+          "alt": "خانه‌ی اوشن کرست"
+        }
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "هارمونی",
+        "image": {
+          "src": "/asma-demo/dining.webp",
+          "alt": "هارمونی"
+        }
+      }
+    ]
+  }
+}

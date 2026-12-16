@@ -1937,5 +1937,29 @@
     },
     "copyright": "All rights reserved.",
     "developed": "Designed & Developed by"
+  },
+  "projectDetails": {
+    "projects": "Projects",
+    "story": "Project story",
+    "gallery": "Project gallery",
+    "all": "All",
+    "photos": "photos",
+    "more": "more photos",
+    "tour": "360° virtual tour",
+    "related": "Related projects",
+    "archive": "All projects",
+    "enlarge": "Enlarge",
+    "next": "Next image",
+    "prev": "Previous image",
+    "close": "Close",
+    "of": "of",
+    "living": "Living room",
+    "kitchen": "Kitchen",
+    "bedroom": "Bedroom",
+    "details": "Details",
+    "exterior": "Exterior",
+    "bathroom": "Bathroom",
+    "other": "Other"
   }
+  
 }

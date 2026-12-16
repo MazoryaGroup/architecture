@@ -1,0 +1,533 @@
+{
+  "coastal-luxury-lifestyle": {
+    "slug": "coastal-luxury-lifestyle",
+    "title": "Coastal luxury lifestyle",
+    "overview": "Sun-drenched seaside living with effortless elegance",
+    "cover": {
+      "src": "/asma-demo/gallery-0.webp",
+      "alt": "Coastal luxury lifestyle"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "ocean-crest-living",
+        "title": "Ocean crest living",
+        "image": {
+          "src": "/asma-demo/wide-1.webp",
+          "alt": "Ocean crest living"
+        }
+      }
+    ]
+  },
+  "ocean-crest-living": {
+    "slug": "ocean-crest-living",
+    "title": "Ocean crest living",
+    "overview": "Where ocean views meet sophisticated interior design",
+    "cover": {
+      "src": "/asma-demo/wide-1.webp",
+      "alt": "Ocean crest living"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "azure-bay-residence",
+        "title": "Azure bay residence",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Azure bay residence"
+        }
+      }
+    ]
+  },
+  "azure-bay-residence": {
+    "slug": "azure-bay-residence",
+    "title": "Azure bay residence",
+    "overview": "Coastal elegance designed for serene modern living",
+    "cover": {
+      "src": "/asma-demo/villa.webp",
+      "alt": "Azure bay residence"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "the-art-of-living",
+        "title": "The art of living",
+        "image": {
+          "src": "/asma-demo/gallery-1.webp",
+          "alt": "The art of living"
+        }
+      }
+    ]
+  },
+  "the-art-of-living": {
+    "slug": "the-art-of-living",
+    "title": "The art of living",
+    "overview": "A refined sanctuary of comfort and elegance",
+    "cover": {
+      "src": "/asma-demo/gallery-1.webp",
+      "alt": "The art of living"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "Harmony interiors",
+        "image": {
+          "src": "/asma-demo/dining.webp",
+          "alt": "Harmony interiors"
+        }
+      }
+    ]
+  },
+  "harmony-interiors": {
+    "slug": "harmony-interiors",
+    "title": "Harmony interiors",
+    "overview": "Creating balanced spaces with elegance and comfort",
+    "cover": {
+      "src": "/asma-demo/dining.webp",
+      "alt": "Harmony interiors"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "vistara-spaces",
+        "title": "Vistara spaces",
+        "image": {
+          "src": "/asma-demo/gallery-2.webp",
+          "alt": "Vistara spaces"
+        }
+      }
+    ]
+  },
+  "vistara-spaces": {
+    "slug": "vistara-spaces",
+    "title": "Vistara spaces",
+    "overview": "Where vision meets beautifully crafted living spaces",
+    "cover": {
+      "src": "/asma-demo/gallery-2.webp",
+      "alt": "Vistara spaces"
+    },
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      }
+    ],
+    "related": [
+      {
+        "slug": "villa-damaneh",
+        "title": "Hillside Villa",
+        "image": {
+          "src": "/asma-demo/villa.webp",
+          "alt": "Pool elevation"
+        }
+      },
+      {
+        "slug": "coastal-luxury-lifestyle",
+        "title": "Coastal luxury lifestyle",
+        "image": {
+          "src": "/asma-demo/gallery-0.webp",
+          "alt": "Coastal luxury lifestyle"
+        }
+      }
+    ]
+  },
+  "villa-damaneh": {
+    "slug": "villa-damaneh",
+    "title": "Hillside Villa",
+    "overview": "Stone flooring continues from the living room to the pool. When the sliding doors open, the courtyard becomes part of the room. Pale stone and oak bring the colours of the hillside indoors.",
+    "overviewTitle": "A home facing the mountains",
+    "cover": {
+      "src": "/asma-demo/villa.webp",
+      "alt": "Pool elevation"
+    },
+    "client": "Private",
+    "location": "Lavasan, Tehran",
+    "area": "280 m²",
+    "year": "2025",
+    "status": "Completed",
+    "labels": {
+      "client": "Client",
+      "location": "Location",
+      "area": "Area",
+      "year": "Year",
+      "status": "Status",
+      "work": "Residential architecture",
+      "project": "Projects",
+      "overview": "Project story",
+      "more": "Related projects",
+      "heading": "Related projects",
+      "accent": "Projects",
+      "description": "Related projects",
+      "button": "All projects"
+    },
+    "allProjectsUrl": "#/project",
+    "gallery": [
+      {
+        "src": "/asma-demo/wide-0.webp",
+        "alt": "Living room · 1",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/frame-3.webp",
+        "alt": "Kitchen · 2",
+        "category": "kitchen"
+      },
+      {
+        "src": "/asma-demo/detail-2.webp",
+        "alt": "Bedroom · 3",
+        "category": "bedroom"
+      },
+      {
+        "src": "/asma-demo/wide-2.webp",
+        "alt": "Details · 4",
+        "category": "details"
+      },
+      {
+        "src": "/asma-demo/dining.webp",
+        "alt": "Living room · 5",
+        "category": "living"
+      },
+      {
+        "src": "/asma-demo/detail-4.webp",
+        "alt": "Details · 6",
+        "category": "details"
+      }
+    ],
+    "related": [
+      {
+        "slug": "ocean-crest-living",
+        "title": "Ocean crest living",
+        "image": {
+          "src": "/asma-demo/wide-1.webp",
+          "alt": "Ocean crest living"
+        }
+      },
+      {
+        "slug": "harmony-interiors",
+        "title": "Harmony interiors",
+        "image": {
+          "src": "/asma-demo/dining.webp",
+          "alt": "Harmony interiors"
+        }
+      }
+    ]
+  }
+}
