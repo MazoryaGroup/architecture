@@ -249,7 +249,7 @@ html[lang="en"] .d-group small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(transparent 27%, #102f28de);
+  background: linear-gradient(transparent 27%, #001D35DE);
 }
 .d-tag {
   position: absolute;
@@ -428,7 +428,7 @@ html[lang="fa"] .d-project-name {
   max-height: 90dvh;
 }
 .d-modal::backdrop {
-  background: #102f2899;
+  background: #001D3599;
 }
 .d-modal h2 {
   padding-inline-end: 32px;
@@ -448,7 +448,7 @@ html[lang="fa"] .d-project-name {
   background: var(--ink);
 }
 .d-studio:before {
-  background: linear-gradient(#0002, #102f28d9);
+  background: linear-gradient(#0002, #001D35D9);
 }
 .d-studio > div {
   max-width: 480px;
@@ -610,7 +610,7 @@ html[lang="fa"] .d-project-name {
     position: fixed;
     inset: 0;
     z-index: 9;
-    background: #102f2877;
+    background: #001D3577;
   }
   .d-top {
     height: 64px;
@@ -888,7 +888,7 @@ html[lang="fa"] .d-project-name {
 .ax-rail {
   position:sticky;top:var(--ax-top);max-height:calc(100dvh - var(--ax-top) - 16px);
   overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff60 transparent;
-  padding:0 13px 15px;border-radius:22px;background:linear-gradient(155deg,#245346,#153e34 55%,#0e3029);
+  padding:0 13px 15px;border-radius:22px;background:linear-gradient(155deg,var(--primary-light, #315D79),var(--primary, #012A4A) 55%,var(--primary-deep, #001D35));
   color:#fffdf8;font-size:15px;
 }
 .ax-rail .ax-user,.ax-user a,.ax-rail :is(summary,button),.ax-rail>a,.ax-group a,.ax-toolbar,.ax-tools,.ax-tools a,.ax-links,.ax-links a,.ax-switch {display:flex;align-items:center;gap:12px}
@@ -896,7 +896,7 @@ html[lang="fa"] .d-project-name {
 .ax-user a {overflow-wrap:anywhere;flex:1}
 .ax-user a b {flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e8dbc1;color:var(--primary);font-size:20px}
 .ax-user span {font-weight:600;line-height:1.55}
-.ax-rail .ax-user small {color:#dae5df;font-weight:400}
+.ax-rail .ax-user small {color:#DAE5EF;font-weight:400}
 .ax-rail .ax-user button {width:40px;height:44px;justify-content:center;flex:none}
 .ax-rail hr {border:0;border-top:1px solid #fff3;margin:15px 6px}
 .ax-rail :focus-visible,.ax-feature :focus-visible {outline-color:var(--accent)}
@@ -923,7 +923,7 @@ html[lang="fa"] .d-project-name {
 html[lang] .dash .ax-toolbar h1 {font-size:clamp(26px,2.35vw,38px);line-height:1.45;overflow-wrap:anywhere}
 .dash[data-tab=overview] .ax-toolbar h1::after {content:"✳";font:22px Arial;color:var(--accent);margin-inline-start:16px}
 .ax-tools {gap:18px;flex-shrink:0}
-.ax-tools .ax-wallet,.ax-menu {border-radius:50px;background:#e5e9dd;gap:9px;padding:7px 16px;min-height:42px}
+.ax-tools .ax-wallet,.ax-menu {border-radius:50px;background:var(--wash, #E5EDF3);gap:9px;padding:7px 16px;min-height:42px}
 .ax-wallet .di-arrow {width:15px}
 .ax-tools .ax-bell {position:relative;width:44px;height:44px;justify-content:center}
 .ax-bell svg {width:23px;height:23px}
@@ -931,10 +931,10 @@ html[lang] .dash .ax-toolbar h1 {font-size:clamp(26px,2.35vw,38px);line-height:1
 .dash .ax-tools .ax-start {background:var(--primary);color:var(--surface);padding-inline:24px;border-radius:40px;min-height:48px;font-size:16px}
 .ax-tools a:hover,.ax-links a:hover {filter:brightness(.92)}
 .ax-feature {
-  border-radius:24px;overflow:hidden;color:var(--surface);background:linear-gradient(140deg,#295347,#10352e 60%);
+  border-radius:24px;overflow:hidden;color:var(--surface);background:linear-gradient(140deg,var(--primary-light, #315D79),var(--primary-deep, #001D35) 60%);
   display:grid;grid-template-columns:clamp(408px,41%,500px) 1fr;
 }
-.ax-info {padding:38px 32px;min-height:370px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#dce7df;font-size:15px}
+.ax-info {padding:38px 32px;min-height:370px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#DCE7F0;font-size:15px}
 .ax-switch {position:relative;min-height:38px}
 .dash .ax-switch select {position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .ax-switch:focus-within {outline:2px solid var(--accent);outline-offset:4px}
@@ -944,8 +944,8 @@ html[lang] .dash .ax-info h2 {font-size:clamp(32px,3vw,46px);margin:10px 0 2px;c
 .ax-info li {flex:1;position:relative;text-align:center;font-size:13px;line-height:1.55}
 .ax-info li:not(:last-child)::after {content:"";position:absolute;inset-inline-start:50%;top:9px;width:100%;height:2px;background:#ffffff55}
 .ax-info li.done::after {background:#efcf96}
-.ax-info li b {display:grid;place-items:center;position:relative;z-index:1;width:20px;height:20px;border:2px solid #9aafa6;border-radius:50%;margin:0 auto 10px;background:#153e34}
-.ax-info li.done b {background:#efcf96;border-color:#efcf96;color:#10352e}
+.ax-info li b {display:grid;place-items:center;position:relative;z-index:1;width:20px;height:20px;border:2px solid #9AAFBF;border-radius:50%;margin:0 auto 10px;background:var(--primary, #012A4A)}
+.ax-info li.done b {background:#efcf96;border-color:#efcf96;color:var(--primary-deep, #001D35)}
 .ax-info li svg {width:14px;height:14px}
 .ax-info li[aria-current] {color:#efcf96;font-weight:700}
 .ax-info li[aria-current] b {border-color:#efcf96}
@@ -988,7 +988,7 @@ body main .dash[data-tab=overview] .d-card {background:none;border:0;border-radi
     display:block;position:fixed;inset-inline-start:12px;top:var(--ax-top);bottom:14px;
     z-index:962;width:min(300px,86vw);max-height:none;box-shadow:0 14px 36px #0002;
   }
-  .dash.ax-open .ax-shade {position:fixed;inset:var(--panel-top,76px) 0 0;background:#0a1e1899;display:block;width:100%;z-index:961}
+  .dash.ax-open .ax-shade {position:fixed;inset:var(--panel-top,76px) 0 0;background:#00142299;display:block;width:100%;z-index:961}
   html:has(.dash.ax-open) {overflow:hidden}
   .dash .ax-rail .ax-fold {display:none}
   .dash .ax-rail .ax-hide {display:grid;place-items:center}

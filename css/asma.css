@@ -1,7 +1,8 @@
 @import "./theme.css";
 
 /* =============================================
-   ASMA — GLOBAL SETTINGS
+   ASMA — DEEP NAVY & IVORY
+   GLOBAL SETTINGS
 ============================================= */
 
 :root,
@@ -55,7 +56,7 @@ main,
 
   gap: 16px;
 
-  background: var(--olive);
+  background: var(--primary);
 
   border-radius: var(--pill);
 
@@ -146,7 +147,7 @@ main,
 .button-v1:hover {
   translate: 0 -2px;
 
-  box-shadow: 0 6px 12px #0002;
+  box-shadow: 0 6px 12px rgba(1, 42, 74, 0.13);
 }
 
 /* =============================================
@@ -218,7 +219,7 @@ main,
 }
 
 .ui-slider-nav button {
-  background: #ccc;
+  background: var(--line);
 
   border: 1px solid var(--surface);
 
@@ -229,7 +230,7 @@ main,
 }
 
 .ui-slider-nav .ui-current {
-  background: var(--olive);
+  background: var(--primary);
 }
 
 /* =============================================
@@ -241,7 +242,7 @@ main,
 
   border: 0;
 
-  background: var(--ink);
+  background: var(--primary-deep);
 
   width: fit-content;
 
@@ -252,7 +253,7 @@ main,
 }
 
 #viewer::backdrop {
-  background: #000c;
+  background: rgba(0, 15, 28, 0.80);
 }
 
 #viewer img {
@@ -276,7 +277,7 @@ main,
 
   color: var(--surface);
 
-  background: #0009;
+  background: rgba(0, 29, 53, 0.60);
 
   border-radius: 50%;
 
@@ -359,7 +360,7 @@ html[dir="rtl"] :is(
 .card-cover {
   transform: scaleY(0);
 
-  background: var(--sand);
+  background: var(--accent);
 }
 
 /* =============================================
@@ -404,7 +405,7 @@ html[dir="rtl"] :is(
 }
 
 .studio > p:first-child {
-  color: var(--olive);
+  color: var(--primary);
 
   font-size: 16px;
 }
@@ -457,7 +458,7 @@ html[dir="rtl"] :is(
 }
 
 .choices button:hover img {
-  outline: 3px solid var(--olive);
+  outline: 3px solid var(--primary);
 
   outline-offset: 3px;
 }

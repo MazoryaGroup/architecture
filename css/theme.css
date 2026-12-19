@@ -1,5 +1,5 @@
 /* =============================================
-   ASMA — FOREST & IVORY
+   ASMA — DEEP NAVY & IVORY
    GLOBAL THEME
 ============================================= */
 
@@ -7,8 +7,9 @@ html:root {
 
   /* Primary Colors */
 
-  --primary: #173F35;
-  --primary-deep: #102F28;
+  --primary: #012A4A;
+  --primary-deep: #001D35;
+  --primary-light: #315D79;
 
   /* Background Colors */
 
@@ -17,8 +18,8 @@ html:root {
 
   /* Typography Colors */
 
-  --ink: #1B231F;
-  --subtle: #52645D;
+  --ink: #142633;
+  --subtle: #526B7C;
 
   /* Accent Colors */
 
@@ -26,20 +27,21 @@ html:root {
 
   /* Borders */
 
-  --line: #DCDDD3;
-  --field-edge: #87958C;
+  --line: #D8DFE4;
+  --field-edge: #8299AA;
 
   /* Secondary Backgrounds */
 
-  --wash: #E5EEE7;
+  --wash: #E5EDF3;
   --warm: #EEE4D3;
 
   /* Gradients */
 
   --shade: linear-gradient(
     125deg,
-    var(--primary),
-    var(--primary-deep)
+    var(--primary-light) 0%,
+    var(--primary) 60%,
+    var(--primary-deep) 100%
   );
 
   /* Border Radius */

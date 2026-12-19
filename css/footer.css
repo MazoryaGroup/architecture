@@ -3,9 +3,9 @@
 ========================================= */
 
 .asma-footer {
-  --af-green: #173f35;
-  --af-cream: #f6f3eb;
-  --af-muted: #bacbc2;
+  --af-green: var(--primary, #012A4A);
+  --af-cream: var(--bg, #F6F3EB);
+  --af-muted: #C3D2DE;
   --af-border: rgba(246, 243, 235, 0.15);
 
   position: relative;
@@ -17,9 +17,9 @@
 
   background: linear-gradient(
     135deg,
-    #20483c 0%,
-    #173f35 55%,
-    #102d25 100%
+    var(--primary-light, #315D79) 0%,
+    var(--primary, #012A4A) 55%,
+    var(--primary-deep, #001D35) 100%
   );
 
   color: var(--af-cream);

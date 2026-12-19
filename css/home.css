@@ -5,12 +5,12 @@
 .ah-home {
   --ah-ivory: #f6f3eb;
   --ah-white: #fffdf8;
-  --ah-green: #173f35;
-  --ah-green-soft: #354c40;
-  --ah-muted: #59685e;
-  --ah-accent: #748665;
+  --ah-green: var(--primary, #012A4A);
+  --ah-green-soft: #244761;
+  --ah-muted: var(--subtle, #526B7C);
+  --ah-accent: #50718A;
 
-  --ah-border: rgba(23, 63, 53, 0.13);
+  --ah-border: rgba(1, 42, 74, 0.13);
 
   --ah-radius: 24px;
   --ah-small-radius: 18px;
@@ -182,7 +182,7 @@
 }
 
 .ah-home .ah-button:hover {
-  background: #294d3f;
+  background: var(--primary-deep, #001D35);
 
   transform: translateY(-2px);
 }
@@ -196,7 +196,7 @@
 
   background: transparent;
 
-  border-color: rgba(23, 63, 53, 0.65);
+  border-color: rgba(1, 42, 74, 0.65);
 }
 
 .ah-home .ah-button-outline:hover {
@@ -431,7 +431,7 @@
 
   padding: 10px 24px;
 
-  border-color: rgba(23, 63, 53, 0.3);
+  border-color: rgba(1, 42, 74, 0.3);
 }
 
 /* =============================================
@@ -630,10 +630,10 @@ html[lang="fa"] .ah-home .ah-about-title {
 .ah-benefit-card:hover {
   transform: translateY(-5px);
 
-  border-color: rgba(23, 63, 53, 0.25);
+  border-color: rgba(1, 42, 74, 0.25);
 
   box-shadow:
-    0 15px 40px rgba(23, 63, 53, 0.07);
+    0 15px 40px rgba(1, 42, 74, 0.07);
 }
 
 .ah-benefit-icon {
@@ -645,7 +645,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   border-radius: 15px;
 
-  background: rgba(23, 63, 53, 0.065);
+  background: rgba(1, 42, 74, 0.065);
   color: var(--ah-green);
 
   transition:
@@ -754,14 +754,14 @@ html[lang="fa"] .ah-home .ah-about-title {
   background:
     radial-gradient(
       ellipse at 8% 0%,
-      rgba(154, 168, 151, 0.58),
+      rgba(102, 139, 165, 0.58),
       transparent 72%
     ),
     linear-gradient(
       115deg,
-      #64776a 0%,
-      #354c40 65%,
-      #243c32 100%
+      var(--primary-light, #315D79) 0%,
+      var(--primary, #012A4A) 65%,
+      var(--primary-deep, #001D35) 100%
     );
 }
 
@@ -969,7 +969,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   background: linear-gradient(
     transparent,
-    rgba(15,35,27,0.78)
+    rgba(0,29,53,0.78)
   );
 
   font-size: 12px;
@@ -1035,7 +1035,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   border-radius: 26px;
 
-  background: #20392e;
+  background: var(--primary-deep, #001D35);
   overflow: hidden;
 }
 
@@ -1075,7 +1075,7 @@ html[lang="fa"] .ah-home .ah-about-title {
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgba(10,26,19,0.78)
+    rgba(0,20,37,0.78)
   );
 
   pointer-events: none;
