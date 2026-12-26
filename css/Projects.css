@@ -1,20 +1,29 @@
 /* =============================================
    ASMA — PROJECTS
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 .pj {
-  --pine: var(--primary, #012A4A);
+  --pine: var(--primary, #251105);
   --paper: var(--bg, #F6F3EB);
+  --cream: var(--surface, #FFFDF8);
+  --muted: var(--subtle, #8C7048);
+  --border: rgba(37, 17, 5, 0.22);
+  --placeholder: var(--warm, #EEE4D3);
+
   --gap: clamp(12px, 1.65vw, 28px);
   --round: clamp(12px, 1.45vw, 24px);
   --space: clamp(30px, 4vw, 70px);
 
   display: block;
+
   color: var(--pine);
+
   width: min(95%, 1580px);
   margin-inline: auto;
+
   padding-block: 100px var(--space);
+
   text-align: start;
 }
 
@@ -54,16 +63,20 @@
 .pj svg {
   width: 23px;
   height: 23px;
+
   stroke: currentColor;
   fill: none;
   stroke-width: 1.55;
+
   flex: none;
+
   transition: transform .32s;
 }
 
 .pj img {
   width: 100%;
   height: 100%;
+
   display: block;
   object-fit: cover;
 }
@@ -74,6 +87,7 @@
 
 .pj-hero {
   position: relative;
+
   overflow: hidden;
   isolation: isolate;
 
@@ -81,8 +95,8 @@
 
   border-radius: var(--round);
 
-  color: #FFFDF8;
-  background: var(--primary-deep, #001D35);
+  color: var(--cream);
+  background: var(--pine);
 
   touch-action: pan-y pinch-zoom;
 
@@ -100,8 +114,10 @@
 
   background: linear-gradient(
     transparent 45%,
-    rgba(0, 20, 37, 0.67)
+    rgba(37, 17, 5, 0.75)
   );
+
+  pointer-events: none;
 }
 
 .pj-hero a:focus-visible {
@@ -119,17 +135,23 @@
 
   display: flex;
   align-items: center;
+
   gap: 12px;
 }
 
 .pj-hero strong {
-  font: 500 clamp(30px, 4vw, 68px)/1.25 var(--display, Georgia);
+  font: 500 clamp(30px, 4vw, 68px)/1.25
+    var(--display, Georgia);
+
   max-width: 70%;
   white-space: nowrap;
+
+  color: var(--cream);
 }
 
 .pj-hero strong b {
   font-weight: inherit;
+
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -141,6 +163,9 @@
 
 .pj-hero span {
   bottom: calc(var(--pad) + clamp(48px, 6vw, 96px));
+
+  color: var(--cream);
+
   pointer-events: none;
 }
 
@@ -154,7 +179,7 @@
 ============================================= */
 
 .pj-hero button {
-  border: 1px solid #fff9;
+  border: 1px solid rgba(255, 253, 248, 0.6);
   border-radius: 50%;
 
   display: grid;
@@ -162,12 +187,19 @@
 
   width: 45px;
 
-  background: rgba(0, 29, 53, 0.13);
+  background: rgba(37, 17, 5, 0.2);
+  color: var(--cream);
+
+  transition:
+    background .28s ease,
+    color .28s ease,
+    border-color .28s ease;
 }
 
 .pj-hero button:hover {
   background: var(--paper);
   color: var(--pine);
+  border-color: var(--paper);
 }
 
 .pj[dir="rtl"] [data-move="1"] svg,
@@ -190,6 +222,7 @@
 
 .pj-bar {
   margin: var(--space) 1% calc(var(--space) * .72);
+
   gap: 14px;
   flex-wrap: wrap;
 }
@@ -199,16 +232,20 @@
 }
 
 .pj-bar button {
-  font-size: clamp(15px, 1.35vw, 22px);
   position: relative;
+
+  font-size: clamp(15px, 1.35vw, 22px);
+  color: var(--pine);
 }
 
 .pj-bar button::after {
   content: "";
+
   position: absolute;
   inset: auto 0 0;
 
   height: 2px;
+
   background: var(--pine);
 
   transform: scaleX(0);
@@ -231,6 +268,7 @@
 
 .pj-pack {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   --cap: clamp(50px, 5vw, 76px);
 }
 
@@ -241,12 +279,13 @@
 
 .pj-pack a > div {
   position: relative;
+
   overflow: hidden;
 
   border-radius: var(--round);
   flex: 1;
 
-  background: #E8E4DA;
+  background: var(--placeholder);
 }
 
 .pj-pack img {
@@ -258,11 +297,15 @@
 
 .pj-pack span {
   height: var(--cap);
+
   font-size: clamp(16px, 1.6vw, 26px);
 
   gap: 10px;
+
   overflow-wrap: anywhere;
   line-height: 1.35;
+
+  color: var(--pine);
 }
 
 .pj-pack a:is(:hover,:focus-visible) img {
@@ -315,16 +358,19 @@
 .pj-index {
   margin-top: var(--space);
 
-  border-top: 1px solid rgba(1, 42, 74, 0.40);
+  border-top: 1px solid var(--border);
 
   padding-top: calc(var(--space) * .6);
 }
 
 .pj-body {
   display: grid;
+
   grid-template-columns: 1fr 1fr;
+
   gap: var(--gap);
   margin-top: 22px;
+
   align-items: start;
 }
 
@@ -334,23 +380,29 @@
 }
 
 .pj-row {
-  border-bottom: 1px solid rgba(1, 42, 74, 0.33);
+  border-bottom: 1px solid var(--border);
 
   transition:
     color .25s,
-    background .25s;
+    background .25s,
+    border-color .25s;
 }
 
 .pj-row:has([aria-pressed="true"]) {
   background: var(--pine);
   color: var(--paper);
+
+  border-color: transparent;
   border-radius: 8px;
 }
 
 .pj-row button {
   flex: 1;
+
   text-align: start;
+
   padding: 12px 16px;
+
   font-size: clamp(17px, 1.7vw, 28px);
   line-height: 1.5;
 }
@@ -358,6 +410,7 @@
 .pj-row a {
   display: grid;
   place-items: center;
+
   width: 52px;
   min-height: 48px;
 }
@@ -376,14 +429,17 @@
 
 .pj-preview {
   display: block;
+
   position: sticky;
   top: 96px;
 
   aspect-ratio: 1.5;
+
   overflow: hidden;
 
   border-radius: var(--round);
-  background: #E8E4DA;
+
+  background: var(--placeholder);
 }
 
 /* =============================================
@@ -399,6 +455,7 @@
   }
 
   @keyframes pj-fade {
+
     from {
       opacity: .5;
     }
@@ -406,6 +463,7 @@
     to {
       opacity: 1;
     }
+
   }
 
 }
@@ -431,13 +489,17 @@
   .pj-preview {
     position: relative;
     top: auto;
+
     grid-row: 1;
+
     aspect-ratio: 2;
   }
 
   .pj-rows {
     max-height: 270px;
+
     overflow: auto;
+
     padding: 4px;
   }
 
@@ -459,7 +521,9 @@
 
   .pj-hero strong {
     max-width: 88%;
+
     bottom: 88px;
+
     font-size: 28px;
   }
 
@@ -478,6 +542,7 @@
 
   .pj-bar > div {
     justify-content: flex-start;
+
     gap: clamp(18px, 6vw, 35px);
   }
 
@@ -488,6 +553,7 @@
 
   .pj-pack a > div {
     flex: none;
+
     aspect-ratio: 1.4;
   }
 
@@ -502,6 +568,21 @@
 
   .pj-preview {
     aspect-ratio: 1.45;
+  }
+
+}
+
+/* =============================================
+   ACCESSIBILITY — REDUCED MOTION
+============================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .pj *,
+  .pj *::before,
+  .pj *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
 }

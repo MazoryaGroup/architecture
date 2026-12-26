@@ -1,12 +1,17 @@
 /* =============================================
    ASMA — SERVICE DETAILS
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 #content .asd {
-  --pine: var(--primary, #012A4A);
+  --pine: var(--primary, #251105);
   --paper: var(--bg, #F6F3EB);
-  --line-sd: var(--line, #D8DFE4);
+  --cream: var(--surface, #FFFDF8);
+  --muted: var(--subtle, #8C7048);
+  --gold: var(--accent, #C4A67C);
+  --wash-sd: var(--wash, #F0E9DD);
+  --line-sd: var(--line, #DDD3C3);
+
   --space: clamp(34px, 4.6vw, 78px);
   --radius: clamp(14px, 1.5vw, 24px);
   --pad: clamp(22px, 3.3vw, 54px);
@@ -20,8 +25,10 @@
 
   color: var(--pine);
   text-align: start;
+
   font-size: clamp(16px, 1.18vw, 20px);
   line-height: 1.75;
+
   overflow-wrap: anywhere;
 }
 
@@ -62,7 +69,7 @@
 
 #content .asd p {
   line-height: 1.9;
-  color: var(--ink, #142633);
+  color: var(--ink, #251105);
 }
 
 .asd :is(ul,ol) {
@@ -75,7 +82,7 @@
 }
 
 .asd a:focus-visible {
-  outline: 3px solid var(--accent, #C4A67C);
+  outline: 3px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -94,8 +101,10 @@
 
 #content .asd img {
   display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
 }
 
@@ -115,12 +124,13 @@
 .asd-hero {
   isolation: isolate;
   position: relative;
+
   overflow: hidden;
 
   border-radius: var(--radius);
 
   background: var(--pine);
-  color: #FFFDF8;
+  color: var(--cream);
 
   display: flex;
   align-items: end;
@@ -140,12 +150,18 @@
 
 .asd-hero::after {
   content: "";
+
   z-index: -1;
+  pointer-events: none;
 
   background: linear-gradient(
     transparent 35%,
-    #001D35E0
+    rgba(37, 17, 5, 0.88)
   );
+}
+
+#content .asd .asd-hero :is(h1,h2,h3,p,a) {
+  color: var(--cream);
 }
 
 .asd-hero span {
@@ -163,6 +179,7 @@
 #content .asd-book {
   display: flex;
   align-items: center;
+
   gap: 26px;
   place-self: end;
 
@@ -184,8 +201,8 @@
 }
 
 #content .asd-book:hover {
-  background: var(--pine);
-  color: white;
+  background: var(--gold);
+  color: var(--pine);
 }
 
 /* =============================================
@@ -195,6 +212,7 @@
 .asd-intro,
 .asd-items {
   display: grid;
+
   grid-template-columns: 26% 1fr;
   align-items: start;
 }
@@ -206,22 +224,27 @@
 #content .asd-intro h2 {
   display: flex;
   align-items: center;
+
   gap: 10px;
 
   font-size: 17px;
-  color: var(--subtle, #526B7C);
+  color: var(--muted);
+
   margin-top: 9px;
 }
 
 .asd-intro h2::before {
   content: "✳";
-  color: #AB8250;
+
+  color: var(--gold);
   font-size: 20px;
 }
 
 #content .asd-intro p {
   font-size: clamp(18px, 1.65vw, 28px);
   line-height: 1.85;
+
+  color: var(--pine);
 }
 
 /* =============================================
@@ -230,7 +253,9 @@
 
 #content .asd-items {
   align-items: center;
+
   border-block: 1px solid var(--line-sd);
+
   padding-block: clamp(22px, 2vw, 34px);
 }
 
@@ -247,10 +272,13 @@
 #content .asd-items li {
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   padding-inline: 1.3vw;
+
   border-inline-start: 1px solid var(--line-sd);
+
   line-height: 1.55;
 }
 
@@ -260,11 +288,14 @@
   place-items: center;
 
   flex: none;
+
   width: 44px;
   aspect-ratio: 1;
 
   border-radius: 50%;
-  background: var(--wash, #E5EDF3);
+
+  background: var(--wash-sd);
+  color: var(--pine);
 }
 
 /* =============================================
@@ -273,7 +304,9 @@
 
 #content .asd-process {
   display: grid;
+
   grid-template-columns: 45% 51%;
+
   justify-content: space-between;
   align-items: center;
 
@@ -286,6 +319,7 @@
 
   display: grid;
   grid-template-columns: 30% 1fr;
+
   gap: 16px;
 
   align-items: center;
@@ -294,8 +328,10 @@
 
 #content .asd-pair img {
   border-radius: var(--radius);
+
   min-height: 0;
   max-height: 490px;
+
   height: clamp(350px, 29vw, 490px);
 }
 
@@ -309,6 +345,7 @@
 
 #content .asd-process li {
   position: relative;
+
   padding-inline-start: 56px;
   padding-block: 20px;
 }
@@ -323,14 +360,21 @@
 
 .asd-process li span {
   position: absolute;
+
   inset-inline-start: 0;
+
   width: 38px;
+
   font-size: 15px;
+  font-weight: 600;
+
+  background: var(--wash-sd);
+  color: var(--pine);
 }
 
 #content .asd-process p {
   margin-top: 9px;
-  color: var(--subtle, #526B7C);
+  color: var(--muted);
 }
 
 /* =============================================
@@ -339,6 +383,7 @@
 
 #content .asd-related {
   border-top: 1px solid var(--line-sd);
+
   padding-top: calc(var(--space) * .65);
 }
 
@@ -347,19 +392,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 12px;
   min-height: 44px;
 }
 
 .asd-cards {
   display: grid;
+
   grid-template-columns: repeat(3, 1fr);
+
   gap: 20px;
   margin-top: 24px;
 }
 
 .asd-cards a {
   display: grid;
+
   grid-template-columns: 1fr auto;
   align-items: center;
 
@@ -371,9 +420,13 @@
 
 .asd-cards a div {
   grid-column: 1 / -1;
+
   aspect-ratio: 2.5;
   overflow: hidden;
+
   border-radius: var(--radius);
+
+  background: var(--wash-sd);
 }
 
 .asd-cards img {
@@ -428,6 +481,7 @@
 
   .asd-hero {
     min-height: clamp(335px, 94vw, 480px);
+
     padding: 22px;
     font-size: 14px;
   }
@@ -452,6 +506,7 @@
   #content .asd-book {
     grid-area: auto;
     place-self: start;
+
     margin: 0 0 28px;
 
     background: var(--pine);
@@ -459,7 +514,8 @@
   }
 
   #content .asd-book:hover {
-    background: var(--primary-deep, #001D35);
+    background: var(--gold);
+    color: var(--pine);
   }
 
   .asd-items ul,
@@ -484,6 +540,7 @@
 
   .asd-pair {
     grid-area: auto;
+
     grid-template-columns: 1.75fr 1fr;
     gap: 10px;
   }
@@ -518,12 +575,14 @@
 
   .asd-cards a {
     grid-template-columns: 25% 1fr auto;
+
     gap: 12px;
     font-size: 16px;
   }
 
   .asd-cards a div {
     grid-column: auto;
+
     aspect-ratio: 1.45;
     border-radius: 11px;
   }
@@ -531,10 +590,17 @@
 }
 
 /* =============================================
-   ACCESSIBILITY
+   ACCESSIBILITY — REDUCED MOTION
 ============================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+  .asd *,
+  .asd *::before,
+  .asd *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 
   .asd-cards a:hover img,
   .asd-cards a:focus-visible img {

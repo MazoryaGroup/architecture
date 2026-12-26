@@ -115,12 +115,9 @@ export default function footer(isFa = false) {
           <!-- BRAND -->
           <div class="af-brand">
 
-            <a href="#/home-one"
-               class="af-logo"
-               aria-label="ASMA">
-              ASMA
-            </a>
-
+           <a href="#/home" class="af-logo" aria-label="ASMA">
+  <img src="/asset/img/logo2.png" alt="ASMA" />
+</a>
             <span class="af-brand-label">
               ${t.brandLabel}
             </span>

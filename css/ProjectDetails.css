@@ -1,13 +1,13 @@
 /* =============================================
    ASMA — PROJECT DETAILS
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 .pd {
-  --pd-green: var(--primary, #012A4A);
+  --pd-green: var(--primary, #251105);
   --pd-paper: var(--bg, #F6F3EB);
-  --pd-muted: var(--subtle, #526B7C);
-  --pd-line: var(--line, #D8DFE4);
+  --pd-muted: var(--subtle, #8C7048);
+  --pd-line: var(--line, #DDD3C3);
 
   --pd-gap: clamp(14px, 1.4vw, 24px);
   --pd-space: clamp(44px, 5vw, 86px);
@@ -172,7 +172,8 @@ html[lang] .pd h2 {
 
 .pd .pd-tour:hover,
 .pd [data-jump]:hover {
-  background: var(--primary-deep, #001D35);
+  background: var(--accent, #C4A67C);
+  color: var(--pd-green);
 }
 
 /* =============================================
@@ -208,7 +209,7 @@ html[lang] .pd h2 {
   bottom: 24px;
   inset-inline-start: 24px;
 
-  background: rgba(0, 29, 53, 0.87);
+  background: rgba(37, 17, 5, 0.87);
   backdrop-filter: blur(8px);
 
   font-size: 15px;
@@ -346,8 +347,8 @@ html[lang] .pd-info p {
   border-radius: 44px;
 }
 
-.pd-tabs button:hover {
-  background: rgba(1, 42, 74, 0.063);
+.pd .pd-tabs button:hover {
+  background: rgba(37, 17, 5, 0.063);
 }
 
 .pd .pd-tabs [aria-pressed="true"] {
@@ -398,7 +399,7 @@ html[lang] .pd-info p {
   position: absolute;
   inset: 0;
 
-  background: rgba(0, 29, 53, 0.58);
+  background: rgba(37, 17, 5, 0.58);
   color: white;
 
   display: grid;
@@ -472,13 +473,13 @@ html[lang] .pd-info p {
   margin: 0;
   border: 0;
 
-  background: #071C2CF7;
+  background: #251105F7;
   color: white;
   overflow: hidden;
 }
 
 .pd dialog::backdrop {
-  background: #071C2C;
+  background: #251105;
 }
 
 html:has(.pd dialog[open]) {
@@ -506,12 +507,13 @@ html:has(.pd dialog[open]) {
   width: 46px;
   height: 46px;
 
-  background: rgba(0, 29, 53, 0.80);
+  background: rgba(37, 17, 5, 0.80);
   color: white;
 }
 
 .pd dialog button:hover {
-  background: var(--pd-green);
+  background: var(--accent, #C4A67C);
+  color: var(--pd-green);
 }
 
 /* =============================================

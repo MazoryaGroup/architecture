@@ -3,9 +3,9 @@
 ========================================= */
 
 .asma-footer {
-  --af-green: var(--primary, #012A4A);
-  --af-cream: var(--bg, #F6F3EB);
-  --af-muted: #C3D2DE;
+  --af-green: #251105;
+  --af-cream: #F6F3EB;
+  --af-muted: #D8C6A8;
   --af-border: rgba(246, 243, 235, 0.15);
 
   position: relative;
@@ -15,12 +15,8 @@
   margin: 0;
   padding: 48px 0 22px;
 
-  background: linear-gradient(
-    135deg,
-    var(--primary-light, #315D79) 0%,
-    var(--primary, #012A4A) 55%,
-    var(--primary-deep, #001D35) 100%
-  );
+  background: #251105;
+  background-image: none;
 
   color: var(--af-cream);
 
@@ -684,4 +680,10 @@ html[dir="rtl"] .asma-footer .af-brand-label,
 html[dir="rtl"] .asma-footer .af-brand-description {
   width: 100%;
   text-align: right;
+}
+.af-logo img {
+  display: block;
+  width: 140px;
+  height: 130px;
+  object-fit: contain;
 }

@@ -1,20 +1,25 @@
 /* =============================================
    ASMA — CONTACT
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 .ac {
-  --pine: var(--primary, #012A4A);
+  --pine: var(--primary, #251105);
   --paper: var(--bg, #F6F3EB);
-  --muted: var(--subtle, #526B7C);
-  --edge: var(--line, #D8DFE4);
+  --cream: var(--surface, #FFFDF8);
+  --muted: var(--subtle, #8C7048);
+  --edge: var(--line, #DDD3C3);
   --gold: var(--accent, #C4A67C);
+  --field: var(--field-edge, #B49A75);
 
   width: min(86%, 1240px);
   margin-inline: auto;
+
   padding-block: clamp(100px, 8.3vw, 124px) 54px;
+
   color: var(--pine);
   text-align: start;
+
   font: 400 16px/1.7 var(--body, Arial);
 }
 
@@ -28,9 +33,11 @@
 .ac :is(input,textarea,button,select,a) {
   color: inherit;
   font: inherit;
+
   background: none;
   border: 0;
   padding: 0;
+
   text-decoration: none;
 }
 
@@ -68,13 +75,14 @@ html[lang] .ac h2 {
 }
 
 /* =============================================
-   HERO — NAVY GRADIENT
+   HERO — DEEP BROWN
 ============================================= */
 
 .ac-cover {
   --angle: 90deg;
 
   position: relative;
+
   display: grid;
   align-content: center;
   justify-items: start;
@@ -82,16 +90,17 @@ html[lang] .ac h2 {
   min-height: clamp(240px, 19.5vw, 286px);
 
   padding: 36px 4.3%;
+
   border-radius: var(--photo-radius, 24px);
 
-  color: #FFFDF8;
+  color: var(--cream);
 
   background:
     linear-gradient(
       var(--angle),
-      #001D35F7 0%,
-      #001D35DF 36%,
-      #001D3508 80%
+      rgba(37, 17, 5, 0.97) 0%,
+      rgba(37, 17, 5, 0.87) 36%,
+      rgba(37, 17, 5, 0.03) 80%
     ),
     url("/images/asma-contact.webp")
       center center / cover no-repeat,
@@ -114,24 +123,32 @@ html[lang] .ac h2 {
 .ac-kicker::before,
 .ac-mark::after {
   content: "✳";
+
   font: 22px/1 Arial;
   color: var(--gold);
 }
 
 html[lang] .ac .ac-cover h1 {
   font-size: clamp(36px, 4vw, 58px);
+
   margin-block: 16px 10px;
   max-width: 80%;
+
+  color: var(--cream);
 }
 
 html[lang] .ac .ac-cover p {
   font-size: clamp(16px, 1.3vw, 19px);
   line-height: 1.8;
+
   max-width: min(55%, 52ch);
+
+  color: var(--cream);
 }
 
 .ac .ac-cover button {
   position: absolute;
+
   inset-inline-end: 3%;
   bottom: 32px;
 
@@ -141,14 +158,22 @@ html[lang] .ac .ac-cover p {
   width: 46px;
   height: 46px;
 
-  border: 1px solid #fff9;
+  border: 1px solid rgba(255, 253, 248, 0.6);
   border-radius: 50%;
 
-  background: rgba(0, 29, 53, 0.20);
+  background: rgba(37, 17, 5, 0.2);
+  color: var(--cream);
+
+  transition:
+    background .28s ease,
+    color .28s ease,
+    border-color .28s ease;
 }
 
 .ac .ac-cover button:hover {
-  background: var(--pine);
+  background: var(--cream);
+  color: var(--pine);
+  border-color: var(--cream);
 }
 
 /* =============================================
@@ -157,8 +182,10 @@ html[lang] .ac .ac-cover p {
 
 .ac-body {
   display: grid;
+
   grid-template-columns: 56fr 37fr;
   gap: 7%;
+
   margin-top: clamp(36px, 4vw, 58px);
 }
 
@@ -189,6 +216,7 @@ html[lang] .ac .ac-cover p {
 .ac-options {
   display: flex;
   flex-wrap: wrap;
+
   gap: 10px;
 }
 
@@ -198,8 +226,10 @@ html[lang] .ac .ac-cover p {
 
 .ac-options input {
   position: absolute;
+
   width: 1px;
   height: 1px;
+
   opacity: 0;
 }
 
@@ -207,13 +237,21 @@ html[lang] .ac .ac-cover p {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
   min-height: 46px;
   padding: 7px clamp(16px, 2vw, 32px);
 
-  border: 1px solid #A6B8C6;
+  border: 1px solid var(--field);
   border-radius: 50px;
+
+  color: var(--pine);
+
+  transition:
+    background .28s ease,
+    color .28s ease,
+    border-color .28s ease;
 }
 
 .ac-options svg {
@@ -223,7 +261,8 @@ html[lang] .ac .ac-cover p {
 
 .ac-options input:checked + span,
 .ac .ac-send {
-  color: var(--paper);
+  color: var(--cream);
+
   background: var(--pine);
   border-color: var(--pine);
 }
@@ -247,7 +286,9 @@ html[lang] .ac .ac-cover p {
 
 .ac-fields {
   display: grid;
+
   grid-template-columns: repeat(2, minmax(0, 1fr));
+
   gap: 22px 6%;
   margin: 24px 0 34px;
 }
@@ -256,8 +297,12 @@ html[lang] .ac .ac-cover p {
   position: relative;
   display: block;
 
-  border-bottom: 1px solid var(--field-edge, #8299AA);
+  border-bottom: 1px solid var(--field);
   color: var(--muted);
+
+  transition:
+    border-color .25s ease,
+    box-shadow .25s ease;
 }
 
 .ac-field:focus-within {
@@ -283,6 +328,7 @@ html[lang] .ac .ac-cover p {
 
 .ac-field span {
   position: absolute;
+
   inset-inline-start: 0;
   top: 22px;
 
@@ -290,7 +336,8 @@ html[lang] .ac .ac-cover p {
 
   transition:
     top 0.18s,
-    font-size 0.18s;
+    font-size 0.18s,
+    color 0.18s;
 }
 
 .ac-field :is(input,textarea):is(
@@ -301,12 +348,17 @@ html[lang] .ac .ac-cover p {
   font-size: 13px;
 }
 
+.ac-field:focus-within span {
+  color: var(--pine);
+}
+
 /* =============================================
    BUDGET SELECT
 ============================================= */
 
 .ac .ac-budget select {
   appearance: none;
+
   padding-inline-end: 28px;
   text-overflow: ellipsis;
 }
@@ -315,10 +367,18 @@ html[lang] .ac .ac-cover p {
   color: var(--muted);
 }
 
+.ac .ac-budget select option {
+  background: var(--cream);
+  color: var(--pine);
+}
+
 .ac-budget svg {
   position: absolute;
+
   inset-inline-end: 3px;
   bottom: 15px;
+
+  color: var(--pine);
   pointer-events: none;
 }
 
@@ -343,16 +403,25 @@ html[lang] .ac .ac-cover p {
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 36px;
 
   min-height: 52px;
   padding: 11px 29px;
 
+  border: 1px solid var(--pine);
   border-radius: 48px;
+
+  transition:
+    background .28s ease,
+    color .28s ease,
+    border-color .28s ease;
 }
 
 .ac .ac-send:hover {
-  background: var(--primary-deep, #001D35);
+  background: var(--gold);
+  color: var(--pine);
+  border-color: var(--gold);
 }
 
 .ac .ac-send:focus-visible {
@@ -369,6 +438,7 @@ html[lang] .ac .ac-cover p {
 
 .ac .ac-form output:not(:empty) {
   display: block;
+
   padding: 12px 0;
   margin-top: 12px;
 }
@@ -379,7 +449,9 @@ html[lang] .ac .ac-cover p {
 
 .ac aside {
   border-inline-start: 1px solid var(--edge);
+
   padding-inline-start: 17%;
+
   overflow-wrap: anywhere;
 }
 
@@ -411,13 +483,18 @@ html[lang] .ac aside h2 {
 
 .ac aside bdi {
   justify-self: start;
+
   font-size: clamp(17px, 1.6vw, 23px);
+  color: var(--pine);
 }
 
 .ac aside svg {
   position: absolute;
+
   inset-inline-end: 0;
   top: 50%;
+
+  color: var(--pine);
 }
 
 .ac aside a:hover bdi {
@@ -431,8 +508,10 @@ html[lang] .ac aside h2 {
 
 .ac-mark::before {
   content: "";
+
   width: 54px;
   height: 1px;
+
   background: var(--gold);
 }
 
@@ -471,6 +550,7 @@ html[lang] .ac aside h2 {
   .ac aside {
     border: 0;
     border-top: 1px solid var(--edge);
+
     padding: 30px 0 0;
   }
 
@@ -501,20 +581,25 @@ html[lang] .ac aside h2 {
 
   .ac-cover {
     padding: 28px 22px 68px;
+
     min-height: 0;
     border-radius: 19px;
+
     isolation: isolate;
   }
 
   .ac-cover::before {
     content: "";
+
     position: absolute;
     inset: 0;
 
-    background: rgba(0, 29, 53, 0.37);
+    background: rgba(37, 17, 5, 0.37);
 
     z-index: -1;
     border-radius: inherit;
+
+    pointer-events: none;
   }
 
   html[lang] .ac .ac-cover :is(h1,p) {
@@ -529,6 +614,7 @@ html[lang] .ac aside h2 {
   .ac .ac-cover button {
     bottom: 14px;
     inset-inline-end: 18px;
+
     width: 44px;
     height: 44px;
   }
@@ -541,11 +627,13 @@ html[lang] .ac aside h2 {
   .ac-options span {
     padding: 6px;
     gap: 5px;
+
     font-size: 15px;
   }
 
   .ac-fields {
     grid-template-columns: 1fr;
+
     gap: 10px;
     margin: 16px 0 24px;
   }
@@ -561,13 +649,16 @@ html[lang] .ac aside h2 {
 }
 
 /* =============================================
-   ACCESSIBILITY
+   ACCESSIBILITY — REDUCED MOTION
 ============================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-  .ac-field span {
-    transition: none;
+  .ac *,
+  .ac *::before,
+  .ac *::after {
+    animation: none !important;
+    transition: none !important;
   }
 
 }

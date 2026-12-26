@@ -909,3 +909,9 @@ html[lang="fa"] #header #links {
   }
 
 }
+.brand-logo {
+  display: block;
+  width: 120px;
+  height: 80px;
+  object-fit: contain;
+}

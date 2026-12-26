@@ -1,10 +1,10 @@
 /* =============================================
    ASMA — GALLERY
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 .ag {
-  --pine: var(--primary, #012A4A);
+  --pine: var(--primary, #251105);
   --paper: var(--bg, #F6F3EB);
   --edge: clamp(10px, 1.3vw, 22px);
   --space: clamp(6px, .72vw, 12px);
@@ -143,7 +143,7 @@
 }
 
 .ag-filters button:hover {
-  background: rgba(1, 42, 74, 0.063);
+  background: rgba(37, 17, 5, 0.063);
 }
 
 .ag-filters button[aria-pressed="true"] {
@@ -169,7 +169,7 @@
 
   overflow: hidden;
   border-radius: var(--edge);
-  background: #DEDBD1;
+  background: var(--warm, #EEE4D3);
   isolation: isolate;
 }
 
@@ -288,13 +288,13 @@
 .ag-tile .ag-open span {
   inset-inline-start: 12px;
   bottom: 12px;
-  background: rgba(1, 42, 74, 0.74);
+  background: rgba(37, 17, 5, 0.74);
 }
 
 .ag-tile [data-do="like"] {
   top: 8px;
   inset-inline-end: 8px;
-  background: rgba(0, 29, 53, 0.30);
+  background: rgba(37, 17, 5, 0.30);
 }
 
 .ag-tile [data-do="like"]:hover,
@@ -369,8 +369,8 @@ html:has(.ag-dialog[open]) {
   height: 100dvh;
   max-height: none;
 
-  background: #071C2C;
-  color: #FFFDF8;
+  background: var(--primary, #251105);
+  color: var(--surface, #FFFDF8);
 
   overflow: hidden;
 }
@@ -382,7 +382,7 @@ html:has(.ag-dialog[open]) {
 }
 
 .ag-dialog::backdrop {
-  background: #071C2C;
+  background: var(--primary, #251105);
 }
 
 /* =============================================
@@ -457,7 +457,7 @@ html:has(.ag-dialog[open]) {
   top: 50%;
   transform: translateY(-50%);
 
-  background: rgba(0, 29, 53, 0.70);
+  background: rgba(37, 17, 5, 0.70);
   border: 1px solid #fff7;
 }
 
@@ -560,7 +560,7 @@ html:has(.ag-dialog[open]) {
     inset-inline-end: 3px;
 
     background: radial-gradient(
-      rgba(0, 29, 53, 0.33),
+      rgba(37, 17, 5, 0.33),
       transparent 70%
     );
   }

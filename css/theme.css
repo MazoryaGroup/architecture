@@ -1,133 +1,68 @@
-/* =============================================
-   ASMA — DEEP NAVY & IVORY
-   GLOBAL THEME
-============================================= */
-
+/* ASMA — DEEP BROWN & IVORY | GLOBAL THEME */
 html:root {
-
-  /* Primary Colors */
-
-  --primary: #012A4A;
-  --primary-deep: #001D35;
-  --primary-light: #315D79;
-
-  /* Background Colors */
-
+  --primary: #251105;
+  --primary-deep: #251105;
+  --primary-light: #251105;
   --bg: #F6F3EB;
   --surface: #FFFDF8;
-
-  /* Typography Colors */
-
-  --ink: #142633;
-  --subtle: #526B7C;
-
-  /* Accent Colors */
-
+  --ink: #251105;
+  --subtle: #8C7048;
   --accent: #C4A67C;
-
-  /* Borders */
-
-  --line: #D8DFE4;
-  --field-edge: #8299AA;
-
-  /* Secondary Backgrounds */
-
-  --wash: #E5EDF3;
+  --line: #DDD3C3;
+  --field-edge: #B49A75;
+  --wash: #F0E9DD;
   --warm: #EEE4D3;
-
-  /* Gradients */
-
-  --shade: linear-gradient(
-    125deg,
-    var(--primary-light) 0%,
-    var(--primary) 60%,
-    var(--primary-deep) 100%
-  );
-
-  /* Border Radius */
-
+  --shade: #251105;
   --photo-radius: clamp(16px, 2vw, 24px);
   --card-radius: 20px;
   --input-radius: 12px;
   --pill: 999px;
 }
 
-/* =============================================
-   LEGACY COLOR VARIABLES
-============================================= */
-
+/* LEGACY COLOR VARIABLES */
 html:root,
 html:root body {
-
   --olive: var(--primary);
   --white: var(--surface);
   --sand: var(--accent);
-
   --colors-ivory: var(--bg);
-
   --colors-white: var(--surface);
   --colors-linen-white: var(--surface);
-
   --colors-forest-slate: var(--primary);
   --colors-deep-teal-green: var(--primary);
   --colors-deep-slate-green: var(--primary);
   --colors-midnight-green: var(--primary);
-
   --colors-dark-olive-green: var(--ink);
   --colors-dark-slate-green: var(--ink);
   --colors-smoky-black: var(--ink);
-
   --colors-peach-beige: var(--accent);
-
   --colors-pale-stone: var(--line);
   --colors-cloud-gray: var(--line);
   --colors-soft-ash: var(--line);
-
   --colors-light-gray: var(--bg);
   --colors-dark-gray: var(--subtle);
-
   --colors-soft-ice-white: var(--wash);
-
   --colors-brown: var(--primary-deep);
   --colors-fiery-orange: var(--primary);
 }
 
-/* =============================================
-   GLOBAL BACKGROUND
-============================================= */
-
+/* GLOBAL BACKGROUND */
 html:root body {
   background-color: var(--bg);
   color: var(--ink);
 }
-
-/* =============================================
-   TEXT SELECTION
-============================================= */
 
 ::selection {
   color: var(--ink);
   background: var(--accent);
 }
 
-/* =============================================
-   BUTTONS
-============================================= */
-
-body main :is(
-  .button-v1,
-  .action,
-  .sd-cta,
-  .auth-submit,
-  .d-btn
-) {
+/* BUTTONS */
+body main :is(.button-v1, .action, .sd-cta, .auth-submit, .d-btn) {
   border-radius: var(--pill);
 }
 
-/* =============================================
-   IMAGES & MEDIA
-============================================= */
-
+/* IMAGES & MEDIA */
 body main :is(
   .gallery-card,
   .sd-photo,
@@ -139,115 +74,69 @@ body main :is(
 ) {
   border-radius: var(--photo-radius);
 }
-
 body main .hero-v1-main-image-wrapper {
   overflow: hidden;
 }
 
-/* =============================================
-   GRADIENT SECTIONS
-============================================= */
-
-body main :is(
-  .service-v1:not(.about-two-service),
-  .service-v6,
-  .d-balance
-),
-body .asma-footer {
-  background-image: var(--shade);
+/* SOLID COLOR SECTIONS */
+body main :is(.service-v1:not(.about-two-service), .service-v6, .d-balance) {
+  background-color: var(--primary);
+  background-image: none;
 }
 
-/* =============================================
-   AUTHENTICATION
-============================================= */
-
+/* AUTHENTICATION */
 body main .auth-page {
   background-color: var(--bg);
 }
-
 body main .auth-control {
   border-radius: var(--input-radius);
 }
 
-/* =============================================
-   DASHBOARD
-============================================= */
-
-body main .dash :is(
-  .d-box,
-  .d-card,
-  .d-modal,
-  .d-project,
-  .d-studio,
-  .d-option,
-  .d-advisor,
-  .d-balance
-) {
+/* DASHBOARD */
+body main .dash :is(.d-box, .d-card, .d-modal, .d-project, .d-studio, .d-option, .d-advisor, .d-balance) {
   border-radius: var(--card-radius);
 }
-
-body main .d-balance :is(
-  progress,
-  a
-) {
+body main .d-balance :is(progress, a) {
   accent-color: var(--accent);
 }
 
-/* =============================================
-   DASHBOARD FORM ELEMENTS
-============================================= */
-
-body main .dash :is(
-  input:not(
-    [type="checkbox"],
-    [type="radio"],
-    [type="range"]
-  ),
-  textarea,
-  select
-) {
+/* DASHBOARD FORM ELEMENTS */
+body main .dash :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
   border-radius: var(--input-radius);
 }
 
-/* =============================================
-   AI STUDIO
-============================================= */
-
+/* AI STUDIO */
 body main .d-studio .d-btn:hover {
   background: var(--accent);
   color: var(--ink);
 }
 
-/* =============================================
-   FOOTER
-============================================= */
-
+/* FOOTER */
+body .asma-footer {
+  --af-green: #251105;
+  --af-cream: #F6F3EB;
+  --af-muted: #D8C6A8;
+  --af-border: rgba(246, 243, 235, 0.15);
+  background: #251105;
+  background-image: none;
+  color: var(--af-cream);
+}
 body .asma-footer .af-cta {
   border-radius: var(--pill);
 }
-
 body .asma-footer .af-cta:hover {
   background: var(--accent);
   color: var(--ink);
 }
 
-/* =============================================
-   ACCESSIBILITY
-============================================= */
-
+/* ACCESSIBILITY */
 body main .auth-page :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
-
-body main .auth-page
-.auth-photo
-.auth-logo:focus-visible {
+body main .auth-page .auth-photo .auth-logo:focus-visible {
   outline-color: var(--surface);
 }
-
-body main .dash
-.d-balance
-:focus-visible {
+body main .dash .d-balance :focus-visible {
   outline-color: var(--surface);
 }

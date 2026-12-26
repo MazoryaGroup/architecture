@@ -1,13 +1,13 @@
-/* ASMA journal — Deep Navy & Ivory */
+/* ASMA journal — Deep Brown & Ivory */
 
 .ar {
-  --ar-green: var(--primary, #012A4A);
-  --ar-ink: var(--ink, #142633);
-  --ar-muted: var(--subtle, #526B7C);
-  --ar-line: var(--line, #D8DFE4);
+  --ar-green: var(--primary, #251105);
+  --ar-ink: var(--ink, #251105);
+  --ar-muted: var(--subtle, #8C7048);
+  --ar-line: var(--line, #DDD3C3);
   --ar-gold: var(--accent, #C4A67C);
-  --ar-light: var(--primary-light, #315D79);
-  --ar-deep: var(--primary-deep, #001D35);
+  --ar-light: var(--primary-light, #251105);
+  --ar-deep: var(--primary-deep, #251105);
 
   --ar-header: 80px;
   --ar-space: clamp(36px, 4.7vw, 80px);
@@ -238,7 +238,7 @@ html[lang="en"] .ar .ar-head h1 {
 }
 
 .ar .ar-toc [data-go]:hover {
-  background: rgba(1, 42, 74, 0.03);
+  background: rgba(37, 17, 5, 0.03);
 }
 
 .ar .ar-toc [aria-current] {
@@ -359,29 +359,16 @@ html[lang="en"] .ar-copy p {
 }
 
 /* =============================================
-   ARTICLE NOTE — NAVY GRADIENT
+   ARTICLE NOTE — DEEP BROWN
 ============================================= */
 
 .ar .ar-note {
-  background: linear-gradient(
-    115deg,
-    var(--ar-light) 0%,
-    var(--ar-green) 55%,
-    var(--ar-deep) 100%
-  );
+  background: var(--ar-green);
+  background-image: none;
 
   padding: clamp(23px, 2.5vw, 42px);
   border-radius: var(--card-radius, 20px);
   color: var(--surface, #FFFDF8);
-}
-
-.ar[dir="ltr"] .ar-note {
-  background: linear-gradient(
-    245deg,
-    var(--ar-light) 0%,
-    var(--ar-green) 55%,
-    var(--ar-deep) 100%
-  );
 }
 
 html[lang] .ar .ar-note h2 {
@@ -564,7 +551,7 @@ html[lang] .ar .ar-note p {
     padding: 12px 17px;
 
     border-radius: 14px;
-    border: 1px solid #C5D0D9;
+    border: 1px solid #B49A75;
 
     min-height: 53px;
     font-weight: 600;

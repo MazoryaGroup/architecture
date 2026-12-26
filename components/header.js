@@ -52,20 +52,12 @@ export function setHeaderAuth(authenticated) {
 
 const icons = {
   logo: `
-    <svg
-      viewBox="0 0 36 40"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 38V17a16 16 0 0 1 32 0v21"/>
-      <path d="M7 38V18a11 11 0 0 1 22 0v20"/>
-      <path d="M12 38V19a6 6 0 0 1 12 0v19"/>
-    </svg>
-  `,
+   
+  
+  <img src="/asset/img/logo.png" alt="ASMA" class="brand-logo" />
+
+`,
+
 
   globe: `
     <svg
@@ -199,7 +191,7 @@ export function header(route = "home", fa = false) {
 
       ${icons.logo}
 
-      <span>ASMA</span>
+      
 
     </a>
 

@@ -1,7 +1,7 @@
 @import "./theme.css";
 
 /* =============================================
-   ASMA — DEEP NAVY & IVORY
+   ASMA — DEEP BROWN & IVORY
    GLOBAL SETTINGS
 ============================================= */
 
@@ -41,7 +41,7 @@ main,
 
 .footer .nav-logo,
 .footer-bottom {
-  color: var(--surface);
+  color: var(--surface, #FFFDF8);
 }
 
 /* =============================================
@@ -56,21 +56,23 @@ main,
 
   gap: 16px;
 
-  background: var(--primary);
+  background: var(--primary, #251105);
+  color: var(--surface, #FFFDF8);
 
-  border-radius: var(--pill);
-
-  color: var(--surface);
+  border-radius: var(--pill, 999px);
 
   padding: 12px 19px;
 
   font-size: 15px;
 
-  transition: background 0.25s;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .action:hover {
-  background: var(--primary-deep);
+  background: var(--accent, #C4A67C);
+  color: var(--primary, #251105);
 }
 
 /* =============================================
@@ -79,9 +81,7 @@ main,
 
 #content {
   outline: none;
-
   overflow: clip;
-
   display: flow-root;
 }
 
@@ -147,7 +147,7 @@ main,
 .button-v1:hover {
   translate: 0 -2px;
 
-  box-shadow: 0 6px 12px rgba(1, 42, 74, 0.13);
+  box-shadow: 0 6px 12px rgba(37, 17, 5, 0.13);
 }
 
 /* =============================================
@@ -219,18 +219,28 @@ main,
 }
 
 .ui-slider-nav button {
-  background: var(--line);
+  background: var(--line, #DDD3C3);
 
-  border: 1px solid var(--surface);
+  border: 1px solid var(--surface, #FFFDF8);
 
   width: 14px;
   height: 14px;
 
   border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.ui-slider-nav button:hover {
+  background: var(--accent, #C4A67C);
 }
 
 .ui-slider-nav .ui-current {
-  background: var(--primary);
+  background: var(--primary, #251105);
 }
 
 /* =============================================
@@ -242,7 +252,7 @@ main,
 
   border: 0;
 
-  background: var(--primary-deep);
+  background: var(--primary-deep, #251105);
 
   width: fit-content;
 
@@ -253,7 +263,7 @@ main,
 }
 
 #viewer::backdrop {
-  background: rgba(0, 15, 28, 0.80);
+  background: rgba(37, 17, 5, 0.80);
 }
 
 #viewer img {
@@ -275,10 +285,11 @@ main,
   align-items: center;
   justify-content: center;
 
-  color: var(--surface);
+  color: var(--surface, #FFFDF8);
 
-  background: rgba(0, 29, 53, 0.60);
+  background: rgba(37, 17, 5, 0.60);
 
+  border: 1px solid rgba(255, 253, 248, 0.35);
   border-radius: 50%;
 
   width: 44px;
@@ -289,6 +300,24 @@ main,
   top: 50%;
 
   transform: translateY(-50%);
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+#viewer button:hover {
+  background: var(--accent, #C4A67C);
+  color: var(--primary, #251105);
+  border-color: var(--accent, #C4A67C);
+}
+
+#viewer button:focus-visible {
+  outline: 2px solid var(--surface, #FFFDF8);
+  outline-offset: 3px;
 }
 
 #viewer .dismiss {
@@ -318,9 +347,9 @@ main,
 
   padding: 12px;
 
-  background: var(--bg);
+  background: var(--bg, #F6F3EB);
 
-  color: var(--ink);
+  color: var(--ink, #251105);
 
   text-align: start;
 }
@@ -360,7 +389,7 @@ html[dir="rtl"] :is(
 .card-cover {
   transform: scaleY(0);
 
-  background: var(--accent);
+  background: var(--accent, #C4A67C);
 }
 
 /* =============================================
@@ -371,6 +400,7 @@ html[dir="rtl"] :is(
   padding: 130px 7vw 70px;
 
   text-align: center;
+  color: var(--primary, #251105);
 }
 
 [data-page="404"] .utility-page-content {
@@ -402,10 +432,12 @@ html[dir="rtl"] :is(
   direction: inherit;
 
   text-align: start;
+
+  color: var(--ink, #251105);
 }
 
 .studio > p:first-child {
-  color: var(--primary);
+  color: var(--primary, #251105);
 
   font-size: 16px;
 }
@@ -457,8 +489,9 @@ html[dir="rtl"] :is(
   margin-bottom: 12px;
 }
 
-.choices button:hover img {
-  outline: 3px solid var(--primary);
+.choices button:hover img,
+.choices button:focus-visible img {
+  outline: 3px solid var(--primary, #251105);
 
   outline-offset: 3px;
 }
@@ -516,7 +549,6 @@ html[dir="rtl"] :is(
   *::before,
   *::after {
     transition: none !important;
-
     animation: none !important;
   }
 

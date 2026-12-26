@@ -1,17 +1,17 @@
 /* =============================================
    ASMA — JOURNAL
-   DEEP NAVY & IVORY
+   DEEP BROWN & IVORY
 ============================================= */
 
 .aj {
-  --pine: var(--primary, #012A4A);
-  --pine-light: var(--primary-light, #315D79);
-  --pine-deep: var(--primary-deep, #001D35);
+  --pine: var(--primary, #251105);
+  --pine-light: var(--primary-light, #251105);
+  --pine-deep: var(--primary-deep, #251105);
 
   --paper: var(--bg, #F6F3EB);
-  --rule: var(--line, #D8DFE4);
-  --quiet: var(--subtle, #526B7C);
-  --gold: #876532;
+  --rule: var(--line, #DDD3C3);
+  --quiet: var(--subtle, #8C7048);
+  --gold: var(--subtle, #8C7048);
 
   display: block;
   width: min(86%, 1240px);
@@ -135,7 +135,7 @@ html[lang] .aj p {
 ============================================= */
 
 .aj form[role] {
-  border-bottom: 1px solid var(--field-edge, #8299AA);
+  border-bottom: 1px solid var(--field-edge, #B49A75);
   width: min(34%, 285px);
 }
 
@@ -171,7 +171,7 @@ html[lang] .aj p {
 .aj .aj-photo {
   border-radius: var(--photo-radius, 20px);
   overflow: hidden;
-  background: var(--wash, #E5EDF3);
+  background: var(--wash, #F0E9DD);
   aspect-ratio: 1.47;
 }
 
@@ -299,33 +299,18 @@ html[lang="en"] .aj .aj-lead h2 {
 }
 
 /* =============================================
-   NEWSLETTER — NAVY GRADIENT
+   NEWSLETTER — SOLID DEEP BROWN
 ============================================= */
 
 .aj .aj-letter {
-  background: linear-gradient(
-    115deg,
-    var(--pine-light) 0%,
-    var(--pine) 57%,
-    var(--pine-deep) 100%
-  );
+  background: var(--pine);
+  background-image: none;
 
   color: var(--paper);
   border-radius: 22px;
   padding: 38px 4%;
   margin-block: 52px 30px;
   gap: 30px;
-}
-
-/* ENGLISH GRADIENT DIRECTION */
-
-.aj[dir="ltr"] .aj-letter {
-  background: linear-gradient(
-    245deg,
-    var(--pine-light) 0%,
-    var(--pine) 57%,
-    var(--pine-deep) 100%
-  );
 }
 
 html[lang] .aj .aj-letter h2 {

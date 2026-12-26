@@ -1,10 +1,18 @@
+/* =============================================
+   ASMA — ABOUT US
+   DEEP BROWN & IVORY
+============================================= */
+
 .ab {
   --space: clamp(42px, 6vw, 96px);
   --gap: clamp(6px, 1vw, 16px);
   --round: clamp(10px, 1.3vw, 20px);
+
   padding-block: clamp(116px, 11vw, 170px) var(--space);
-  background: var(--bg);
-  color: var(--primary);
+
+  background: var(--bg, #F6F3EB);
+  color: var(--primary, #251105);
+
   text-align: center;
 }
 
@@ -36,7 +44,7 @@
 
 .ab p {
   font: 400 clamp(15px, 1.2vw, 19px)/1.95 var(--body);
-  color: var(--ink);
+  color: var(--ink, #251105);
 }
 
 .ab-tag {
@@ -52,22 +60,30 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   min-height: 44px;
   padding: 10px 24px;
-  background: var(--primary);
-  color: var(--surface);
+
+  background: var(--primary, #251105);
+  color: var(--surface, #FFFDF8);
+
   border-radius: 12px;
   text-decoration: none;
+
   font: 500 15px/1.5 var(--body);
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .ab a:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent, #C4A67C);
   outline-offset: 4px;
 }
 
 .ab .ab-btn:hover {
-  background: var(--primary-deep);
+  background: var(--primary-deep, #251105);
 }
 
 /* =============================================
@@ -87,19 +103,25 @@
 .ab-strip {
   display: grid;
   direction: ltr;
+
   grid-template-columns: 13fr 16fr 39fr 16fr 13fr;
   grid-template-rows: repeat(2, minmax(0, 1fr));
+
   gap: var(--gap);
+
   height: clamp(280px, 40vw, 630px);
   margin: clamp(30px, 4vw, 65px) 1vw 0;
 }
 
 .ab :is(.ab-strip,.ab-scenes,.ab-grid,.ab-photos) img {
   display: block;
+
   width: 100%;
   height: 100%;
+
   min-width: 0;
   min-height: 0;
+
   border-radius: var(--round);
   object-fit: cover;
 }
@@ -131,8 +153,10 @@
 .ab-story {
   display: grid;
   grid-template-columns: 1fr auto;
+
   align-items: center;
   gap: 20px 6%;
+
   padding-block: var(--space);
   text-align: start;
 }
@@ -152,26 +176,27 @@
 }
 
 /* =============================================
-   DESIGN TO BUILD — DEEP NAVY GRADIENT
+   DESIGN TO BUILD — SOLID DEEP BROWN
 ============================================= */
 
 .ab-build {
   position: relative;
   isolation: isolate;
+
   display: grid;
   place-items: center;
+
   min-height: clamp(410px, 43vw, 660px);
   padding-block: 36px;
 
-  background: linear-gradient(
-    125deg,
-    #668BA5 0%,
-    var(--primary-light, #315D79) 34%,
-    var(--primary, #012A4A) 62%,
-    var(--primary-deep, #001D35) 100%
-  );
+  background: var(--primary, #251105);
+  background-image: none;
 
-  color: var(--surface);
+  color: var(--surface, #FFFDF8);
+}
+
+.ab-build :is(h1,h2,h3,p) {
+  color: var(--surface, #FFFDF8);
 }
 
 .ab-scenes {
@@ -231,13 +256,16 @@
 
 .ab-copy .ab-btn {
   margin-top: 22px;
-  background: var(--surface);
-  color: var(--primary);
+
+  background: var(--surface, #FFFDF8);
+  color: var(--primary, #251105);
+
   border-radius: 99px;
 }
 
 .ab-copy .ab-btn:hover {
-  background: var(--warm);
+  background: var(--warm, #EEE4D3);
+  color: var(--primary, #251105);
 }
 
 /* =============================================
@@ -251,8 +279,10 @@
 .ab-grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr;
+
   align-items: end;
   gap: 4%;
+
   margin-top: 34px;
 }
 
@@ -275,14 +305,17 @@
 
 .ab-grid .ab-btn {
   margin-block: 20px;
+
   background: transparent;
-  color: var(--primary);
-  border: 1px solid;
+  color: var(--primary, #251105);
+
+  border: 1px solid var(--primary, #251105);
   border-radius: 99px;
 }
 
 .ab-grid .ab-btn:hover {
-  background: var(--wash);
+  background: var(--wash, #F0E9DD);
+  color: var(--primary, #251105);
 }
 
 .ab-years {

@@ -5,12 +5,12 @@
 .ah-home {
   --ah-ivory: #f6f3eb;
   --ah-white: #fffdf8;
-  --ah-green: var(--primary, #012A4A);
-  --ah-green-soft: #244761;
-  --ah-muted: var(--subtle, #526B7C);
-  --ah-accent: #50718A;
+  --ah-green: var(--primary, #251105);
+  --ah-green-soft: var(--primary-light, #251105);
+  --ah-muted: var(--subtle, #8C7048);
+  --ah-accent: var(--accent, #C4A67C);
 
-  --ah-border: rgba(1, 42, 74, 0.13);
+  --ah-border: rgba(37, 17, 5, 0);
 
   --ah-radius: 24px;
   --ah-small-radius: 18px;
@@ -182,7 +182,7 @@
 }
 
 .ah-home .ah-button:hover {
-  background: var(--primary-deep, #001D35);
+  background: var(--primary-deep, #251105);
 
   transform: translateY(-2px);
 }
@@ -196,7 +196,7 @@
 
   background: transparent;
 
-  border-color: rgba(1, 42, 74, 0.65);
+  border-color: rgba(37, 17, 5, 0.65);
 }
 
 .ah-home .ah-button-outline:hover {
@@ -431,7 +431,7 @@
 
   padding: 10px 24px;
 
-  border-color: rgba(1, 42, 74, 0.3);
+  border-color: rgba(37, 17, 5, 0.3);
 }
 
 /* =============================================
@@ -613,11 +613,7 @@ html[lang="fa"] .ah-home .ah-about-title {
   border: 1px solid var(--ah-border);
   border-radius: 22px;
 
-  background: linear-gradient(
-    135deg,
-    #fffdf8 0%,
-    #f4f3eb 100%
-  );
+  background: var(--ah-white);
 
   overflow: hidden;
 
@@ -630,10 +626,10 @@ html[lang="fa"] .ah-home .ah-about-title {
 .ah-benefit-card:hover {
   transform: translateY(-5px);
 
-  border-color: rgba(1, 42, 74, 0.25);
+  border-color: rgba(37, 17, 5, 0);
 
   box-shadow:
-    0 15px 40px rgba(1, 42, 74, 0.07);
+    0 15px 40px rgba(37, 17, 5, 0);
 }
 
 .ah-benefit-icon {
@@ -645,7 +641,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   border-radius: 15px;
 
-  background: rgba(1, 42, 74, 0.065);
+  background: rgba(37, 17, 5, 0.065);
   color: var(--ah-green);
 
   transition:
@@ -751,18 +747,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   color: var(--ah-ivory);
 
-  background:
-    radial-gradient(
-      ellipse at 8% 0%,
-      rgba(102, 139, 165, 0.58),
-      transparent 72%
-    ),
-    linear-gradient(
-      115deg,
-      var(--primary-light, #315D79) 0%,
-      var(--primary, #012A4A) 65%,
-      var(--primary-deep, #001D35) 100%
-    );
+  background: var(--ah-green);
 }
 
 .ah-expertise-panel .ah-label {
@@ -833,11 +818,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 }
 
 .ah-home .ah-service-row.active {
-  background: linear-gradient(
-    125deg,
-    rgba(255,255,255,0.17),
-    rgba(255,255,255,0.04)
-  );
+  background: rgba(255,255,255,0.12);
 
   border: 1px solid rgba(255,255,255,0.23);
   border-radius: 14px;
@@ -969,7 +950,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   background: linear-gradient(
     transparent,
-    rgba(0,29,53,0.78)
+    rgba(37,17,5,0.78)
   );
 
   font-size: 12px;
@@ -1035,7 +1016,7 @@ html[lang="fa"] .ah-home .ah-about-title {
 
   border-radius: 26px;
 
-  background: var(--primary-deep, #001D35);
+  background: var(--primary-deep, #251105);
   overflow: hidden;
 }
 
@@ -1075,7 +1056,7 @@ html[lang="fa"] .ah-home .ah-about-title {
   background: linear-gradient(
     180deg,
     transparent 40%,
-    rgba(0,20,37,0.78)
+    rgba(37,17,5,0.78)
   );
 
   pointer-events: none;
