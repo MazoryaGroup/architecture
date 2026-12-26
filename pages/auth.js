@@ -16,6 +16,8 @@ const words = {
     invalid: "Enter a valid email address.",
     short: "Use at least 8 characters.",
     mismatch: "Passwords do not match.",
+    submitting: "Please wait…",
+    requestFailed: "Something went wrong. Please try again.",
   },
   fa: {
     name: "نام و نام خانوادگی",
@@ -32,6 +34,8 @@ const words = {
     invalid: "یک آدرس ایمیل معتبر وارد کنید.",
     short: "رمز عبور باید حداقل ۸ کاراکتر باشد.",
     mismatch: "رمز عبور و تکرار آن یکسان نیستند.",
+    submitting: "لطفاً کمی صبر کنید…",
+    requestFailed: "خطایی رخ داد. دوباره تلاش کنید.",
   },
 };
 const icon = (path, size = 20) =>
@@ -91,7 +95,7 @@ export function authPage({ lang, copy, mode, fields }) {
           ${fields.map((key) => field(key, mode, w)).join("")}
           ${copy.forgot ? `<a class="auth-forgot" href="#/forgot-password">${copy.forgot}</a>` : ""}
           <button type="submit" class="auth-submit" disabled>${copy.submit}${arrow}</button>
-          <p class="auth-status" role="status">${w.warning}</p>
+          <p class="auth-status" role="status">${mode === "login" ? "" : w.warning}</p>
         </form>
         <p class="auth-switch">${copy.prompt} <a href="${mode === "login" ? "#/register" : "#/login"}">${copy.link}</a></p>
       </div>
@@ -99,12 +103,19 @@ export function authPage({ lang, copy, mode, fields }) {
   </section>`;
 }
 
-export function bindAuth(root, lang, result) {
-  const form = root.querySelector(".auth-form"),
-    w = words[lang];
+// Backward-compatible: existing preview-only forms can keep passing result.
+// The optional fourth argument is the real asynchronous submit handler.
+export function bindAuth(root, lang, result, onSubmit) {
+  const form = root.querySelector(".auth-form");
+  if (!form) return;
+  const w = words[lang];
   const status = form.querySelector(".auth-status");
   const inputs = [...form.querySelectorAll("input")];
+  const submit = form.querySelector('[type="submit"]');
   const register = !!form.elements.namedItem("confirm");
+  const isConnectedForm = typeof onSubmit === "function";
+  let pending = false;
+
   function validate(input) {
     const value = input.value;
     let message = "";
@@ -120,8 +131,10 @@ export function bindAuth(root, lang, result) {
       message = w.mismatch;
     input.setAttribute("aria-invalid", String(!!message));
     const error = form.querySelector("#error-" + input.name);
-    error.textContent = message;
-    error.hidden = !message;
+    if (error) {
+      error.textContent = message;
+      error.hidden = !message;
+    }
     return !message;
   }
   form.addEventListener("click", (event) => {
@@ -137,7 +150,10 @@ export function bindAuth(root, lang, result) {
     );
   });
   form.addEventListener("input", (event) => {
-    status.textContent = w.warning;
+    if (!pending) {
+      status.textContent = isConnectedForm ? "" : w.warning;
+      status.style.color = "";
+    }
     if (event.target.getAttribute("aria-invalid") === "true")
       validate(event.target);
     if (
@@ -147,15 +163,39 @@ export function bindAuth(root, lang, result) {
     )
       validate(form.elements.namedItem("confirm"));
   });
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (pending) return;
+
     const invalid = inputs.filter((input) => !validate(input));
     if (invalid.length) {
       invalid[0].focus();
       return;
     }
-    // Local form demo. Never persist credentials or create a session.
-    status.textContent = result;
+
+    if (!isConnectedForm) {
+      // Keep other, not-yet-connected preview forms working as before.
+      status.textContent = result;
+      return;
+    }
+
+    pending = true;
+    submit.disabled = true;
+    form.setAttribute("aria-busy", "true");
+    status.style.color = "";
+    status.textContent = w.submitting;
+
+    try {
+      await onSubmit(form, status);
+    } catch {
+      status.textContent = w.requestFailed;
+      status.style.color = "#b42318";
+    } finally {
+      pending = false;
+      submit.disabled = false;
+      form.removeAttribute("aria-busy");
+    }
   });
-  form.querySelector('[type="submit"]').disabled = false;
+
+  submit.disabled = false;
 }

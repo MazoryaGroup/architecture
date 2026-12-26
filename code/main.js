@@ -1,5 +1,10 @@
 import { translator } from "./language.js";
 
+import {
+  getCurrentClient,
+  clearAccessToken,
+} from "./api.js";
+
 // =============================================
 // GLOBAL STYLES
 // =============================================
@@ -98,6 +103,15 @@ const authPages = new Set([
 const panelPattern =
   /^dashboard(?:\/([a-z0-9-]+))?$/;
 
+function isDashboardPath(path) {
+  return path === "dashboard" || path.startsWith("dashboard/");
+}
+
+function redirectToLogin(path) {
+  show("", "login", "login", true);
+  location.replace("#/login?redirect=" + encodeURIComponent(path));
+}
+
 // =============================================
 // DOM ELEMENTS
 // =============================================
@@ -121,6 +135,8 @@ let fa = root.lang === "fa";
 let request;
 
 let dispose;
+
+let lastAuthenticated = isAuthenticated();
 
 // =============================================
 // GLOBAL LANGUAGE MANAGEMENT
@@ -363,28 +379,11 @@ async function render() {
   // PROTECTED DASHBOARD ROUTES
   // ===========================================
 
-  if (
-    (
-      path === "dashboard" ||
-      path.startsWith("dashboard/")
-    ) &&
-    !isAuthenticated()
-  ) {
+  const protectedRoute = isDashboardPath(path);
 
-    show(
-      "",
-      "login",
-      "login",
-      true,
-    );
-
-    location.replace(
-      "#/login?redirect=" +
-      encodeURIComponent(path),
-    );
-
+  if (protectedRoute && !isAuthenticated()) {
+    redirectToLogin(path);
     return;
-
   }
 
   // ===========================================
@@ -403,7 +402,7 @@ async function render() {
     location.replace(
       "#/" +
       (
-        panelPattern.test(target)
+        typeof target === "string" && panelPattern.test(target)
           ? target
           : "dashboard"
       ),
@@ -460,6 +459,27 @@ async function render() {
   // ===========================================
 
   try {
+
+    // Validate the real session on protected navigation. The API core handles
+    // an expired token with one refresh and one retry.
+    if (protectedRoute) {
+      try {
+        await getCurrentClient(signal);
+      } catch (error) {
+        if (signal.aborted) return;
+
+        if (error?.status === 401 || error?.status === 403) {
+          clearAccessToken();
+          if (!signal.aborted) redirectToLogin(path);
+          return;
+        }
+
+        // Do not display dashboard content on connection/server errors.
+        throw error;
+      }
+
+      if (signal.aborted) return;
+    }
 
     // =========================================
     // CHECK PAGE
@@ -708,7 +728,7 @@ document.addEventListener(
     // =========================================
 
     if (
-      target.closest("#header #language")
+      target.closest("#header #language, main .auth-page #language")
     ) {
 
       fa = !fa;
@@ -834,10 +854,27 @@ window.addEventListener(
 // AUTHENTICATION EVENTS
 // =============================================
 
-window.addEventListener(
-  "asma:auth-changed",
-  render,
-);
+window.addEventListener("duna:auth-changed", () => {
+  const authenticated = isAuthenticated();
+
+  // Token refresh does not change sign-in state. Keep the current page intact.
+  if (authenticated === lastAuthenticated) return;
+  lastAuthenticated = authenticated;
+
+  const path = currentPath();
+
+  if (isDashboardPath(path) || path === "login") {
+    render();
+    return;
+  }
+
+  // Update only the header on public pages; preserve form/page state.
+  if (!topBar.hidden) {
+    const { nav } = resolve(path);
+    topBar.innerHTML = header(nav ?? path, fa);
+    syncScroll();
+  }
+});
 
 // =============================================
 // INITIALIZE APPLICATION

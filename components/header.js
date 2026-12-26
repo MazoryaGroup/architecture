@@ -1,4 +1,5 @@
 import { translator } from "../code/language.js";
+import { isAuthenticated, logoutClient } from "../code/api.js";
 import "../css/header.css";
 
 // =============================================
@@ -16,34 +17,27 @@ const links = [
 ];
 
 // =============================================
-// AUTHENTICATION — DEVELOPMENT
+// AUTHENTICATION — REAL JWT SESSION
 // =============================================
 
-const AUTH_KEY = "asma-demo-authenticated";
+export { isAuthenticated };
 
-export function isAuthenticated() {
-  return (
-    import.meta.env.DEV &&
-    sessionStorage.getItem(AUTH_KEY) === "1"
-  );
+// Ignore and remove the old preview-only sign-in flag; never trust it.
+try {
+  sessionStorage.removeItem("asma-demo-authenticated");
+} catch {
+  // The real token is only held in memory.
 }
 
+// Keep compatibility with pages that still import setHeaderAuth.
+// A true value cannot establish an authenticated session.
+// A false value immediately clears local authentication and attempts logout.
 export function setHeaderAuth(authenticated) {
-  const active = import.meta.env.DEV && authenticated;
+  if (authenticated) return isAuthenticated();
 
-  if (active) {
-    sessionStorage.setItem(AUTH_KEY, "1");
-  } else {
-    sessionStorage.removeItem(AUTH_KEY);
-  }
-
-  window.dispatchEvent(
-    new CustomEvent("asma:auth-changed", {
-      detail: {
-        authenticated: Boolean(active),
-      },
-    })
-  );
+  return logoutClient().catch(() => {
+    console.warn("The local session was cleared; server logout could not be confirmed.");
+  });
 }
 
 // =============================================
@@ -57,7 +51,6 @@ const icons = {
   <img src="/asset/img/logo.png" alt="ASMA" class="brand-logo" />
 
 `,
-
 
   globe: `
     <svg
@@ -191,7 +184,6 @@ export function header(route = "home", fa = false) {
 
       ${icons.logo}
 
-      
 
     </a>
 
