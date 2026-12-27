@@ -40,8 +40,7 @@ export function safeDashboardTarget(target) {
       .exec(target);
 
   const linked =
-    /^(dashboard\/(?:consultation|questionnaire|files|studio|results|tour))\?project_id=([1-9]\d*)$/
-      .exec(target);
+  /^(dashboard\/(?:consultation|questionnaire|files|studio|results|tour|comparison))\?project_id=([1-9]\d*)$/.exec(target);
 
   const tour =
     /^dashboard\/tour\?project_id=([1-9]\d*)&job_id=([1-9]\d*)$/

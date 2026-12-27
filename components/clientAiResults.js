@@ -5,6 +5,9 @@ import {
   getClientProject,
 } from "../code/clientProjectsApi.js";
 import { aiTourHref } from "./clientAiTour.js";
+import {
+  aiComparisonHref,
+} from "./clientAiComparison.js";
 
 import {
   listAiJobs,
@@ -259,6 +262,16 @@ export function mountClientAiResults(
   >
     ${t("Explore 360°", "مشاهده تور ۳۶۰ درجه")}
   </a>
+` : ""}
+${selectedResult.type === "image" ? `
+
+  <a class="d-btn"
+     href="${aiComparisonHref(project.id)}">
+
+    ${t("Compare designs", "مقایسه طرح‌ها")}
+
+  </a>
+
 ` : ""}
         </div>
 

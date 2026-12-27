@@ -20,6 +20,9 @@ import { mountClientQuestionnaire } from "../components/clientQuestionnaire.js";
 import { mountClientProjectFiles } from "../components/clientProjectFiles.js";
 import { filesHref } from "../code/projectFilesApi.js";
 import { saveAccountLocale,validatePasswordChange,changeClientPassword,completePasswordChange } from "../code/accountApi.js";
+import {
+  mountClientAiComparison,
+} from "../components/clientAiComparison.js";
 import "../css/dashboard.css";
 import {
   mountClientAiTour,
@@ -228,6 +231,7 @@ const liveTabs = new Set([
   "questionnaire",
   "files",
   "settings",
+  "comparison",
   "results",
   "tour",
   "change-password",
@@ -884,6 +888,9 @@ const liveTabs = new Set([
       if (tab === "project-details") return projectDetailsContent();
       if (tab === "consultation") return consultationFormContent();
       if (tab === "my-consultations") return consultationsContent();
+      if (tab === "comparison") {
+  return `<div data-client-ai-comparison></div>`;
+}
       if (tab === "questionnaire") return '<div data-client-questionnaire></div>';
       if (tab === "files") return '<div data-client-project-files></div>';
       if (tab === "settings") return settingsContent();
@@ -974,7 +981,8 @@ const liveTabs = new Set([
   },true);
 
   let stop = () => {};
- function draw() {
+function draw() {
+
   const pos = root.querySelector(".ax-rail")?.scrollTop;
 
   if (root.classList.contains("ax-open")) {
@@ -1031,7 +1039,9 @@ const liveTabs = new Set([
   const rail = root.querySelector(".ax-rail");
 
   if (pos != null) {
+
     rail.scrollTop = pos;
+
   } else {
 
     const active = rail.querySelector(
@@ -1048,106 +1058,114 @@ const liveTabs = new Set([
 
   stop = () => {};
 
-  /* =============================================
-     VIRTUAL TOUR
-  ============================================= */
+  // جلوگیری از اجرای کامپوننت‌ها هنگام بارگذاری یا خطا
 
- if (
-  !loading &&
-  !liveError &&
-  tab === "tour"
-) {
-  const host = root.querySelector(
-    "[data-client-ai-tour]"
-  );
-
-  if (host) {
-    stop = mountClientAiTour(host, {
-      lang,
-      signal,
-      mountPanorama: panorama,
-    });
-  }
-}
+  if (loading || liveError) return;
 
   /* =============================================
-     QUESTIONNAIRE
+     DASHBOARD COMPONENTS
   ============================================= */
 
-  if (
-    !loading &&
-    !liveError &&
-    tab === "questionnaire"
-  ) {
-    const host = root.querySelector(
-      "[data-client-questionnaire]"
-    );
+  switch (tab) {
 
-    if (host) {
-      stop = mountClientQuestionnaire(host, {
-        lang,
-        signal,
-      });
+    case "comparison": {
+
+      const host = root.querySelector(
+        "[data-client-ai-comparison]"
+      );
+
+      if (host) {
+        stop = mountClientAiComparison(host, {
+          lang,
+          signal,
+        });
+      }
+
+      break;
     }
-  }
 
-  /* =============================================
-     PROJECT FILES
-  ============================================= */
+    case "tour": {
 
-  if (
-    !loading &&
-    !liveError &&
-    tab === "files"
-  ) {
-    const host = root.querySelector(
-      "[data-client-project-files]"
-    );
+      const host = root.querySelector(
+        "[data-client-ai-tour]"
+      );
 
-    if (host) {
-      stop = mountClientProjectFiles(host, {
-        lang,
-        signal,
-      });
+      if (host) {
+        stop = mountClientAiTour(host, {
+          lang,
+          signal,
+          mountPanorama: panorama,
+        });
+      }
+
+      break;
     }
-  }
-  if (
-  !loading &&
-  !liveError &&
-  tab === "results"
-) {
-  const host = root.querySelector(
-    "[data-client-ai-results]"
-  );
 
-  if (host) {
-    stop = mountClientAiResults(host, {
-      lang,
-      signal,
-    });
-  }
-}
+    case "questionnaire": {
 
-  /* =============================================
-     AI DESIGN STUDIO
-  ============================================= */
+      const host = root.querySelector(
+        "[data-client-questionnaire]"
+      );
 
-  if (
-    !loading &&
-    !liveError &&
-    tab === "studio"
-  ) {
-    const host = root.querySelector(
-      "[data-client-ai]"
-    );
+      if (host) {
+        stop = mountClientQuestionnaire(host, {
+          lang,
+          signal,
+        });
+      }
 
-    if (host) {
-      stop = mountClientAiStudio(host, {
-        lang,
-        signal,
-        owner: account?.id ?? account?.email,
-      });
+      break;
     }
+
+    case "files": {
+
+      const host = root.querySelector(
+        "[data-client-project-files]"
+      );
+
+      if (host) {
+        stop = mountClientProjectFiles(host, {
+          lang,
+          signal,
+        });
+      }
+
+      break;
+    }
+
+    case "results": {
+
+      const host = root.querySelector(
+        "[data-client-ai-results]"
+      );
+
+      if (host) {
+        stop = mountClientAiResults(host, {
+          lang,
+          signal,
+        });
+      }
+
+      break;
+    }
+
+    case "studio": {
+
+      const host = root.querySelector(
+        "[data-client-ai]"
+      );
+
+      if (host) {
+        stop = mountClientAiStudio(host, {
+          lang,
+          signal,
+          owner: account?.id ?? account?.email,
+        });
+      }
+
+      break;
+    }
+
   }
 }
   function modal(html) {
