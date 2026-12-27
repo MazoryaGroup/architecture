@@ -1135,19 +1135,22 @@ function draw() {
 
     case "results": {
 
-      const host = root.querySelector(
-        "[data-client-ai-results]"
-      );
+  const host = root.querySelector(
+    "[data-client-ai-results]"
+  );
 
-      if (host) {
-        stop = mountClientAiResults(host, {
-          lang,
-          signal,
-        });
-      }
+  if (host) {
 
-      break;
-    }
+    stop = mountClientAiResults(host, {
+      lang,
+      signal,
+      owner: account?.id ?? account?.email,
+    });
+
+  }
+
+  break;
+}
 
     case "studio": {
 

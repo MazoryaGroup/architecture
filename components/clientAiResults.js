@@ -8,6 +8,9 @@ import { aiTourHref } from "./clientAiTour.js";
 import {
   aiComparisonHref,
 } from "./clientAiComparison.js";
+import {
+  mountClientAiImageToPano,
+} from "./clientAiImageToPano.js";
 
 import {
   listAiJobs,
@@ -39,6 +42,7 @@ export function mountClientAiResults(
   {
     lang = "en",
     signal: parentSignal,
+    owner,
   } = {}
 ) {
   const fa = lang === "fa";
@@ -69,14 +73,14 @@ export function mountClientAiResults(
   const query = new URLSearchParams(
     location.hash.split("?")[1] || ""
   );
-
+  let stopImageToPano = () => {};
   let project = null;
   let projects = null;
   let jobs = [];
   let selectedJob = null;
   let selectedResult = null;
   let imageUrl = null;
-
+  
   let projectPage = 1;
   let jobPage = 1;
   let lastJobPage = 1;
@@ -256,13 +260,13 @@ export function mountClientAiResults(
           </a>
 
           ${selectedResult.type === "panorama" ? `
-  <a
-    class="d-btn"
-    href="${aiTourHref(project.id, selectedJob.id)}"
-  >
-    ${t("Explore 360°", "مشاهده تور ۳۶۰ درجه")}
-  </a>
-` : ""}
+         <a
+          class="d-btn"
+          href="${aiTourHref(project.id, selectedJob.id)}"
+            >
+              ${t("Explore 360°", "مشاهده تور ۳۶۰ درجه")}
+            </a>
+              ` : ""}
 ${selectedResult.type === "image" ? `
 
   <a class="d-btn"
@@ -275,13 +279,25 @@ ${selectedResult.type === "image" ? `
 ` : ""}
         </div>
 
+${selectedResult.type === "image" &&
+  selectedJob.parent_job_id &&
+  project.status !== "cancelled"
+    ? `<div data-image-to-pano></div>`
+    : ""
+}
       </section>
     `;
   }
 
   function render() {
-    if (!active()) return;
 
+   if (!active()) return;
+
+   stopImageToPano();
+
+   stopImageToPano = () => {};
+
+ 
     const notice = message
       ? `<p role="status">${escape(message)}</p>`
       : "";
@@ -456,6 +472,25 @@ ${selectedResult.type === "image" ? `
       ${previewHTML()}
 
     `;
+    const panoramaHost = host.querySelector(
+  "[data-image-to-pano]"
+);
+
+if (panoramaHost) {
+
+  stopImageToPano = mountClientAiImageToPano(
+    panoramaHost,
+    {
+      lang,
+      signal,
+      owner,
+      project,
+      job: selectedJob,
+      result: selectedResult,
+    }
+  );
+
+}
   }
 
   async function loadJobs() {
@@ -665,10 +700,14 @@ ${selectedResult.type === "image" ? `
   void init();
 
   return () => {
-    controller.abort();
 
-    clearPreview();
+  stopImageToPano();
 
-    parentSignal?.removeEventListener("abort", abort);
-  };
+  controller.abort();
+
+  clearPreview();
+
+  parentSignal?.removeEventListener("abort", abort);
+
+};
 }
