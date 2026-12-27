@@ -1,6 +1,6 @@
-import { section, dictionary } from "../code/language.js";
+import { dictionary } from "../code/language.js";
 import "../css/blogDetails.css";
-const mock = section("blogDetails");
+import { getPublicBlog, getPublicBlogPage, publicBlogHref, publicImageUrl } from "../code/publicApi.js";
 
 const esc = (value) =>
   String(value ?? "")
@@ -9,40 +9,6 @@ const esc = (value) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
-const validSlug = (value) =>
-  typeof value === "string" && /^[\p{L}\p{M}\p{N}_\u200c-]+$/u.test(value);
-
-async function loadArticle(raw, lang, signal) {
-  let slug;
-  try {
-    slug = decodeURIComponent(raw);
-  } catch {
-    slug = "";
-  }
-  const endpoint = import.meta.env.VITE_BLOG_DETAILS_API_URL;
-  if (!validSlug(slug) || (!endpoint && !Object.hasOwn(mock[lang], slug))) {
-    throw Object.assign(new Error("Article not found"), { status: 404 });
-  }
-  if (!endpoint) return mock[lang][slug];
-  const url = new URL(endpoint, location.origin);
-  url.pathname =
-    url.pathname.replace(/\/+$/, "") + "/" + encodeURIComponent(slug);
-  url.searchParams.set("lang", lang);
-  const response = await fetch(url, {
-    signal,
-    headers: { Accept: "application/json" },
-  });
-  if (!response.ok)
-    throw Object.assign(new Error("Article HTTP " + response.status), {
-      status: response.status,
-    });
-  const body = await response.json();
-  const data = body?.data ?? body;
-  if (data?.slug !== slug || !data.title || !Array.isArray(data.sections))
-    throw new Error("Invalid article");
-  return data;
-}
-
 const labels = {
   fa: {
     journal: "مجله آسما", interior: "طراحی داخلی", materials: "متریال", architecture: "معماری",
@@ -60,44 +26,67 @@ const labels = {
   }
 };
 
-// Keep the local articles consistent with the journal archive.
-const samples = new Map([
-  ["how-modern-interior-design-balance-aesthetics", ["dining", "interior", "wide-0", "wide-2"]],
-  ["trending-and-innovation-in-interior-design", ["wide-2", "materials", "frame-3", "dining"]],
-  ["transforming-spaces-into-experiences", ["detail-4", "architecture", "gallery-1", "wide-0"]],
-  ["turning-spaces-into-inspiring-lifestyle-experiences", ["wide-0", "interior", "detail-2", "wide-3"]],
-  ["delivering-spaces-that-inspire-comfort-style-and-functionality", ["detail-2", "interior", "wide-0", "dining"]],
-  ["redefining-interiors-through-thoughtful-inspiring-design", ["wide-3", "materials", "wide-2", "frame-3"]],
-  ["designing-interiors-that-reflect-comfort-and-elegance", ["frame-3", "interior", "detail-2", "wide-0"]],
-  ["building-immersive-spaces-that-inspire-connection", ["gallery-1", "architecture", "wide-3", "detail-4"]]
-]);
 const array = v => Array.isArray(v) ? v : [];
 const text = v => typeof v === "string" ? v.trim() : "";
 const icon = path => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
 const arrow = icon("M4 20 20 4M5 4h15v15");
 const chevron = icon("M5 9l7 7 7-7");
-function safeURL(value) {
-  if (!text(value)) return "";
-  try {
-    const url = new URL(value,location.origin);
-    return ["https:","http:"].includes(url.protocol) ? url.href : "";
-  } catch { return ""; }
+function photo(item, alt, hero = false) {
+  const src = publicImageUrl(item?.src ?? item);
+  if (!src) return "";
+  return `<img alt="${esc(item?.alt || alt)}" src="${esc(src)}" decoding="async" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 }
 
-function photo(item, alt, sample, hero = false) {
-  const original = safeURL(item?.src ?? item);
-  const src = sample ? "/images/asma-article/" + sample + ".webp" : original;
-  if (!src) return "";
-  const sources = !sample && text(item?.srcset).split(",").map(entry => {
-    const [url,width,extra] = entry.trim().split(/\s+/);
-    const safe = safeURL(url);
-    return safe && !extra && /^\d+w$/.test(width) ? safe+" "+width : "";
-  }).filter(Boolean).join(", ");
-  return `<img alt="${esc(sample ? alt : item?.alt ?? alt)}" src="${esc(src)}"
-    ${sample && original ? `data-fallback="${esc(original)}"` : ""}
-    ${sources ? `sizes="${esc(item.sizes || "100vw")}" srcset="${esc(sources)}"` : ""}
-    decoding="async" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+// Laravel/Filament content may contain HTML. Rebuild it from an inert parsed
+// document, allowing only article formatting and validated HTTP(S) URLs.
+// Do not copy any attributes, event handlers, SVG, forms or executable markup.
+const tags=new Set(["p","h2","h3","h4","h5","h6","strong","b","em","i","u","s","del","ul","ol","li","blockquote","pre","code","br","hr","figure","figcaption","table","thead","tbody","tr","th","td","a","img"]);
+const discard=new Set(["script","style","iframe","object","embed","svg","math","form","input","button","template","link","meta","base","noscript","textarea","select","video","audio"]);
+function safeLink(value){
+  if(!value||/[\\\x00-\x20\x7f]/.test(value)||value.startsWith("//"))return "";
+  try{
+    const url=new URL(value,location.origin);
+    return ["http:","https:"].includes(url.protocol)&&!url.username&&!url.password?url.href:"";
+  }catch{return "";}
+}
+function safeNode(node){
+  if(node.nodeType===3)return esc(node.textContent);
+  if(node.nodeType!==1)return "";
+  const tag=node.localName.toLowerCase();
+  if(discard.has(tag))return "";
+  const html=[...node.childNodes].map(safeNode).join("");
+  if(!tags.has(tag))return html;
+  if(tag==="img")return photo({src:node.getAttribute("src"),alt:node.getAttribute("alt")},"");
+  if(tag==="br"||tag==="hr")return "<"+tag+">";
+  if(tag==="a"){
+    const link=safeLink(node.getAttribute("href"));
+    return link?`<a href="${esc(link)}" rel="noopener noreferrer">${html}</a>`:html;
+  }
+  return "<"+tag+">"+html+"</"+tag+">";
+}
+export function articleParts(value){
+  if(!text(value))return [];
+  if(!/<[a-z][^>]*>/i.test(value)){
+    return [{title:"",paragraphs:value.split(/\n+/).map(text).filter(Boolean),html:""}];
+  }
+  const doc=document.createElement("template");
+  doc.innerHTML=value;
+  const result=[];
+  let current={title:"",paragraphs:[],html:""};
+  function flush(){if(current.title||current.html.trim())result.push(current);current={title:"",paragraphs:[],html:""};}
+  function visit(node){
+    if(node.nodeType===1&&["div","section","article","main"].includes(node.localName)){
+      for(const child of node.childNodes)visit(child);return;
+    }
+    if(node.nodeType===1&&/^h[1-6]$/.test(node.localName)){
+      flush();current.title=text(node.textContent);return;
+    }
+    current.html+=safeNode(node);
+  }
+  for(const node of doc.content.childNodes)visit(node);
+  flush();
+  return result;
 }
 function share(w,title) {
   const url = encodeURIComponent(location.href);
@@ -114,35 +103,46 @@ function share(w,title) {
 
 export default async function BlogDetails({slug,lang="en",signal}={}) {
   lang = lang==="fa" ? "fa" : "en";
-  const d = await loadArticle(slug,lang,signal);
+  const d = await getPublicBlog(slug,lang,signal);
+  // Only fetch related articles when the detail endpoint omitted that field.
+  // A category is required; do not label arbitrary posts as related.
+  if(d.related===null&&d.category?.key){
+    try{
+      const page=await getPublicBlogPage(lang,{category:d.category.key,perPage:4,signal});
+      d.related=page.posts.filter(p=>p.slug!==d.slug&&p.category?.key===d.category.key).slice(0,3);
+    }catch(error){if(signal?.aborted)throw error;}
+  }
+  signal?.throwIfAborted();
   const w = {...labels[lang], ...dictionary(lang).ui?.article};
-  const sampleFor = key => import.meta.env.VITE_BLOG_DETAILS_API_URL ? null : samples.get(key);
-  const sample = sampleFor(d.slug);
-  const category = text(d.category?.name) || text(d.category) || text(d.category?.slug) || sample?.[1];
-  const topic = ["materials","interior","architecture"].includes(category) ? w[category] : category;
-  const author = text(d.author?.name) || text(d.author);
-  const parts = array(d.sections).filter(Boolean).map(s => ({
-    title:text(s.title), paragraphs:array(s.paragraphs).map(text).filter(Boolean)
-  })).filter(s => s.title || s.paragraphs.length);
+  const topic=d.category?.title||"";
+  const author=text(d.author);
+  const structured=array(d.sections).filter(Boolean).flatMap(s=>{
+    const title=text(s.title),paragraphs=array(s.paragraphs).map(text).filter(Boolean);
+    if(paragraphs.length)return [{title,paragraphs,html:""}];
+    const content=articleParts(s.content);
+    if(content.length&&title&&!content[0].title)content[0].title=title;
+    return content.length?content:title?[{title,paragraphs:[],html:""}]:[];
+  });
+  const parts=structured.length?structured:articleParts(d.content);
   const points = array(d.summary?.points).map(text).filter(Boolean);
   const note = text(d.summary?.description) || text(d.summary);
   const summary = note || points.length || text(d.summary?.title);
   const headings = parts.map(s=>s.title);
   if (summary) headings.push(text(d.summary?.title)||w.summary);
-  const wordCount = [...headings,...parts.flatMap(s=>s.paragraphs),note,...points]
+  const wordCount = [...headings,...parts.flatMap(s=>[...s.paragraphs,s.html.replace(/<[^>]*>/g," ")]),note,...points]
     .join(" ").trim().split(/\s+/).filter(Boolean).length;
   const duration = Number(d.reading_time ?? d.readingTime);
-  const minutes = Number.isFinite(duration)&&duration>0 ? Math.ceil(duration) : Math.max(1,Math.ceil(wordCount/200));
-  const read = new Intl.NumberFormat(lang).format(minutes)+" "+(minutes===1?w.minute:w.minutes);
+  const minutes = Number.isFinite(duration)&&duration>0 ? Math.ceil(duration) : wordCount?Math.max(1,Math.ceil(wordCount/200)):0;
+  const read = minutes?new Intl.NumberFormat(lang).format(minutes)+" "+(minutes===1?w.minute:w.minutes):"";
   const meta = [author,text(d.date),read].filter(Boolean)
     .map((v,i)=>`<bdi${i===0 && author && d.role ? ` title="${esc(d.role)}"` : ""}>${esc(v)}</bdi>`).join("");
-  const cover = photo(d.cover ?? d.image,d.title,sample?.[0],true);
-  const images = array(d.images).map((v,i)=>photo(v,"",sample?.[i+2])).filter(Boolean);
+  const cover = photo(d.cover ?? d.image,d.title,true);
+  const images = array(d.images).map(v=>photo(v,"")).filter(Boolean);
   const pictures = images.length ? `<div class="ar-photos">${images.join("")}</div>` : "";
   const body = parts.map((p,i)=>`
     <section data-section="${i}" tabindex="-1">
       ${p.title ? `<h2>${esc(p.title)}</h2>` : ""}
-      ${p.paragraphs.map(v=>`<p>${esc(v)}</p>`).join("")}
+      ${p.paragraphs.map(v=>`<p>${esc(v)}</p>`).join("")}${p.html}
     </section>${i===0 ? pictures : ""}`).join("");
   const takeaway = summary ? `<section class="ar-note" data-section="${parts.length}" tabindex="-1">
     <h2>${esc(headings.at(-1))}</h2>${note ? `<p>${esc(note)}</p>` : ""}
@@ -150,9 +150,9 @@ export default async function BlogDetails({slug,lang="en",signal}={}) {
       <ul>${points.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></details>` : ""}
     </section>` : "";
   const entries = headings.map((v,i)=>v ? `<button type="button" data-go="${i}">${esc(v)}</button>`:"").join("");
-  const cards = array(d.related).filter(p=>validSlug(p?.slug) && p.slug!==d.slug && text(p.title))
-    .map(p=>`<a href="#/blog-post/${encodeURIComponent(p.slug)}">
-      ${photo(p.image ?? p.cover,"",sampleFor(p.slug)?.[0])}
+  const cards = array(d.related).filter(p=>p?.slug && p.slug!==d.slug && text(p.title))
+    .map(p=>`<a href="${esc(publicBlogHref(p.slug))}">
+      ${photo(p.image ?? p.cover,p.title)}
       <strong>${esc(p.title)} ${arrow}</strong></a>`).join("");
   return `<asma-article class="ar" lang="${lang}" dir="${lang==="fa"?"rtl":"ltr"}"
     data-success="${esc(w.copied)}" data-manual="${esc(w.manual)}" data-offline="${esc(w.offline)}">
@@ -227,16 +227,9 @@ class ArticleView extends HTMLElement {
     resize();
     window.addEventListener("scroll",schedule,{passive:true,signal});
     window.addEventListener("resize",schedule,{signal});
-    const fallback=img=>{
-      if(img.dataset.fallback){
-        const src=img.dataset.fallback;
-        delete img.dataset.fallback;
-        img.removeAttribute("srcset");
-        img.src=src;
-      }
-    };
-    this.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)fallback(e.target)}, {capture:true,signal});
-    this.querySelectorAll("img[data-fallback]").forEach(img=>{if(img.complete&&!img.naturalWidth)fallback(img)});
+    const hideBroken=img=>{img.hidden=true;};
+    this.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)hideBroken(e.target)}, {capture:true,signal});
+    this.querySelectorAll("img").forEach(img=>{if(img.complete&&!img.naturalWidth)hideBroken(img)});
     this.addEventListener("click",e=>{
       const button=e.target.closest("button");
       if(!button)return;

@@ -1,5 +1,5 @@
 import { dictionary } from "../code/language.js";
-import { loadHome } from "../code/api.js";
+import { loadHome } from "../code/publicApi.js";
 import "../css/home.css";
 
 // =============================================
@@ -456,8 +456,17 @@ function mergeServices(services = [], solutions = []) {
 // OUR EXPERTISE
 // =============================================
 
-function expertise(t, entries, lang) {
-  if (!entries.length) return "";
+function expertise(t, entries, lang, failed = false) {
+  if (!entries.length) {
+    const message = failed
+      ? (lang === "fa" ? "دریافت خدمات موقتاً ممکن نیست." : "Services are temporarily unavailable.")
+      : (lang === "fa" ? "هنوز خدمتی منتشر نشده است." : "No services have been published yet.");
+    return `<section class="ah-section ah-expertise"><div class="ah-expertise-panel">
+      ${label(t.expertiseLabel)}<h2>${escape(t.expertiseTitle)}</h2>
+      <p role="status">${escape(message)}</p>
+      <div class="ah-expertise-bottom">${button(t.viewServices, "#/service", "ah-button-light")}</div>
+    </div></section>`;
+  }
 
   const rows = entries
     .map(
@@ -705,8 +714,12 @@ function immersive(t, data) {
 // JOURNAL
 // =============================================
 
-function journal(copy, t, entries) {
-  if (!entries.length) return "";
+function journal(copy, t, entries, lang, failed = false) {
+  const empty = !entries.length
+    ? (failed
+      ? (lang === "fa" ? "دریافت مقالات موقتاً ممکن نیست." : "Articles are temporarily unavailable.")
+      : (lang === "fa" ? "هنوز مقاله‌ای منتشر نشده است." : "No articles have been published yet."))
+    : "";
 
   const cards = entries
     .slice(0, 3)
@@ -718,24 +731,14 @@ function journal(copy, t, entries) {
       return `
         <article class="ah-journal-card">
 
-          <a
-            href="${url}"
-            class="ah-journal-image"
-          >
-
-            ${picture(
-              entry.image,
-              "",
-              entry.title
-            )}
-
-          </a>
+          ${entry.image?.src ? `
+          <a href="${escape(url)}" class="ah-journal-image">
+            ${picture(entry.image, "", entry.title)}
+          </a>` : ""}
 
           <div class="ah-journal-content">
 
-            <span class="ah-journal-date">
-              ${escape(entry.date)}
-            </span>
+            ${entry.date ? `<span class="ah-journal-date">${escape(entry.date)}</span>` : ""}
 
             <h3>
 
@@ -789,9 +792,7 @@ function journal(copy, t, entries) {
 
       </div>
 
-      <div class="ah-journal-grid">
-        ${cards}
-      </div>
+      ${empty ? `<p role="status">${escape(empty)}</p>` : `<div class="ah-journal-grid">${cards}</div>`}
 
     </section>
   `;
@@ -847,7 +848,8 @@ export default async function Home({
       ${expertise(
         t,
         services,
-        lang
+        lang,
+        data.errors?.services
       )}
 
       ${immersive(t, data)}
@@ -855,7 +857,9 @@ export default async function Home({
       ${journal(
         copy,
         t,
-        data.posts || []
+        data.posts || [],
+        lang,
+        data.errors?.posts
       )}
 
     </div>

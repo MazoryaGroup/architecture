@@ -1,5 +1,7 @@
 import { section } from "../code/language.js";
 import { loginClient } from "../code/api.js";
+import { consumePasswordChangeNotice } from "../code/accountApi.js";
+import { safeDashboardTarget } from "../code/clientProjectsApi.js";
 import { authPage, bindAuth } from "../components/auth.js";
 
 import "../css/login.css";
@@ -17,6 +19,13 @@ export default function Login({ lang = "en" } = {}) {
 
 export function mount(root, lang) {
   const fa = lang === "fa";
+  if (consumePasswordChangeNotice()) {
+    const status = root.querySelector(".auth-status");
+    if (status) {
+      status.textContent = fa ? "رمز عبور با موفقیت تغییر کرد. با رمز جدید وارد شوید." : "Password changed successfully. Sign in with your new password.";
+      status.style.color = "#173f35";
+    }
+  }
 
   bindAuth(root, lang, copy[lang].result, async (form, status) => {
     const email = form.elements
@@ -55,9 +64,7 @@ export function mount(root, lang) {
       const target = new URLSearchParams(
         window.location.hash.split("?")[1] || "",
       ).get("redirect");
-      const valid = typeof target === "string" &&
-        /^dashboard(?:\/[a-z0-9-]+)?$/.test(target);
-      window.location.replace("#/" + (valid ? target : "dashboard"));
+      window.location.replace("#/" + safeDashboardTarget(target));
     }
   });
 }

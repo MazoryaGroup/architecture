@@ -1,0 +1,26 @@
+/* The original footer.css remains in charge of the grid and visual identity. */
+.asma-footer .af-contact {
+  display: grid;
+  gap: .4rem;
+  margin-top: .8rem;
+  font-size: .875em;
+  line-height: 1.6;
+  color: inherit;
+}
+.asma-footer .af-contact[hidden],
+.asma-footer .af-social[hidden] {
+  display: none;
+}
+.asma-footer .af-contact a,
+.asma-footer .af-contact address {
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.asma-footer .af-contact a:hover {
+  text-decoration: underline;
+}
+.asma-footer .af-brand-description {
+  white-space: pre-line;
+}

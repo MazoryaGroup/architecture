@@ -1,4 +1,5 @@
 import { translator } from "./language.js";
+import { projectIdFromHash, safeDashboardTarget } from "./clientProjectsApi.js";
 
 import {
   getCurrentClient,
@@ -108,8 +109,13 @@ function isDashboardPath(path) {
 }
 
 function redirectToLogin(path) {
+  // Preserve only a validated identity on known client routes.
+  const key = ["dashboard/project-details", "dashboard/my-consultations"].includes(path)
+    ? "id" : ["dashboard/consultation","dashboard/questionnaire","dashboard/files"].includes(path) ? "project_id" : null;
+  const id = key ? projectIdFromHash(location.hash, key) : null;
+  const target = safeDashboardTarget(path + (id ? "?" + key + "=" + id : ""));
   show("", "login", "login", true);
-  location.replace("#/login?redirect=" + encodeURIComponent(path));
+  location.replace("#/login?redirect=" + encodeURIComponent(target));
 }
 
 // =============================================
@@ -216,13 +222,13 @@ function resolve(path) {
   const details = [
 
     [
-      /^service\/([a-z0-9-]+)$/,
+      /^service\/([^/]+)$/,
       "ServiceDetails",
       "service",
     ],
 
     [
-      /^project\/([a-z0-9_-]+)$/i,
+      /^project\/([^/]+)$/,
       "ProjectDetails",
       "project",
     ],
@@ -380,6 +386,7 @@ async function render() {
   // ===========================================
 
   const protectedRoute = isDashboardPath(path);
+  let clientSession = null;
 
   if (protectedRoute && !isAuthenticated()) {
     redirectToLogin(path);
@@ -401,11 +408,7 @@ async function render() {
 
     location.replace(
       "#/" +
-      (
-        typeof target === "string" && panelPattern.test(target)
-          ? target
-          : "dashboard"
-      ),
+      safeDashboardTarget(target),
     );
 
     return;
@@ -464,7 +467,7 @@ async function render() {
     // an expired token with one refresh and one retry.
     if (protectedRoute) {
       try {
-        await getCurrentClient(signal);
+        clientSession = await getCurrentClient(signal);
       } catch (error) {
         if (signal.aborted) return;
 
@@ -567,7 +570,7 @@ async function render() {
     // =========================================
 
     dispose = standalone
-      ? page.mount?.(main, lang)
+      ? page.mount?.(main, lang, { signal, clientSession })
       : interactions(main, fa);
 
   } catch (error) {

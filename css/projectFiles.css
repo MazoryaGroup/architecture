@@ -1,0 +1,19 @@
+/* DUNA — private project files; scoped to the existing dashboard */
+.dpf { display:grid; gap:16px; min-width:0; }
+.dpf .dpf-head { flex-wrap:wrap; align-items:center; gap:12px; }
+.dpf h2,.dpf h3,.dpf p { margin-block:0 8px; }
+.dpf .dpf-upload { display:grid; gap:14px; border-block:1px solid var(--line,#ded9d0); margin-block:18px 26px; padding-block:20px; }
+.dpf .dpf-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.dpf label { display:grid; gap:6px; min-width:0; font-size:.88rem; }
+.dpf select,.dpf textarea,.dpf input[type=file] { max-width:100%; min-width:0; width:100%; border:1px solid var(--line,#ded9d0); border-radius:8px; background:var(--surface,#fffdf8); color:inherit; font:inherit; padding:10px 12px; }
+.dpf textarea { resize:vertical; }
+.dpf .dpf-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.dpf .dpf-actions label { display:flex; align-items:center; }
+.dpf .dpf-file { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:16px; border-top:1px solid var(--line,#ded9d0); }
+.dpf .dpf-info { min-width:0; display:grid; gap:5px; overflow-wrap:anywhere; }
+.dpf .dpf-info p { margin:0; white-space:pre-wrap; }
+.dpf small,.dpf-note,.dpf-empty { color:var(--subtle,#716b61); }
+.dpf .dpf-kind { font-size:.78rem; }
+.dpf .dpf-status { min-height:1.5em; overflow-wrap:anywhere; }
+.dpf button:disabled { opacity:.55; cursor:not-allowed; }
+@media (max-width:620px) { .dpf .dpf-fields { grid-template-columns:1fr; } .dpf .dpf-file { flex-direction:column; align-items:flex-start; } }

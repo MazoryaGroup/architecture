@@ -314,3 +314,38 @@ export async function logoutClient() {
     return send("/auth/logout", { method: "POST", token: replacement });
   }
 }
+
+// =============================================
+// CLIENT REGISTRATION AND PASSWORD RECOVERY
+// =============================================
+
+export function registerClient({ name, email, phone, password, password_confirmation, locale }) {
+  return apiRequest("/auth/register", {
+    method: "POST",
+    auth: false,
+    data: {
+      name,
+      email,
+      ...(phone ? { phone } : {}),
+      password,
+      password_confirmation,
+      locale: locale === "fa" ? "fa" : "en",
+    },
+  });
+}
+
+export function requestPasswordReset(email) {
+  return apiRequest("/auth/forgot-password", {
+    method: "POST",
+    auth: false,
+    data: { email },
+  });
+}
+
+export function resetClientPassword({ email, token, password, password_confirmation }) {
+  return apiRequest("/auth/reset-password", {
+    method: "POST",
+    auth: false,
+    data: { email, token, password, password_confirmation },
+  });
+}

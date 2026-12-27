@@ -66,16 +66,7 @@ function labelCount(n, lang, label) {
 
 export default async function ProjectDetails({slug, lang = "en", signal}) {
   lang = lang === "fa" ? "fa" : "en";
-  let d;
-  if (import.meta.env.DEV && import.meta.env.VITE_PROJECT_DETAILS_DEMO === "true") {
-    const response = await fetch("/asma-demo/" + lang + ".json", {signal});
-    if (!response.ok) throw Error("Missing ASMA demo data");
-    const samples = await response.json();
-    if (!Object.hasOwn(samples,slug)) throw Object.assign(Error("Unknown demo project"),{status:404});
-    d = samples[slug];
-  } else {
-    d = await loadProjectDetails(slug, lang, signal);
-  }
+  const d = await loadProjectDetails(slug, lang, signal);
   const w = {...words[lang], ...dictionary(lang).ui?.projectDetails};
   const archive = esc(d.allProjectsUrl || "#/project");
   const projectType = d.category?.name || (typeof d.category === "string" ? d.category : "") || d.labels.work;
@@ -92,7 +83,7 @@ export default async function ProjectDetails({slug, lang = "en", signal}) {
       data-full="${esc(address(item.full) || address(item.src))}">
       ${picture(item,d.title+" "+(i+1))}<i>${expand}</i><span hidden></span>
     </button>`).join("");
-  const related = d.related.filter(p => p.slug !== slug && address(p.image?.src))
+  const related = d.related.filter(p => p.slug !== d.slug)
     .map(p => `<a href="#/project/${encodeURIComponent(p.slug)}">
       ${picture(p.image,p.title)}<strong>${esc(p.title)} ${arrow}</strong></a>`).join("");
   const cover = address(d.cover?.src);
@@ -109,13 +100,13 @@ export default async function ProjectDetails({slug, lang = "en", signal}) {
       </button>
       ${photos.length?`<button type="button" data-jump>${icon("M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z")}${count}${icon("M5 9l7 7 7-7")}</button>`:""}
     </div>` : ""}
-    <div class="pd-info">
-      <section><small>${esc(d.labels.overview || w.story)}</small>
-        ${d.overviewTitle || d.overview_title ? `<h2>${esc(d.overviewTitle || d.overview_title)}</h2>` : ""}
-        <p>${esc(d.overview)}</p>
-      </section>
+    ${d.overview || d.overviewTitle || facts ? `<div class="pd-info">
+      ${d.overview || d.overviewTitle ? `<section><small>${esc(d.labels.overview || w.story)}</small>
+        ${d.overviewTitle ? `<h2>${esc(d.overviewTitle)}</h2>` : ""}
+        ${d.overview ? `<p>${esc(d.overview)}</p>` : ""}
+      </section>` : ""}
       ${facts ? `<dl>${facts}</dl>` : ""}
-    </div>
+    </div>` : ""}
     ${photos.length ? `<section class="pd-gallery" tabindex="-1">
       <div class="pd-row"><h2>${esc(w.gallery)}</h2><output aria-live="polite"></output>${filters}</div>
       <div class="pd-grid">${slides}</div>
@@ -124,7 +115,7 @@ export default async function ProjectDetails({slug, lang = "en", signal}) {
     <section class="pd-related"><div class="pd-row">
       ${related ? `<h2>${esc(w.related)}</h2>` : ""}
       <a href="${archive}">${esc(d.labels.button || w.archive)} ${arrow}</a>
-    </div><div class="pd-cards">${related}</div></section>
+    </div>${related ? `<div class="pd-cards">${related}</div>` : d.relatedUnavailable ? `<p role="status">${lang==="fa"?"دریافت پروژه‌های مرتبط موقتاً ممکن نیست.":"Related projects are temporarily unavailable."}</p>` : ""}</section>
     <dialog aria-label="${esc(w.gallery)}">
       <img alt=""><button type="button" data-close aria-label="${esc(w.close)}">${icon("M5 5l14 14M19 5 5 19")}</button>
       <button type="button" data-step="-1" aria-label="${esc(w.prev)}">${step}</button>
@@ -190,6 +181,7 @@ class ProjectView extends HTMLElement {
       select(0);
     };
     const show = i => {
+      if(!viewing.length || !Number.isFinite(i))return;
       position=(i+viewing.length)%viewing.length;
       const b=viewing[position], img=box.querySelector("img");
       img.src=b.dataset.full || b.dataset.cover;
@@ -205,6 +197,7 @@ class ProjectView extends HTMLElement {
       if(!b) return;
       const a=b.dataset;
       if("jump" in a){
+        if(!gallery)return;
         gallery.focus({preventScroll:true});
         gallery.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
       } else if("filter" in a) filter(a.filter);

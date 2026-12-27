@@ -1,0 +1,23 @@
+.dq { min-width: 0; }
+.dq fieldset { min-width: 0; margin: 0; padding: 1.2rem 0; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 17%, transparent); }
+.dq legend { font-weight: 600; padding: 0; }
+.dq h2,.dq h3 { margin-block: .5rem 1rem; }
+.dq-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .65rem; margin-block: .75rem; }
+.dq-choice { display: flex; gap: .65rem; align-items: center; padding: .8rem; border: 1px solid color-mix(in srgb,currentColor 22%,transparent); border-radius: .5rem; cursor: pointer; font-weight: 400; }
+.dq-choice:has(input:checked) { border-color: currentColor; background: color-mix(in srgb,currentColor 7%,transparent); }
+.dq-choice input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; accent-color: currentColor; margin: 0; }
+.dq-choice:has(input:disabled) { cursor: default; }
+.dq-progress { display: flex; align-items: center; gap: .75rem; margin-block: .65rem 1rem; }
+.dq-progress progress { flex: 1; min-width: 0; width: 100%; height: .65rem; accent-color: currentColor; }
+.dq-steps { display: flex; gap: .5rem; overflow-x: auto; padding-block: .5rem; }
+.dq-steps button { flex: 0 0 auto; }
+.dq-steps button[aria-current="step"] { text-decoration: underline; font-weight: 700; }
+.dq-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-block: 1.3rem .75rem; }
+.dq small { opacity: .85; }
+.dq-status { min-height: 1.4rem; overflow-wrap: anywhere; }
+.dq-ref { display: grid; gap: .5rem; margin-block: .9rem; }
+.dq-ref input[type="url"] { width: 100%; padding: .65rem; font: inherit; color: inherit; background: transparent; border: 1px solid color-mix(in srgb,currentColor 25%,transparent); border-radius: .35rem; }
+.dq-files { margin-block: .9rem; }
+.dq-files .d-row { overflow-wrap: anywhere; }
+.dq-file-input { display: block; margin-block: .6rem; max-width: 100%; }
+.dq button:disabled { opacity: .55; cursor: wait; }

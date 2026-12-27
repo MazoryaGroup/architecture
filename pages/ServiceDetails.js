@@ -1,4 +1,5 @@
 import { dictionary } from "../code/language.js";
+import { getPublicService, getPublicServices, publicServiceHref } from "../code/publicApi.js";
 import "../css/serviceDetails.css";
 
 const photos = {
@@ -19,57 +20,61 @@ const svg = path => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"
 const arrow = svg("M4 20 20 4M5 4h15v15");
 const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;")
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-const photo = (name, hero = false) => `<img alt="" src="/images/asma-detail/${name}.webp"
+const photo = (src, hero = false, alt="") => `<img alt="${esc(alt)}" src="${esc(src)}"
   ${hero ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
-
-export default function ServiceDetails({slug, lang = "en"} = {}) {
+const localPhoto=(slug,index)=>"/images/asma-detail/"+(Object.hasOwn(photos,slug)?photos[slug][index]:["wide-0","detail-2","wide-2","detail-4"][index])+".webp";
+function actualPhoto(service,index,hero=false){
+  const src=service.images[index]?.src || localPhoto(service.slug,index);
+  return photo(src,hero,service.images[index]?.src?service.title:"");
+}
+export default async function ServiceDetails({slug, lang = "en",signal} = {}) {
   const fa = lang === "fa";
   const locale = fa ? "fa" : "en";
-  const {content, ui} = dictionary(locale);
-  const details = content.serviceDetails;
-  if (!Object.hasOwn(photos, slug) || !details?.[slug]) {
-    throw Object.assign(new Error("Service not found"), {status: 404});
-  }
-  const data = details[slug];
-  const [cover, main, inset] = photos[slug];
-  const title = id => esc(content.services[details[id].key]);
-  const t = key => esc(ui.serviceDetails[key]);
-  const related = Object.keys(photos).filter(id => id !== slug && details[id]);
+  const ui = dictionary(locale)?.ui?.serviceDetails ?? {};
+  const t = (key,en,pr) => esc(ui[key] || (fa?pr:en));
+  const [data,relatedResult] = await Promise.all([
+    getPublicService(slug,locale,signal),
+    getPublicServices(locale,signal).then(items=>({items,failed:false}),()=>({items:[],failed:true})),
+  ]);
+  signal?.throwIfAborted();
+  const related=relatedResult.items.filter(item=>item.slug&&item.slug!==data.slug)
+    .filter((item,i,a)=>a.findIndex(v=>v.slug===item.slug)===i).slice(0,4);
   const numbers = new Intl.NumberFormat(locale);
-  const icons = data.key === "residential" ? [0,1,2] : [0,3,1];
+  const icons = data.slug === "residential-interior" ? [0,1,2] : [0,3,1];
+  const all=t("allServices","All services","همه خدمات");
   return `<article class="asd" lang="${locale}" dir="${fa ? "rtl" : "ltr"}">
     <div class="asd-lead">
       <div class="asd-hero">
-        ${photo(cover,true)}
-        <div><a href="#/service">${t("allServices")}</a>
+        ${actualPhoto(data,0,true)}
+        <div><a href="#/service">${all}</a>
           ${data.category ? `<span> / ${esc(data.category)}</span>` : ""}
-          <h1>${title(slug)}</h1>
+          <h1>${esc(data.title)}</h1>
         </div>
       </div>
-      <div class="asd-intro">
-        <h2>${t("approach") || t("designProcess")}</h2>
+      ${data.intro?`<div class="asd-intro">
+        <h2>${t("approach","Our approach","رویکرد ما")}</h2>
         <p>${esc(data.intro)}</p>
-      </div>
-      <a class="asd-book" href="#/dashboard/consultation">${t("bookAConsultation")}${arrow}</a>
+      </div>`:""}
+      <a class="asd-book" href="#/dashboard/consultation">${t("bookAConsultation","Book a consultation","رزرو مشاوره")}${arrow}</a>
     </div>
-    <section class="asd-items">
-      <h2>${t("whatYouReceive")}</h2>
+    ${data.items.length?`<section class="asd-items">
+      <h2>${t("whatYouReceive","What you receive","آنچه دریافت می‌کنید")}</h2>
       <ul>${data.items.map((item,i)=>`<li><span>${svg(paths[icons[i] ?? 3])}</span>${esc(item)}</li>`).join("")}</ul>
-    </section>
-    <section class="asd-process">
-      <h2>${t("designProcess")}</h2>
-      <div class="asd-pair">${photo(main)}${photo(inset)}</div>
+    </section>`:""}
+    ${data.steps.length?`<section class="asd-process">
+      <h2>${t("designProcess","Design process","فرایند طراحی")}</h2>
+      <div class="asd-pair">${actualPhoto(data,1)}${actualPhoto(data,2)}</div>
       <ol>${data.steps.map((step,i)=>`<li>
         <span aria-hidden="true">${numbers.format(i+1)}</span>
-        ${data.stepTitles?.[i] ? `<h3>${esc(data.stepTitles[i])}</h3>` : ""}
-        <p>${esc(step)}</p>
+        ${step.title ? `<h3>${esc(step.title)}</h3>` : ""}
+        ${step.description ? `<p>${esc(step.description)}</p>` : ""}
       </li>`).join("")}</ol>
-    </section>
-    <section class="asd-related">
-      <div><h2>${t("otherServices")}</h2><a href="#/service">${t("allServices")}${arrow}</a></div>
-      <div class="asd-cards">${related.map(id=>`<a href="#/service/${id}">
-        <div>${photo(photos[id][3])}</div><span>${title(id)}</span>${arrow}
-      </a>`).join("")}</div>
-    </section>
+    </section>`:""}
+    ${related.length||relatedResult.failed?`<section class="asd-related">
+      <div><h2>${t("otherServices","Other services","سایر خدمات")}</h2><a href="#/service">${all}${arrow}</a></div>
+      ${related.length?`<div class="asd-cards">${related.map(item=>`<a href="${esc(publicServiceHref(item.slug))}">
+        <div>${photo(item.images[0]?.src||localPhoto(item.slug,3))}</div><span>${esc(item.title)}</span>${arrow}
+      </a>`).join("")}</div>`:`<p role="status">${fa?"دریافت سایر خدمات موقتاً ممکن نیست.":"Other services are temporarily unavailable."}</p>`}
+    </section>`:""}
   </article>`;
 }

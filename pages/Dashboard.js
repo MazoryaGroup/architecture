@@ -1,7 +1,37 @@
 import { galleryReference as asmaGalleryReference } from "../code/galleryReference.js";
 import { dashboardData, translator, dictionary } from "../code/language.js";
-import { header, setHeaderAuth } from "../components/header.js";
+import { header } from "../components/header.js";
+import { getCurrentClient, logoutClient, clearAccessToken } from "../code/api.js";
+import {
+  normalizeClient, getDashboardSummary, getClientProfile, updateClientProfile,
+  getUnreadCount, getNotifications, markNotificationRead, markAllNotificationsRead,
+} from "../code/dashboardApi.js";
+import {
+  PROJECT_STATUSES, projectId, projectHref, projectIdFromHash,
+  listClientProjects, getClientProject, createClientProject, updateClientProject,
+  submitClientProject, cancelClientProject,
+} from "../code/clientProjectsApi.js";
+import {
+  consultationHref, requestConsultationHref, tehranPreferredAt, minTehranDateTime,
+  listClientConsultations, getClientConsultation, createClientConsultation, cancelClientConsultation,
+} from "../code/consultationsApi.js";
+import { questionnaireHref } from "../code/questionnaireApi.js";
+import { mountClientQuestionnaire } from "../components/clientQuestionnaire.js";
+import { mountClientProjectFiles } from "../components/clientProjectFiles.js";
+import { filesHref } from "../code/projectFilesApi.js";
+import { saveAccountLocale,validatePasswordChange,changeClientPassword,completePasswordChange } from "../code/accountApi.js";
 import "../css/dashboard.css";
+import {
+  mountClientAiTour,
+} from "../components/clientAiTour.js";
+import {
+  mountClientAiResults,
+  aiResultsHref,
+} from "../components/clientAiResults.js";
+import {
+  mountClientAiStudio,
+  aiStudioHref,
+} from "../components/clientAiStudio.js";
 const db = dashboardData();
 
 const labels = (key) => ["en", "fa"].map(lang => dictionary(lang).ui.dashboard[key]);
@@ -39,7 +69,6 @@ function fresh() {
     project: 0,
     likes: new Set([0, 2]),
     messages: [],
-    uploads: [],
     step: 0,
     room: 0,
     style: 0,
@@ -52,6 +81,15 @@ function fresh() {
   };
 }
 const state = fresh();
+let previewOwner = null;
+function resetPreview(owner = null) {
+  db.projects.splice(initialProjects);
+  Object.assign(state, fresh(), { tour: null, paidAnnual: false });
+  previewOwner = owner;
+}
+window.addEventListener("duna:auth-changed", event => {
+  if (!event.detail?.authenticated) resetPreview();
+});
 let folded = false;
 try { folded = sessionStorage.getItem("asma:rail")==="1"; } catch {}
 const panelLabels = {
@@ -174,11 +212,71 @@ export default function Dashboard({ tab = "overview" } = {}) {
   return `<div class="dash" data-tab="${tab}"></div>`;
 }
 
-export function mount(main, lang) {
+export function mount(main, lang, context = {}) {
   const root = main.querySelector(".dash"),
     tab = root.dataset.tab,
     fa = lang === "fa",
     s = state;
+const liveTabs = new Set([
+  "overview",
+  "profile",
+  "notifications",
+  "projects",
+  "project-details",
+  "consultation",
+  "my-consultations",
+  "questionnaire",
+  "files",
+  "settings",
+  "results",
+  "tour",
+  "change-password",
+  "studio",
+]);
+  const liveTab = liveTabs.has(tab);
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const abort = () => controller.abort();
+  if (context.signal?.aborted) abort();
+  else context.signal?.addEventListener("abort", abort, { once: true });
+  const active = () => !signal.aborted && root.isConnected;
+  let account = null;
+  let summary = null;
+  let notifications = null;
+  let projects = null;
+  let projectDetail = null;
+  let projectFilter = "";
+  let projectPage = 1;
+  const selectedProjectId = tab === "project-details" ? projectIdFromHash(location.hash) : null;
+  const routeQuery = new URLSearchParams(location.hash.split("?")[1] || "");
+  const consultationId = tab === "my-consultations" ? projectIdFromHash(location.hash) : null;
+  const linkedProjectId = tab === "consultation" ? projectIdFromHash(location.hash, "project_id") : null;
+  const badConsultationId = tab === "my-consultations" && routeQuery.has("id") && !consultationId;
+  const badLinkedProject = tab === "consultation" && routeQuery.has("project_id") && !linkedProjectId;
+  let consultations = null;
+  let consultationDetail = null;
+  let consultationPage = 1;
+  let consultationProjects = [];
+  let moreConsultationProjects = false;
+  let projectPickerError = false;
+  let unreadCount = null;
+  let loading = true;
+  let liveError = "";
+  let pending = false;
+  const ui = (en, persian) => fa ? persian : en;
+  const fail = error => error?.status === 0
+    ? ui("Unable to connect to the server.", "ارتباط با سرور برقرار نشد.")
+    : error?.status === 429
+      ? ui("Too many requests. Please wait.", "تعداد درخواست‌ها زیاد است؛ کمی صبر کنید.")
+      : ui("Unable to load or save information. Please try again.", "دریافت یا ذخیره اطلاعات انجام نشد؛ دوباره تلاش کنید.");
+  function handleSessionError(error) {
+    if (!active()) return true;
+    if (error?.status === 401 || (error?.status === 403 && /inactive/i.test(error.message ?? ""))) {
+      clearAccessToken();
+      return true;
+    }
+    return false;
+  }
   const t = translator(lang, "dashboard"),
     l = (pair) => pair[+fa],
     n = (v) => Number(v).toLocaleString(fa ? "fa" : "en"),
@@ -222,7 +320,7 @@ export function mount(main, lang) {
   function railHTML() {
     return `<nav class="ax-rail" id="customer-nav" aria-label="${text("menu")}">
       <div class="ax-user">
-        <a href="${href("profile")}"><b>${esc((s.profile.name || l(db.user)).trim().slice(0,1))}</b>
+        <a href="${href("profile")}"><b>${esc((account?.name || account?.email || ui("Client", "مشتری")).trim().slice(0,1))}</b>
           <span>${name()}<small>${t("account")}</small></span></a>
         <button type="button" class="ax-fold" data-action="fold" aria-label="${text("fold")}">${icon("fold")}</button>
         <button type="button" class="ax-hide" data-action="menu" aria-label="${t("close")}">${icon("close")}</button>
@@ -236,7 +334,7 @@ export function mount(main, lang) {
       ${group("pricing",t("billing"),["pricing","transactions","invoices"])}
       ${item("referral")}
       ${group("settings",title("settings"),["profile","settings","change-password"])}
-      <button type="button" data-action="logout" title="${t("exitDemo")}">${icon("exit")}<span>${t("exitDemo")}</span></button>
+      <button type="button" data-action="logout" title="${ui("Sign out", "خروج از حساب")}">${icon("exit")}<span>${ui("Sign out", "خروج از حساب")}</span></button>
     </nav>`;
   }
   function quickNav(){
@@ -244,45 +342,429 @@ export function mount(main, lang) {
       item(k, text(k))).join("")}</nav>`;
   }
   function toolbar(){
-    const unreadCount = s.events.filter(e => !e.read).length;
+    const count = unreadCount;
     return `<div class="ax-toolbar">
       <button type="button" data-action="menu" class="ax-menu" aria-controls="customer-nav" aria-expanded="false">${icon("overview")}${text("menu")}${icon("down")}</button>
       <h1>${tab === "overview" ? text("hello") + " " + name() : title(tab)}</h1>
       <div class="ax-tools">
-        <a class="ax-bell" href="${href("notifications")}" aria-label="${t("notifications")} (${n(unreadCount)})">${icon("bell")}${unreadCount ? "<i></i>" : ""}</a>
-        <a class="ax-wallet" href="${href("pricing")}" title="${title("pricing")}">${icon("pricing")}${n(s.credits)} ${text("credits")}${icon("arrow")}</a>
-        ${tab==="projects" ? btn("newProject",icon("plus")+t("newProject"),"d-btn ax-start d-new") : tab==="overview" ? `<a class="d-btn ax-start" href="${href("studio")}">${icon("studio")}${text("start")}</a>` : ""}
+        <a class="ax-bell" href="${href("notifications")}" aria-label="${t("notifications")} ${count === null ? "" : " (" + n(count) + ")"}">${icon("bell")}${count > 0 ? "<i></i>" : ""}</a>
+        ${liveTab || loading || liveError ? "" : `<a class="ax-wallet" href="${href("pricing")}" title="${title("pricing")}">${icon("pricing")}${n(s.credits)} ${text("credits")} · ${ui("Demo","آزمایشی")}${icon("arrow")}</a>`}
+        ${!loading && !liveError && tab==="projects" ? btn("newProject",icon("plus")+t("newProject"),"d-btn ax-start d-new") : tab==="overview" ? `<a class="d-btn ax-start" href="${href("projects")}">${icon("projects")}${ui("My projects", "پروژه‌های من")}</a>` : ""}
       </div>
     </div>`;
   }
+  const name = () => esc(account?.name || account?.email || ui("Client", "مشتری"));
+  const missing = () => ui("Not available", "اطلاعات موجود نیست");
+  const statusLabel = value => ({
+    draft: ui("Draft", "پیش‌نویس"),
+    submitted: ui("Submitted", "ارسال شده"),
+    in_progress: ui("In progress", "در حال انجام"),
+    review: ui("In review", "در حال بررسی"),
+    completed: ui("Completed", "تکمیل شده"),
+    cancelled: ui("Cancelled", "لغو شده"),
+    pending: ui("Pending", "در انتظار تأیید"),
+    confirmed: ui("Confirmed", "تأیید شده"),
+    scheduled: ui("Scheduled", "زمان‌بندی شده"),
+    rejected: ui("Rejected", "رد شده"),
+    not_started: ui("Not started", "شروع نشده"),
+  })[value] || (value ? esc(value) : missing());
+  const fmtDate = value => {
+    if (!value) return missing();
+    const d = new Date(value);
+    return Number.isNaN(d.getTime()) ? esc(value) : d.toLocaleString(fa ? "fa-IR" : "en-GB", {
+      dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran",
+    });
+  };
+  const consultationDate = value => {
+    if (!value) return missing();
+    // A timezone-less value must not be reinterpreted as the browser's zone.
+    return /(?:Z|[+-]\d{2}:?\d{2})$/i.test(value) ? fmtDate(value)
+      : esc(value) + " · " + ui("Server time (timezone unspecified)", "زمان سرور (منطقه زمانی مشخص نیست)");
+  };
+  const projectTitle = p => esc(p.title || (p.id ? "#" + p.id : missing()));
+  const projectLink = p => p.id
+    ? `<a href="${projectHref(p.id)}">${projectTitle(p)}</a>`
+    : projectTitle(p);
+  const notificationRow = (item, canMark = false) => row(
+    `<strong>${item.read === false ? "● " : ""}${esc(item.title || ui("Notification","اعلان"))}</strong>
+      ${item.message ? `<p>${esc(item.message)}</p>` : ""}
+      ${item.createdAt ? `<small>${fmtDate(item.createdAt)}</small>` : ""}`,
+    canMark && item.id && item.read === false ? btn("live-read:" + item.id, t("markRead"), "d-text") : "",
+  );
   function overview(){
-    const p = db.projects[s.project];
-    if (!p) return btn("newProject", t("newProject"));
-    const steps = db.stages.map((pair,i) =>
-      `<li class="${i<p.stage?"done":""}" ${i===p.stage?'aria-current="step"':""}><b>${i<p.stage?icon("check"):""}</b>${l(pair)}</li>`).join("");
-    return `<section class="ax-feature">
-      <div class="ax-info">
-        <label class="ax-switch">${text("current")}${icon("down")}
-          <select aria-label="${text("current")}" name="project" data-project-switch>
-          ${db.projects.map((v,i)=>`<option value="${i}" ${i===s.project?"selected":""}>${l(v.name)}</option>`).join("")}</select>
-        </label>
-        <h2><a href="${href("project-details")}">${l(p.name)}</a></h2>
-        <div>${n(p.size)} ${t("m")}</div>
-        <ol aria-label="${text("progress")}">${steps}</ol>
-        <div class="ax-links"><a href="${href("designs")}">${text("review")} ${icon("arrow")}</a>
-          <a href="${href("messages")}">${icon("messages")}${t("messageArchitect")}</a></div>
+    if (!summary) return empty(missing());
+    const { counters, current, currentKnown, questionnaire, questionnaireKnown, nextConsultation, nextKnown, recentProjects, recentNotifications } = summary;
+    const metrics = [
+      ["total", ui("Total projects", "کل پروژه‌ها")],
+      ["draft", ui("Drafts", "پیش‌نویس‌ها")],
+      ["submitted", ui("Submitted", "ارسال شده")],
+      ["in_progress", ui("In progress", "در حال انجام")],
+      ["review", ui("In review", "در حال بررسی")],
+      ["completed", ui("Completed", "تکمیل شده")],
+      ["cancelled", ui("Cancelled", "لغو شده")],
+    ].filter(([key]) => counters[key] !== null);
+    return `
+      ${metrics.length ? `<div class="d-grid">${metrics.map(([key,label]) =>
+        `<section class="d-box"><p>${label}</p><h2>${n(counters[key])}</h2></section>`).join("")}</div>` : ""}
+      <div class="d-feature d-sub">
+        <section class="d-box ax-info">
+          <h2>${text("current")}</h2>
+          ${current ? `<h3>${projectLink(current)}</h3><p class="d-tag">${statusLabel(current.status)}</p>${current.description ? `<p>${esc(current.description)}</p>` : ""}` : empty(currentKnown ? ui("No current project yet.", "هنوز پروژه جاری ندارید.") : missing())}
+          <div class="d-line"><h3>${ui("Questionnaire progress", "پیشرفت پرسش‌نامه")}</h3>${current?.id ? `<a class="d-text" href="${questionnaireHref(current.id)}">${ui("Open questionnaire","مشاهده پرسش‌نامه")}</a>` : ""}</div>
+          ${questionnaire ? `<p>${statusLabel(questionnaire.status)}</p>${questionnaire.percent !== null ? `<progress max="100" value="${questionnaire.percent}" aria-label="${ui("Questionnaire progress", "پیشرفت پرسش‌نامه")}"></progress> <b>${n(questionnaire.percent)}%</b>` : ""}${questionnaire.answered !== null && questionnaire.total !== null ? `<p>${n(questionnaire.answered)} / ${n(questionnaire.total)}</p>` : ""}` : empty(questionnaireKnown ? ui("No questionnaire progress to show.", "پیشرفت پرسش‌نامه‌ای برای نمایش وجود ندارد.") : missing())}
+        </section>
+        <section class="d-box">
+          <div class="d-line"><h2>${ui("Next consultation", "مشاوره بعدی")}</h2>${link("my-consultations",t("viewAll"),"d-text")}</div>
+          ${nextConsultation ? `<h3>${esc(nextConsultation.subject || ui("Consultation", "مشاوره"))}</h3><p>${statusLabel(nextConsultation.status)}</p>${nextConsultation.date ? row(ui("Scheduled time","زمان تعیین‌شده"),consultationDate(nextConsultation.date)) : nextConsultation.preferredDate ? row(ui("Preferred time","زمان پیشنهادی"),consultationDate(nextConsultation.preferredDate)) : ""}` : empty(nextKnown ? ui("No upcoming consultation.", "مشاوره پیش‌رویی ندارید.") : missing())}
+        </section>
       </div>
-      <div class="ax-scene">
-        <a href="${href("project-details")}" aria-label="${t("viewProject")}">
-          <img alt="" src="${s.project===0?"/images/asma-panel/wide-1.webp":img(p)}" data-backup="${originalImage(p)}">
-        </a>
-        <a href="${href("tour")}">${icon("tour")}${text("tour")}</a>
-      </div>
-    </section>
-    <div class="d-line d-sub"><h2>${t("recentDesigns")}</h2>${link("designs", t("viewAll"), "d-text")}</div>
-    ${grid(latest().slice(0,3))}`;
+      <section class="d-box d-sub">
+        <div class="d-line"><h2>${ui("Recent projects", "پروژه‌های اخیر")}</h2>${link("projects", t("viewAll"), "d-text")}</div>
+        ${recentProjects === null ? empty(missing()) : recentProjects.map(p => row(`<strong>${projectLink(p)}</strong>`, statusLabel(p.status))).join("") || empty(ui("No projects yet.", "هنوز پروژه‌ای ندارید."))}
+      </section>
+      <section class="d-box d-sub">
+        <div class="d-line"><h2>${ui("Recent notifications","اعلان‌های اخیر")}</h2>${link("notifications",t("viewAll"),"d-text")}</div>
+        ${recentNotifications === null ? empty(missing()) : recentNotifications.map(item => notificationRow(item)).join("") || empty(ui("No notifications yet.", "هنوز اعلانی ندارید."))}
+      </section>`;
   }
-  const name = () => esc(s.profile.name || l(db.user));
+  function projectsContent() {
+    if (!projects) return empty(missing());
+    const filter = `<div class="d-line d-sub">
+      <label>${ui("Project status", "وضعیت پروژه")}
+        <select name="live-project-filter" aria-label="${ui("Filter projects", "فیلتر پروژه‌ها")}">
+          <option value="">${ui("All projects", "همه پروژه‌ها")}</option>
+          ${PROJECT_STATUSES.map(status => `<option value="${status}" ${projectFilter === status ? "selected" : ""}>${statusLabel(status)}</option>`).join("")}
+        </select>
+      </label>
+    </div>`;
+    const list = projects.items.length
+      ? `<div class="d-grid">${projects.items.map(p => `<article class="d-box">
+          <div class="d-line"><span class="d-tag">${statusLabel(p.status)}</span><small dir="ltr">#${p.id}</small></div>
+          <h2>${projectLink(p)}</h2>
+          ${p.description ? `<p>${esc(p.description.length > 130 ? p.description.slice(0, 130) + "…" : p.description)}</p>` : ""}
+          ${p.serviceName ? `<small>${esc(p.serviceName)}</small>` : ""}
+          ${p.updatedAt || p.createdAt ? `<p><small>${fmtDate(p.updatedAt || p.createdAt)}</small></p>` : ""}
+          <a class="d-text" href="${projectHref(p.id)}">${t("viewProject")} ${icon("arrow")}</a>
+        </article>`).join("")}</div>`
+      : `<section class="d-box"><p>${projectFilter ? ui("No projects with this status.", "پروژه‌ای با این وضعیت وجود ندارد.") : ui("You have not created a project yet.", "هنوز پروژه‌ای ایجاد نکرده‌اید.")}</p>
+        ${projectFilter ? btn("clear-project-filter", ui("Show all projects", "نمایش همه پروژه‌ها"), "d-text") : btn("newProject", icon("plus") + t("newProject"))}</section>`;
+    return filter + list + (projects.lastPage > 1 || projects.page > 1 ? `<div class="d-line d-sub">
+      ${projects.page > 1 ? btn("project-page:" + (projects.page - 1), t("previous"), "d-text") : ""}
+      <span>${n(projects.page)} / ${n(projects.lastPage)}</span>
+      ${projects.page < projects.lastPage ? btn("project-page:" + (projects.page + 1), t("next"), "d-text") : ""}
+    </div>` : "");
+  }
+ function projectDetailsContent() {
+  const p = projectDetail;
+
+  if (!p) {
+    return `
+      <section class="d-box">
+        <p>${ui(
+          "Select a project from your list.",
+          "یک پروژه از لیست پروژه‌های خود انتخاب کنید."
+        )}</p>
+        ${link("projects")}
+      </section>
+    `;
+  }
+
+  const editable = p.status === "draft";
+  const cancellable = editable || p.status === "submitted";
+
+  return `
+    <div class="d-line d-sub">
+      ${link(
+        "projects",
+        ui("Back to projects", "بازگشت به پروژه‌ها"),
+        "d-text"
+      )}
+    </div>
+
+    <div class="d-feature">
+
+      <section class="d-box">
+
+        <div class="d-line">
+          <span class="d-tag">${statusLabel(p.status)}</span>
+          <small dir="ltr">#${p.id}</small>
+        </div>
+
+        <h2>${projectTitle(p)}</h2>
+
+        <h3>${ui("Description", "توضیحات پروژه")}</h3>
+
+        ${
+          p.description
+            ? `<p style="white-space:pre-wrap">${esc(p.description)}</p>`
+            : empty(
+                ui(
+                  "No description provided.",
+                  "توضیحی ثبت نشده است."
+                )
+              )
+        }
+
+        ${
+          p.serviceName
+            ? row(ui("Service", "خدمت"), esc(p.serviceName))
+            : ""
+        }
+
+        ${
+          p.createdAt
+            ? row(ui("Created", "تاریخ ایجاد"), fmtDate(p.createdAt))
+            : ""
+        }
+
+        ${
+          p.updatedAt
+            ? row(ui("Updated", "آخرین تغییر"), fmtDate(p.updatedAt))
+            : ""
+        }
+
+        ${
+          p.submittedAt
+            ? row(ui("Submitted", "تاریخ ارسال"), fmtDate(p.submittedAt))
+            : ""
+        }
+
+      </section>
+
+      <section class="d-box">
+
+        <h2>${ui("Project actions", "عملیات پروژه")}</h2>
+
+        ${
+          editable
+            ? `
+              <p>
+                ${ui(
+                  "Edit your draft or send it for review.",
+                  "پیش‌نویس را ویرایش کنید یا برای بررسی ارسال کنید."
+                )}
+              </p>
+
+              <div class="d-line d-sub">
+
+                ${btn(
+                  "edit-live-project",
+                  ui("Edit project", "ویرایش پروژه"),
+                  "d-text"
+                )}
+
+                ${btn(
+                  "ask-project-submit",
+                  ui("Submit project", "ارسال پروژه")
+                )}
+
+              </div>
+            `
+            : `
+              <p>
+                ${ui(
+                  "Only draft projects can be edited.",
+                  "فقط پروژه‌های پیش‌نویس قابل ویرایش هستند."
+                )}
+              </p>
+            `
+        }
+
+        ${
+          cancellable
+            ? `
+              <div class="d-sub">
+                ${btn(
+                  "ask-project-cancel",
+                  ui("Cancel project", "لغو پروژه"),
+                  "d-text"
+                )}
+              </div>
+            `
+            : ""
+        }
+
+        <!-- Questionnaire -->
+
+        <div class="d-sub">
+          <a
+            class="d-text"
+            href="${questionnaireHref(p.id)}"
+          >
+            ${ui("Design questionnaire", "پرسش‌نامه طراحی")}
+            ${icon("arrow")}
+          </a>
+        </div>
+
+        <!-- Project files -->
+
+        <div class="d-sub">
+          <a
+            class="d-text"
+            href="${filesHref(p.id)}"
+          >
+            ${ui("Project files", "فایل‌های پروژه")}
+            ${icon("arrow")}
+          </a>
+        </div>
+
+        <!-- AI Design Studio -->
+
+        <div class="d-sub">
+          <a
+            class="d-btn"
+            href="${aiStudioHref(p.id)}"
+          >
+            ${ui(
+              "AI Design Studio",
+              "استودیو طراحی هوش مصنوعی"
+            )}
+            ${icon("arrow")}
+          </a>
+        </div>
+
+        <!-- Consultation -->
+
+        ${
+          p.status !== "cancelled"
+            ? `
+              <div class="d-sub">
+                <a
+                  class="d-text"
+                  href="${requestConsultationHref(p.id)}"
+                >
+                  ${ui(
+                    "Request consultation",
+                    "درخواست مشاوره"
+                  )}
+                  ${icon("arrow")}
+                </a>
+              </div>
+            `
+            : ""
+        }
+
+      </section>
+
+    </div>
+  `;
+}
+  const consultationTitle = c => esc(c.subject || "#" + c.id);
+  const consultationProject = c => c.projectId
+    ? `<a href="${projectHref(c.projectId)}">${esc(c.projectTitle || "#" + c.projectId)}</a>` : "";
+  function consultationFormContent() {
+    if (badLinkedProject) return `<section class="d-box"><p role="alert">${ui("Invalid linked project.", "شناسه پروژه معتبر نیست.")}</p>${link("projects")}</section>`;
+    const options = consultationProjects.map(p => `<option value="${p.id}" ${linkedProjectId === p.id ? "selected" : ""}>${projectTitle(p)}</option>`).join("");
+    return `<div class="d-feature">
+      <form class="d-box d-fields" data-form="live-consultation-request">
+        <label>${ui("Subject", "موضوع مشاوره")}<input name="subject" maxlength="255" required></label>
+        <label>${ui("Message", "شرح درخواست")}<textarea name="message" rows="6" required></textarea></label>
+        <label>${ui("Related project (optional)", "پروژه مرتبط (اختیاری)")}
+          <select name="client_project_id">${linkedProjectId ? "" : '<option value="">' + ui("No project selected", "بدون پروژه مرتبط") + '</option>'}${options}</select>
+        </label>
+        ${projectPickerError ? `<p><small>${ui("Project options could not be loaded. You can request a general consultation.", "دریافت لیست پروژه‌ها ممکن نشد. می‌توانید مشاوره عمومی درخواست کنید.")}</small></p>` : ""}
+        ${moreConsultationProjects ? `<p><small>${ui("For another project, request from its project details page.", "برای سایر پروژه‌ها از صفحه جزئیات همان پروژه درخواست ثبت کنید.")}</small> ${link("projects", title("projects"), "d-text")}</p>` : ""}
+        <label>${ui("Preferred date and time (optional, Tehran)", "تاریخ و ساعت پیشنهادی (اختیاری، به وقت تهران)")}
+          <input type="datetime-local" dir="ltr" name="preferred_at" min="${minTehranDateTime()}" step="60">
+        </label>
+        <p>${ui("Your preferred time is not a confirmed appointment. The team will confirm the schedule.", "زمان پیشنهادی به معنی رزرو قطعی نیست. زمان نهایی توسط تیم تأیید خواهد شد.")}</p>
+        <button type="submit" class="d-btn">${ui("Send consultation request", "ارسال درخواست مشاوره")}</button>
+        <p role="status" data-consultation-status></p>
+      </form>
+      <section class="d-box"><h2>${ui("My consultations", "مشاوره‌های من")}</h2>${link("my-consultations",t("viewAll"),"d-text")}</section>
+    </div>`;
+  }
+  function consultationsContent() {
+    if (badConsultationId) return `<section class="d-box"><p role="alert">${ui("Invalid consultation ID.", "شناسه مشاوره معتبر نیست.")}</p>${link("my-consultations")}</section>`;
+    if (consultationId) {
+      const c = consultationDetail;
+      if (!c) return empty(missing());
+      return `<div class="d-line d-sub">${link("my-consultations",ui("Back to consultations","بازگشت به مشاوره‌ها"),"d-text")}</div>
+        <div class="d-feature">
+          <section class="d-box">
+            <div class="d-line"><span class="d-tag">${statusLabel(c.status)}</span><small dir="ltr">#${c.id}</small></div>
+            <h2>${consultationTitle(c)}</h2>
+            ${c.message ? `<p style="white-space:pre-wrap">${esc(c.message)}</p>` : ""}
+            ${c.projectId ? row(ui("Related project","پروژه مرتبط"),consultationProject(c)) : ""}
+            ${c.serviceName ? row(ui("Service","خدمت"),esc(c.serviceName)) : ""}
+            ${c.createdAt ? row(ui("Requested on","تاریخ درخواست"),fmtDate(c.createdAt)) : ""}
+            ${c.preferredAt ? row(ui("Preferred time","زمان پیشنهادی"),consultationDate(c.preferredAt)) : ""}
+            ${c.scheduledAt ? row(ui("Scheduled time","زمان تعیین‌شده"),consultationDate(c.scheduledAt)) : ""}
+          </section>
+          <section class="d-box">
+            <h2>${ui("Appointment status","وضعیت مشاوره")}</h2>
+            <p>${c.status === "pending" ? ui("Your request is awaiting confirmation.","درخواست شما در انتظار تأیید است.") : statusLabel(c.status)}</p>
+            ${c.status === "pending" ? btn("ask-consultation-cancel",ui("Cancel request","لغو درخواست"),"d-text") : ""}
+          </section>
+        </div>`;
+    }
+    if (!consultations) return empty(missing());
+    return `<div class="d-line d-sub">${link("consultation",ui("New consultation request","درخواست مشاوره جدید"))}</div>
+      <section class="d-box">
+        ${consultations.items.map(c => row(
+          `<strong><a href="${consultationHref(c.id)}">${consultationTitle(c)}</a></strong>
+          <p>${statusLabel(c.status)}</p>
+          ${c.scheduledAt ? `<small>${ui("Scheduled","زمان تعیین‌شده")}: ${consultationDate(c.scheduledAt)}</small>` : c.preferredAt ? `<small>${ui("Preferred","زمان پیشنهادی")}: ${consultationDate(c.preferredAt)}</small>` : ""}`,
+          `<a class="d-text" href="${consultationHref(c.id)}">${ui("Details","جزئیات")} ${icon("arrow")}</a>`
+        )).join("") || empty(ui("No consultation requests yet.","هنوز درخواست مشاوره‌ای ثبت نکرده‌اید."))}
+      </section>
+      ${consultations.lastPage > 1 || consultations.page > 1 ? `<div class="d-line d-sub">
+        ${consultations.page > 1 ? btn("consultation-page:"+(consultations.page-1),t("previous"),"d-text") : ""}
+        <span>${n(consultations.page)} / ${n(consultations.lastPage)}</span>
+        ${consultations.page < consultations.lastPage ? btn("consultation-page:"+(consultations.page+1),t("next"),"d-text") : ""}
+      </div>` : ""}`;
+  }
+  function profileContent() {
+    return `<div class="d-feature"><form class="d-box d-fields" data-form="live-profile">
+      <label>${t("fullName")}<input name="name" value="${esc(account?.name || "")}" maxlength="255" required></label>
+      <label>${t("email")}<input type="email" name="email" value="${esc(account?.email || "")}" dir="ltr" readonly></label>
+      <label>${t("phone")}<input type="tel" name="phone" value="${esc(account?.phone || "")}" maxlength="20" dir="ltr"></label>
+      <label>${t("language")}<select name="locale"><option value="en" ${(account?.locale || lang) === "en" ? "selected" : ""}>English</option><option value="fa" ${(account?.locale || lang) === "fa" ? "selected" : ""}>فارسی</option></select></label>
+      ${save}
+    </form><div class="d-sidecards"><div class="d-box">${link("settings",title("settings"))}</div></div></div>`;
+  }
+  function settingsContent() {
+    const locale=account?.locale || "";
+    return `<div class="d-feature">
+      <form class="d-box d-fields" data-form="live-settings">
+        <h2>${ui("Account language","زبان حساب کاربری")}</h2>
+        <label>${ui("Preferred language","زبان ترجیحی")}<select name="locale" required>
+          <option value="" disabled ${!locale?"selected":""}>${ui("Choose a language","انتخاب زبان")}</option>
+          <option value="en" ${locale==="en"?"selected":""}>English</option>
+          <option value="fa" ${locale==="fa"?"selected":""}>فارسی</option>
+        </select></label>
+        <p>${ui("This preference is saved in your account. Use the language switch to change the displayed interface.","این ترجیح در حساب کاربری ذخیره می‌شود. برای تغییر زبان نمایش سایت از دکمه تغییر زبان استفاده کنید.")}</p>
+        ${save}
+      </form>
+      <div class="d-sidecards">
+        <section class="d-box"><h2>${ui("Account information","اطلاعات حساب")}</h2>
+          ${row(t("fullName"),esc(account?.name || "—"))}
+          ${row(t("email"),`<bdi dir="ltr">${esc(account?.email || "—")}</bdi>`)}
+          ${link("profile",ui("Edit profile","ویرایش پروفایل"),"d-text")}
+        </section>
+        <section class="d-box"><h2>${t("accountSecurity")}</h2>${link("change-password",title("change-password"),"d-text")}</section>
+        <section class="d-box"><h2>${title("notifications")}</h2>${link("notifications",ui("View notifications","مشاهده اعلان‌ها"),"d-text")}</section>
+      </div>
+    </div>`;
+  }
+  function passwordContent(){
+    return `<form class="d-box d-fields" data-form="live-password" novalidate>
+      <p>${ui("Enter your current password and choose a new one. After a successful change, sign in again.","رمز عبور فعلی و رمز عبور جدید را وارد کنید. پس از تغییر موفق، دوباره وارد حساب شوید.")}</p>
+      <label>${ui("Current password","رمز عبور فعلی")}<input name="current_password" type="password" required autocomplete="current-password" dir="ltr"></label>
+      <label>${ui("New password (at least 8 characters)","رمز عبور جدید (حداقل ۸ کاراکتر)")}<input name="password" type="password" required minlength="8" autocomplete="new-password" dir="ltr"></label>
+      <label>${ui("Confirm new password","تکرار رمز عبور جدید")}<input name="password_confirmation" type="password" required minlength="8" autocomplete="new-password" dir="ltr"></label>
+      <div class="d-line">${submit(ui("Change password","تغییر رمز عبور"))} ${link("settings",title("settings"),"d-text")}</div>
+      <p role="status" aria-live="polite" data-password-status></p>
+    </form>`;
+  }
+  function notificationContent() {
+    if (!notifications) return empty(missing());
+    return `<div class="d-box">
+      ${row(t("inbox"), btn("live-read-all", t("markAllAsRead"), "d-text"))}
+      ${notifications.items.map(item => notificationRow(item, true)).join("") || empty(ui("No notifications yet.", "هنوز اعلانی ندارید."))}
+      ${notifications.lastPage > 1 || notifications.page > 1 ? `<div class="d-line d-sub">${notifications.page > 1 ? btn("live-page:" + (notifications.page - 1),t("previous"),"d-text") : ""}<span>${n(notifications.page)} / ${n(notifications.lastPage)}</span>${notifications.page < notifications.lastPage ? btn("live-page:" + (notifications.page + 1),t("next"),"d-text") : ""}</div>` : ""}
+    </div>`;
+  }
   const unread = () => s.events.some((e) => !e.read);
   const notify = (kind, target, key) => {
     if (s.prefs[kind]) s.events.unshift({ target, label: labels(key) });
@@ -334,8 +816,6 @@ export function mount(main, lang) {
       : empty(
           t("selectAHeartOnADesign"),
         );
-  const project = (p, i) =>
-    `<button class="d-project" data-action="project:${i}">${pic(p)}<span class="d-tag">${l(db.stages[p.stage])}</span><span class="d-project-name">${l(p.name)}</span><span class="d-line"><span>${n(p.size)} ${t("m")}</span><span>${t("viewProject")} ${icon("arrow")}</span></span></button>`;
   const balance = () =>
     `<div class="d-balance"><div>${t("designCredits2")} · ${l(db.plans[s.tier].name)}</div><div><b>${n(s.credits)}</b> / ${n(db.plans[s.tier].credits)}</div><progress max="${db.plans[s.tier].credits}" value="${s.credits}" aria-label="${title("pricing")}"></progress>${link("pricing", t("managePlan"), "d-text")}</div>`;
   const ids = db.designs.map((_, i) => i);
@@ -394,37 +874,43 @@ export function mount(main, lang) {
   }
 
   function content() {
+    if (loading) return `<div class="d-box" role="status">${ui("Loading…", "در حال دریافت اطلاعات…")}</div>`;
+    if (liveError) return `<div class="d-box"><p role="alert">${esc(liveError)}</p>${btn("reload-live",ui("Try again", "تلاش مجدد"))} ${tab === "project-details" ? link("projects", ui("Back to projects", "بازگشت به پروژه‌ها"), "d-text") : tab === "my-consultations" && consultationId ? link("my-consultations",ui("Back to consultations","بازگشت به مشاوره‌ها"),"d-text") : tab === "consultation" && linkedProjectId ? link("consultation",ui("General consultation","مشاوره عمومی"),"d-text") : ""}</div>`;
+    if (liveTab) {
+      if (tab === "overview") return overview();
+      if (tab === "profile") return profileContent();
+      if (tab === "notifications") return notificationContent();
+      if (tab === "projects") return projectsContent();
+      if (tab === "project-details") return projectDetailsContent();
+      if (tab === "consultation") return consultationFormContent();
+      if (tab === "my-consultations") return consultationsContent();
+      if (tab === "questionnaire") return '<div data-client-questionnaire></div>';
+      if (tab === "files") return '<div data-client-project-files></div>';
+      if (tab === "settings") return settingsContent();
+      if (tab === "tour") {
+  return '<div data-client-ai-tour></div>';
+}
+      if (tab === "results") {
+  return '<div data-client-ai-results></div>';
+}
+      if (tab === "change-password") return passwordContent();
+      if (tab === "studio") {
+  return '<div data-client-ai></div>';
+}
+    }
     switch (tab) {
-      case "overview": return overview();
-      case "projects":
-        return `<div class="d-grid">${db.projects.map(project).join("")}</div>`;
       case "designs":
         return grid(latest());
       case "favorites":
         return grid([...s.likes]);
       case "studio":
         return `<div class="d-studio">${pic(db.designs[3])}<div><h2>${t("startWithYourSpace")}</h2><p>${t("chooseARoomAndAStyle")}</p>${link("questionnaire", t("startDesignBrief"))}</div></div><div class="d-sub d-grid">${["results", "comparison", "tour"].map((k) => link(k, icon(k) + title(k), "d-box d-line")).join("")}</div>`;
-      case "questionnaire": {
-        const key = ["room", "style"][s.step],
-          options = [db.rooms, db.styles][s.step];
-        return `<div class="d-box"><small>${t("step")} ${n(s.step + 1)} / ${n(3)}</small><h2>${[t("whichSpace"), t("whichStyle"), t("addReferencesOptional")][s.step]}</h2>
- ${options ? `<div class="d-grid">${options.map((v, i) => `<button class="d-option" data-action="pick:${i}" aria-pressed="${s[key] === i}">${pic(db.designs[(s.step ? [0, 3, 2] : [0, 1, 5])[i]])}${l(v)}</button>`).join("")}</div>` : `${l(db.rooms[s.room])} · ${l(db.styles[s.style])}${upload("photo", t("roomPhoto"))}${attachment("photo")}${upload("plan", t("floorPlan"))}${attachment("plan")}<p>${t("samplesComeFromTheGalleryNo")}</p>`}
- <div class="d-line d-sub">${s.step ? btn("prev", t("previous"), "d-text") : link("studio", title("studio"), "d-text")}${btn("next", s.step === 2 ? t("viewSamples") : t("next"))}</div></div>`;
-      }
       case "results":
         return `<div class="d-line d-sub"><p>${t("sampleDesignsAiGenerationIsOffline")}</p>${link("comparison")}</div>${grid(s.results.length ? s.results : ids.slice(0, 3))}<div class="d-sub">${link("questionnaire", t("editBrief"), "d-text")}</div>`;
       case "comparison":
         return `<div class="d-box"><div class="d-line">${field("0", db.designs)}${field("1", db.designs)}</div><div class="d-compare" dir="ltr">${s.pair.map((i) => pic(db.designs[i], l(db.designs[i].name))).join("")}<span></span><input type="range" min="0" max="100" value="50" aria-label="${title("comparison")}"></div><p>${t("dragTheDividerToCompare")}</p></div>`;
       case "tour":
         return `<div class="d-box"><p>${t("dragToExploreTheSampleGallery")}</p><canvas class="d-pano" tabindex="0" aria-label="${title("tour")}"></canvas><div class="d-line">${upload("tour", t("openPanorama"))}${s.tour ? btn("sample", t("sampleGallery"), "d-text") : ""}${btn("reset", t("resetView"), "d-text")}</div></div>`;
-      case "files":
-        return `<div class="d-box">${upload("files", t("addAnImageOrPdf"))}<p>${demo}</p>${s.uploads.map((file, i) => `<div class="d-file"><span>${esc(file.name)}</span>${btn("download:" + i, t("download"), "d-text")}${btn("delete:" + i, t("remove"), "d-text")}</div>`).join("")}${db.projects
-          .filter((p) => !p.sampleCover)
-          .map(
-            (p) =>
-              `<div class="d-file">${icon("files")}${l(p.name)}.webp <a download href="${img(p)}">${t("download")}</a></div>`,
-          )
-          .join("")}</div>`;
       case "messages":
         return `<div class="d-box">${author()}<p>${t("demoConversationNoMessageWillBe")}</p>${field("project", db.projects)}<div class="d-thread"><p>${t("yourConceptIsReadyForReview")}</p>${s.messages
           .filter((m) => m.project === s.project)
@@ -435,31 +921,6 @@ export function mount(main, lang) {
           .join("")}</div>${messageForm()}</div>`;
       case "pricing":
         return `<div class="d-line d-box"><strong>${n(s.credits)} ${t("creditsAvailable")}</strong>${btn("pack", t("buyCredits") + " · " + n(db.pack.credits) + " / " + money(db.pack.price))}</div><div class="d-line"><p>${t("sampleUsdPricingNoPayments")}</p>${btn("annual", s.annual ? t("switchToMonthly") : t("switchToAnnual"), "d-text")}</div><div class="d-grid d-sub">${db.plans.map((plan, i) => `<div class="d-box"><h2>${l(plan.name)}</h2><strong>$${n(s.annual ? plan.yearly : plan.monthly)} / ${s.annual ? t("year") : t("month")}</strong><p>${n(plan.credits)} ${t("creditsPerMonth")}</p>${i === s.tier && s.annual === !!s.paidAnnual ? icon("check") + t("currentSamplePlan") : btn("tier:" + i, title("checkout"))}</div>`).join("")}</div>`;
-      case "profile":
-        return `<div class="d-feature"><form class="d-box d-fields" data-form="profile">
-${input("name", t("fullName"), "text", 'required pattern=".*[^ ]+.*"').replace('value=""', 'value="' + name() + '"')}
-${input("email", t("email"), "email", "required dir=ltr")}
-${input("phone", t("phone"), "tel", "dir=ltr")}
-${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<div class="d-box">${link("settings")}</div></div></div>`;
-      case "settings":
-        return `<div class="d-box"><h2>${title("notifications")}</h2><form data-form="prefs">${Object.keys(
-          s.prefs,
-        )
-          .map(
-            (k, i) =>
-              `<label class="d-row">${[title("results"), title("my-consultations"), title("invoices")][i]}<input type="checkbox" name="${k}" ${s.prefs[k] ? "checked" : ""}></label>`,
-          )
-          .join(
-            "",
-          )}${save}</form>${row(t("language"), btn("language", translator(fa, "dashboard")("label2"), "d-text"))}${row(t("accountSecurity"), link("change-password", title("change-password"), "d-text"))}</div>`;
-      case "change-password":
-        return `<form class="d-box d-fields" data-form="password" autocomplete="off"><p>${t("demoValidationOnlyUseDummyValues")}</p>${input("current", t("currentPassword"), "password", "required autocomplete=off")}${input("next", t("newPassword8Characters"), "password", "required minlength=8 autocomplete=new-password")}${input("confirm", t("repeatPassword"), "password", "required autocomplete=new-password")}${submit(t("checkPassword"))} ${link("settings", title("settings"), "d-text")}</form>`;
-      case "notifications":
-        return `<div class="d-box">${row(t("inbox"), btn("all", t("markAllAsRead"), "d-text"))}${s.events.map((e, i) => row(`<strong>${e.read ? "" : "● "}${l(e.label)}</strong><br>${link(e.target, title(e.target), "d-text")}`, btn("read:" + i, e.read ? t("markUnread") : t("markRead"), "d-text"))).join("")}</div>`;
-      case "project-details": {
-        const p = db.projects[s.project];
-        return `<div class="d-feature"><div class="d-box">${pic(p)}<h2>${l(p.name)}</h2><p>${n(p.size)} ${t("m")} · ${l(db.stages[p.stage])}</p>${author()}</div><div class="d-box">${field("project", db.projects)}${db.stages.map((v, j) => row(l(v), j < p.stage ? icon("check") : j === p.stage ? t("current") : "○")).join("")}${link("messages")} ${link("projects", title("projects"), "d-text")}</div></div>`;
-      }
       case "payment-result":
         return paymentResult();
       case "checkout":
@@ -471,12 +932,7 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         return `<div class="d-box">${row(t("demoRecordsUsd"), link(tab === "transactions" ? "invoices" : "transactions", undefined, "d-text"))}${s.ledger.map((o, i) => row(`<bdi>#${o.id}</bdi> · ${product(o)}<small>${date(o.date)} · ${t("simulatedPayment")}</small>`, money(o.total) + " " + btn("invoice:" + i, t("viewInvoice"), "d-text"))).join("")}</div>`;
       case "referral":
         return `<div class="d-box"><h2>${t("yourInvitationLink")}</h2><p>${t("sampleLinkRewardsAreIllustrative")}</p>${row('<bdi dir="ltr">' + esc(invite) + "</bdi>", btn("copy", t("copyLink")))}<h2>${t("invitationHistory")}</h2>${db.invites.map((a) => row(l(a), a[2] ? "+" + n(a[2]) + t("credits2") : t("pending"))).join("")}</div>`;
-      case "consultation": {
-        const old = s.sessions[s.editing];
-        return `<div class="d-box">${author()}<p>${t("sampleTimesInTehranNoReal")}</p><form class="d-fields" data-form="book"><label>${t("date")}<input type="date" name="date" min="${tomorrow()}" value="${old?.date || ""}" required></label><label>${t("time")}<select name="time">${["10:00", "14:00", "17:30"].map((v) => `<option ${old?.time === v ? "selected" : ""}>${v}</option>`).join("")}</select></label>${submit(old ? t("reschedule") : t("bookSampleAppointment"))} ${old ? btn("abortEdit", t("cancelEdit"), "d-text") : link("my-consultations", undefined, "d-text")}</form></div>`;
-      }
-      case "my-consultations":
-        return `<div class="d-box">${row(author(), btn("bookNew", title("consultation")))}${s.sessions.map((v, i) => row(date(v.date) + " · <bdi>" + v.time + "</bdi>", v.cancelled ? t("cancelled") : btn("reschedule:" + i, t("reschedule"), "d-text") + " " + btn("cancel:" + i, t("cancel"), "d-text"))).join("") || empty(t("noAppointmentsYet"))}</div>`;
+
     }
   }
   function messageForm(i) {
@@ -518,26 +974,182 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
   },true);
 
   let stop = () => {};
-  function draw() {
-    const pos = root.querySelector(".ax-rail")?.scrollTop;
-    if(root.classList.contains("ax-open"))drawer(false,false);
-    stop();
-    root.innerHTML = `${railHTML()}
-      <button class="ax-shade" tabindex="-1" data-action="menu" aria-label="${t("close")}"></button>
-      <section class="ax-main d-body">${toolbar()}${asmaGalleryReference(tab,lang)}${content()}
-        <p class="d-demo">${demo}</p><p role="status" class="d-feedback"></p>
-      </section>
-      ${quickNav()}<dialog class="d-modal"></dialog>`;
-    document.title = "ASMA — " + root.querySelector("h1").textContent;
-    syncFold();
-    const rail = root.querySelector(".ax-rail");
-    if (pos != null) rail.scrollTop = pos;
-    else {
-      const active=rail.querySelector("[aria-current],.ax-current");
-      if(active && active.offsetTop > rail.clientHeight - 55) rail.scrollTop=active.offsetTop-90;
-    }
-    if (tab === "tour") stop = panorama(root, s.tour);
+ function draw() {
+  const pos = root.querySelector(".ax-rail")?.scrollTop;
+
+  if (root.classList.contains("ax-open")) {
+    drawer(false, false);
   }
+
+  stop();
+
+  root.innerHTML = `
+    ${railHTML()}
+
+    <button
+      class="ax-shade"
+      tabindex="-1"
+      data-action="menu"
+      aria-label="${t("close")}"
+    ></button>
+
+    <section class="ax-main d-body">
+
+      ${toolbar()}
+
+      ${
+        liveTab
+          ? ""
+          : `
+            <p class="d-demo">
+              ${ui(
+                "Preview only — this section is not connected to the server. Sample changes are not saved to your account.",
+                "پیش‌نمایش — این بخش هنوز به سرور متصل نیست و تغییرات نمونه در حساب شما ذخیره نمی‌شوند."
+              )}
+            </p>
+
+            ${asmaGalleryReference(tab, lang)}
+          `
+      }
+
+      ${content()}
+
+      <p role="status" class="d-feedback"></p>
+
+    </section>
+
+    ${quickNav()}
+
+    <dialog class="d-modal"></dialog>
+  `;
+
+  document.title =
+    "DUNA — " + root.querySelector("h1").textContent;
+
+  syncFold();
+
+  const rail = root.querySelector(".ax-rail");
+
+  if (pos != null) {
+    rail.scrollTop = pos;
+  } else {
+
+    const active = rail.querySelector(
+      "[aria-current],.ax-current"
+    );
+
+    if (
+      active &&
+      active.offsetTop > rail.clientHeight - 55
+    ) {
+      rail.scrollTop = active.offsetTop - 90;
+    }
+  }
+
+  stop = () => {};
+
+  /* =============================================
+     VIRTUAL TOUR
+  ============================================= */
+
+ if (
+  !loading &&
+  !liveError &&
+  tab === "tour"
+) {
+  const host = root.querySelector(
+    "[data-client-ai-tour]"
+  );
+
+  if (host) {
+    stop = mountClientAiTour(host, {
+      lang,
+      signal,
+      mountPanorama: panorama,
+    });
+  }
+}
+
+  /* =============================================
+     QUESTIONNAIRE
+  ============================================= */
+
+  if (
+    !loading &&
+    !liveError &&
+    tab === "questionnaire"
+  ) {
+    const host = root.querySelector(
+      "[data-client-questionnaire]"
+    );
+
+    if (host) {
+      stop = mountClientQuestionnaire(host, {
+        lang,
+        signal,
+      });
+    }
+  }
+
+  /* =============================================
+     PROJECT FILES
+  ============================================= */
+
+  if (
+    !loading &&
+    !liveError &&
+    tab === "files"
+  ) {
+    const host = root.querySelector(
+      "[data-client-project-files]"
+    );
+
+    if (host) {
+      stop = mountClientProjectFiles(host, {
+        lang,
+        signal,
+      });
+    }
+  }
+  if (
+  !loading &&
+  !liveError &&
+  tab === "results"
+) {
+  const host = root.querySelector(
+    "[data-client-ai-results]"
+  );
+
+  if (host) {
+    stop = mountClientAiResults(host, {
+      lang,
+      signal,
+    });
+  }
+}
+
+  /* =============================================
+     AI DESIGN STUDIO
+  ============================================= */
+
+  if (
+    !loading &&
+    !liveError &&
+    tab === "studio"
+  ) {
+    const host = root.querySelector(
+      "[data-client-ai]"
+    );
+
+    if (host) {
+      stop = mountClientAiStudio(host, {
+        lang,
+        signal,
+        owner: account?.id ?? account?.email,
+      });
+    }
+  }
+}
   function modal(html) {
     const el = root.querySelector("dialog");
     el.innerHTML = `<button data-action="close" class="d-close" aria-label="${t("close")}">${icon("close")}</button>${html}`;
@@ -546,11 +1158,295 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
   function feedback(msg) {
     const status = root.querySelector(".d-feedback");
     status.textContent = msg;
-    status.getAnimations().forEach((animation) => {
+    status.getAnimations?.()?.forEach((animation) => {
       animation.currentTime = 0;
     });
   }
+  async function loadLive() {
+    if (!active()) return;
+    loading = true;
+    unreadCount = null;
+    liveError = "";
+    draw();
+    try {
+      const session = context.clientSession ?? await getCurrentClient(signal);
+      if (!active()) return;
+      account = normalizeClient(session);
+      const owner = account.id ?? account.email;
+      if (previewOwner !== owner) resetPreview(owner);
+      if (tab === "overview") {
+        summary = await getDashboardSummary(lang, signal);
+        if (!active()) return;
+        unreadCount = summary.unreadCount;
+      } else if (tab === "profile" || tab === "settings") {
+        account = await getClientProfile(signal);
+        if (!active()) return;
+      } else if (tab === "notifications") {
+        notifications = await getNotifications(lang, 1, signal);
+        if (!active()) return;
+      } else if (tab === "projects") {
+        projects = await listClientProjects({ lang, status: projectFilter, page: projectPage, signal });
+        if (!active()) return;
+        projectPage = projects.page;
+      } else if (tab === "project-details" && selectedProjectId) {
+        projectDetail = await getClientProject(selectedProjectId, lang, signal);
+        if (!active()) return;
+      } else if (tab === "consultation" && !badLinkedProject) {
+        consultationProjects = [];
+        moreConsultationProjects = false;
+        projectPickerError = false;
+        if (linkedProjectId) {
+          // Verify ownership through the server before displaying a linked request.
+          const project = await getClientProject(linkedProjectId, lang, signal);
+          if (!active()) return;
+          if (project.status === "cancelled") throw Object.assign(new Error("Unavailable linked project."),{status:403});
+          consultationProjects = [project];
+        } else {
+          try {
+            const result = await listClientProjects({lang,page:1,signal});
+            if (!active()) return;
+            consultationProjects = result.items.filter(p => p.status !== "cancelled");
+            moreConsultationProjects = result.lastPage > 1;
+          } catch (error) {
+            if (handleSessionError(error)) return;
+            projectPickerError = true;
+          }
+        }
+      } else if (tab === "my-consultations" && !badConsultationId) {
+        if (consultationId) consultationDetail = await getClientConsultation(consultationId,lang,signal);
+        else {
+          consultations = await listClientConsultations({lang,page:consultationPage,signal});
+          consultationPage = consultations.page;
+        }
+        if (!active()) return;
+      }
+      if (unreadCount === null) {
+        try {
+          unreadCount = await getUnreadCount(signal);
+        } catch (error) {
+          if (handleSessionError(error)) return;
+          // A failed badge count must not hide working profile/summary data.
+        }
+      }
+    } catch (error) {
+      if (handleSessionError(error)) return;
+      liveError = tab === "project-details" && [403, 404].includes(error?.status)
+        ? ui("Project not found or access is not allowed.", "پروژه پیدا نشد یا اجازه دسترسی به آن را ندارید.")
+        : tab === "my-consultations" && consultationId && [403,404].includes(error?.status)
+          ? ui("Consultation not found or access is not allowed.","مشاوره پیدا نشد یا اجازه دسترسی به آن را ندارید.")
+          : tab === "consultation" && linkedProjectId && [403,404].includes(error?.status)
+            ? ui("The linked project is not available.","پروژه مرتبط در دسترس نیست.")
+            : fail(error);
+    }
+    if (!active()) return;
+    loading = false;
+    draw();
+  }
+
+  function consultationFeedback(message) {
+    const status = root.querySelector("[data-consultation-status]");
+    if (status) status.textContent = message;
+    else feedback(message);
+  }
+  async function sendConsultation(form, f) {
+    if (tab !== "consultation" || pending || loading || liveError || badLinkedProject || !active()) return;
+    const subject = String(f.get("subject") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+    if (!subject || !message) {
+      consultationFeedback(ui("Enter a subject and message.","موضوع و شرح درخواست را وارد کنید."));
+      return;
+    }
+    const selected = String(f.get("client_project_id") ?? "").trim();
+    const project = selected ? projectId(selected) : null;
+    if ((linkedProjectId && project !== linkedProjectId) ||
+        (selected && (!project || !consultationProjects.some(p => p.id === project)))) {
+      consultationFeedback(ui("Select one of your own projects.","یکی از پروژه‌های حساب خود را انتخاب کنید."));
+      return;
+    }
+    let preferred;
+    try { preferred = tehranPreferredAt(String(f.get("preferred_at") ?? "")); }
+    catch {
+      consultationFeedback(ui("Choose a valid future time in Tehran.","یک تاریخ و ساعت معتبر در آینده به وقت تهران انتخاب کنید."));
+      return;
+    }
+    pending = true;
+    const button = form.querySelector('[type="submit"]');
+    button.disabled = true;
+    consultationFeedback(ui("Sending…","در حال ارسال درخواست…"));
+    try {
+      const id = await createClientConsultation({subject,message,client_project_id:project,preferred_at:preferred},signal);
+      if (!active()) return;
+      form.dataset.completed = "true";
+      consultationFeedback(ui("Request sent. Awaiting confirmation.","درخواست ارسال شد و در انتظار تأیید است."));
+      location.hash = consultationHref(id);
+    } catch (error) {
+      if (handleSessionError(error)) return;
+      consultationFeedback(error?.status === 422
+        ? ui("Check the subject, message and preferred time.","موضوع، شرح درخواست و زمان پیشنهادی را بررسی کنید.")
+        : error?.status === 0
+          ? ui("No server response. Check My consultations before retrying.","پاسخی دریافت نشد. قبل از ارسال دوباره، مشاوره‌های من را بررسی کنید.")
+          : fail(error));
+    } finally {
+      pending = false;
+      if (button.isConnected && form.dataset.completed !== "true") button.disabled = false;
+    }
+  }
+  function askConsultationCancel() {
+    const c = consultationDetail;
+    if (tab !== "my-consultations" || !c || c.id !== consultationId || c.status !== "pending" || pending || loading || liveError) return;
+    modal(`<h2>${ui("Cancel this consultation request?","درخواست مشاوره لغو شود؟")}</h2>
+      <p>${consultationTitle(c)}</p>
+      <div class="d-line">${btn("confirm-consultation-cancel",ui("Confirm cancellation","تأیید لغو"))} ${btn("close",ui("Go back","بازگشت"),"d-text")}</div>
+      <p role="status" data-consultation-status></p>`);
+  }
+  async function cancelConsultation() {
+    const c = consultationDetail;
+    if (!active() || tab !== "my-consultations" || !c || c.id !== consultationId || c.status !== "pending" || pending || loading || liveError) return;
+    pending = true;
+    projectBusy(true);
+    consultationFeedback(ui("Cancelling…","در حال لغو درخواست…"));
+    try {
+      await cancelClientConsultation(c.id,signal);
+      if (!active()) return;
+      root.querySelector("dialog")?.close();
+      await loadLive();
+      if (active()) feedback(ui("Consultation cancelled.","درخواست مشاوره لغو شد."));
+    } catch (error) {
+      if (handleSessionError(error)) return;
+      if ([409,422].includes(error?.status)) {
+        root.querySelector("dialog")?.close();
+        await loadLive();
+        if (active()) feedback(ui("Cancellation was not accepted. Check the current status.","لغو پذیرفته نشد؛ وضعیت فعلی را بررسی کنید."));
+      } else consultationFeedback(fail(error));
+    } finally {
+      pending = false;
+      if (active()) projectBusy(false);
+    }
+  }
+
+  function projectForm(p = null) {
+    const edit = !!p;
+    modal(`<h2>${edit ? ui("Edit project", "ویرایش پروژه") : t("newProject")}</h2>
+      <form class="d-fields" data-form="${edit ? "live-project-edit" : "live-project-create"}">
+        <label>${t("projectName")}<input name="title" required maxlength="255" value="${esc(p?.title || "")}"></label>
+        <label>${ui("Description", "توضیحات پروژه")}<textarea name="description" rows="5">${esc(p?.description || "")}</textarea></label>
+        <button type="submit" class="d-btn">${edit ? t("saveChanges") : ui("Create draft", "ایجاد پیش‌نویس")}</button>
+        <p class="d-feedback" role="status" data-project-status></p>
+      </form>`);
+  }
+  function projectConfirmation(kind) {
+    const p = projectDetail;
+    if (!p || pending || loading || liveError) return;
+    const submitProject = kind === "submit";
+    if (submitProject ? p.status !== "draft" : !["draft", "submitted"].includes(p.status)) return;
+    modal(`<h2>${submitProject ? ui("Submit this project?", "پروژه ارسال شود؟") : ui("Cancel this project?", "پروژه لغو شود؟")}</h2>
+      <p><strong>${projectTitle(p)}</strong></p>
+      <p>${submitProject
+        ? ui("After submission you can no longer edit the draft.", "پس از ارسال دیگر امکان ویرایش پیش‌نویس وجود ندارد.")
+        : ui("The project will change to cancelled and cannot be edited.", "وضعیت پروژه به لغو شده تغییر می‌کند و قابل ویرایش نخواهد بود.")}</p>
+      <div class="d-line">${btn("confirm-project-" + kind, submitProject ? ui("Confirm submission", "تأیید ارسال") : ui("Confirm cancellation", "تأیید لغو"))}
+      ${btn("close", ui("Go back", "بازگشت"), "d-text")}</div>
+      <p class="d-feedback" role="status" data-project-status></p>`);
+  }
+  function projectFeedback(message) {
+    const status = root.querySelector("dialog [data-project-status]");
+    if (status) status.textContent = message;
+    else feedback(message);
+  }
+  function projectBusy(value) {
+    root.querySelectorAll("dialog button, dialog input, dialog textarea").forEach(control => {
+      control.disabled = value;
+    });
+  }
+  async function projectMutation(kind, fields = {}) {
+    if (!active() || pending || loading || liveError) return;
+    const p = projectDetail;
+    if (kind === "create") {
+      if (tab !== "projects") return;
+    } else {
+      if (tab !== "project-details" || !p || !selectedProjectId || p.id !== selectedProjectId) return;
+      if (kind === "cancel" ? !["draft", "submitted"].includes(p.status) : p.status !== "draft") return;
+    }
+    if (["create", "edit"].includes(kind) && !String(fields.title ?? "").trim()) {
+      projectFeedback(ui("Enter a project title.", "نام پروژه را وارد کنید."));
+      return;
+    }
+    pending = true;
+    projectBusy(true);
+    projectFeedback(ui("Saving…", "در حال ارسال درخواست…"));
+    try {
+      if (kind === "create") {
+        const id = await createClientProject(fields, signal);
+        if (!active()) return;
+        root.querySelector("dialog")?.close();
+        if (id) {
+          location.hash = projectHref(id);
+          return;
+        }
+        // Success without an ID is still success. Refresh the list; do not
+        // retry the create request or fabricate an ID.
+        projectFilter = "";
+        projectPage = 1;
+        await loadLive();
+        if (active()) feedback(ui("Draft created. Check your project list.", "پیش‌نویس ایجاد شد؛ لیست پروژه‌ها را بررسی کنید."));
+        return;
+      }
+      if (kind === "edit") await updateClientProject(p.id, fields, signal);
+      else if (kind === "submit") await submitClientProject(p.id, signal);
+      else if (kind === "cancel") await cancelClientProject(p.id, signal);
+      else return;
+      if (!active()) return;
+      root.querySelector("dialog")?.close();
+      // Reload the authoritative status and project data after every mutation.
+      await loadLive();
+      if (!active()) return;
+      feedback(kind === "edit" ? ui("Project saved.", "پروژه ذخیره شد.")
+        : kind === "submit" ? ui("Project submitted.", "پروژه ارسال شد.")
+        : ui("Project cancelled.", "پروژه لغو شد."));
+    } catch (error) {
+      if (handleSessionError(error)) return;
+      if (error?.status === 409) {
+        root.querySelector("dialog")?.close();
+        await loadLive();
+        if (active()) feedback(ui("The server rejected this action. Check the latest project status.", "سرور این عملیات را نپذیرفت. وضعیت جدید پروژه را بررسی کنید."));
+      } else if (error?.status === 422) {
+        projectFeedback(ui("Check the title, description and project requirements.", "نام، توضیحات و شرایط پروژه را بررسی کنید."));
+      } else if (kind === "create" && error?.status === 0) {
+        projectFeedback(ui("No server response. Check your project list before retrying to avoid duplicate drafts.", "پاسخی از سرور دریافت نشد. قبل از تکرار درخواست، لیست پروژه‌ها را بررسی کنید تا پیش‌نویس تکراری ایجاد نشود."));
+      } else {
+        projectFeedback(fail(error));
+      }
+    } finally {
+      pending = false;
+      if (active()) projectBusy(false);
+    }
+  }
+
+  async function notificationAction(action, value) {
+    if (!active() || pending) return;
+    pending = true;
+    root.querySelectorAll("[data-action^=live-]").forEach(b => { b.disabled = true; });
+    try {
+      if (action === "live-read") await markNotificationRead(value, lang, signal);
+      if (action === "live-read-all") await markAllNotificationsRead(signal);
+      const page = action === "live-page" ? value : notifications.page;
+      notifications = await getNotifications(lang, page, signal);
+      unreadCount = await getUnreadCount(signal).catch(error => {
+        if (handleSessionError(error)) return null;
+        return null;
+      });
+      if (!active()) return;
+      draw();
+    } catch (error) {
+      if (!handleSessionError(error)) feedback(fail(error));
+    } finally {
+      pending = false;
+      if (active()) root.querySelectorAll("[data-action^=live-]").forEach(b => { b.disabled = false; });
+    }
+  }
+
   root.onclick = async (e) => {
+    if (e.target.closest?.("[data-client-questionnaire],[data-client-project-files],[data-client-ai]")) return;
     if (e.target.closest(".ax-rail a")) drawer(false,false);
     if (e.target.closest(".ax-group summary") && root.classList.contains("ax-mini")) {
       e.preventDefault();
@@ -563,12 +1459,48 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
     const [a, k] = b.dataset.action.split(":"),
       i = Number(k);
     switch (a) {
+      case "reload-live":
+        if (!loading) await loadLive();
+        return;
+      case "live-read":
+      case "live-read-all":
+      case "live-page":
+        if (tab === "notifications" && notifications) await notificationAction(a, i);
+        return;
       case "reset":
         break;
       case "newProject":
-        modal(
-          `<h2>${t("newProject")}</h2><form data-form="project"><label>${t("projectName")}<input name="name" required maxlength="70" pattern=".*[^ ]+.*"></label><label>${t("areaM")}<input type="number" min="1" max="1000000" step="any" name="size" required></label><button class="d-btn">${t("addProject")}</button></form>`,
-        );
+        if (tab === "projects" && !pending && !loading && !liveError) projectForm();
+        return;
+      case "edit-live-project":
+        if (tab === "project-details" && projectDetail?.status === "draft" && !pending && !loading && !liveError) projectForm(projectDetail);
+        return;
+      case "ask-project-submit":
+      case "ask-project-cancel":
+        projectConfirmation(a === "ask-project-submit" ? "submit" : "cancel");
+        return;
+      case "confirm-project-submit":
+      case "confirm-project-cancel":
+        await projectMutation(a === "confirm-project-submit" ? "submit" : "cancel");
+        return;
+      case "ask-consultation-cancel":
+        askConsultationCancel();
+        return;
+      case "confirm-consultation-cancel":
+        await cancelConsultation();
+        return;
+      case "consultation-page":
+        if (tab !== "my-consultations" || consultationId || pending || loading || !Number.isSafeInteger(i) || i < 1 || i > (consultations?.lastPage ?? 0)) return;
+        consultationPage = i;
+        await loadLive();
+        return;
+      case "project-page":
+      case "clear-project-filter":
+        if (tab !== "projects" || pending || loading) return;
+        if (a === "clear-project-filter") { projectFilter = ""; projectPage = 1; }
+        else if (Number.isSafeInteger(i) && i > 0 && i <= (projects?.lastPage ?? 0)) projectPage = i;
+        else return;
+        await loadLive();
         return;
       case "fold":
         setFold(!folded);
@@ -577,7 +1509,7 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         drawer(!root.classList.contains("ax-open"));
         return;
       case "close":
-        root.querySelector("dialog").close();
+        if (!pending) root.querySelector("dialog").close();
         return;
       case "language":
         bar?.querySelector("#language")?.click();
@@ -585,24 +1517,17 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
       case "logout":
         drawer(false);
         modal(
-          `<h2>${t("exitDemo2")}</h2><p>${t("thisClearsAllDemoChanges")}</p>${btn("exit", t("exit"))}`,
+          `<h2>${ui("Sign out?", "از حساب خارج می‌شوید؟")}</h2><p>${ui("You will need to sign in again.", "برای ادامه باید دوباره وارد حساب شوید.")}</p>${btn("exit", ui("Sign out", "خروج"))}`,
         );
         return;
       case "exit":
-        db.projects.splice(initialProjects);
-        Object.assign(s, fresh(), {tour:null, paidAnnual:false});
+        resetPreview();
         history.replaceState(null, "", "#/login");
-        setHeaderAuth(false);
+        logoutClient().catch(() => console.warn("Local session cleared; server logout could not be confirmed."));
         return;
       case "bell":
         location.hash = href("notifications");
         return;
-      case "all":
-        s.events.forEach((v) => (v.read = true));
-        break;
-      case "read":
-        s.events[i].read = !s.events[i].read;
-        break;
       case "copy":
         try {
           await navigator.clipboard.writeText(invite);
@@ -659,20 +1584,6 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         location.hash = result;
         return;
       }
-      case "cancel":
-        s.sessions[i].cancelled = true;
-        s.editing = null;
-        notify("meeting", "my-consultations", "appointmentCancelled");
-        break;
-      case "reschedule":
-      case "bookNew":
-        s.editing = a === "reschedule" ? i : null;
-        location.hash = href("consultation");
-        return;
-      case "abortEdit":
-        s.editing = null;
-        location.hash = href("my-consultations");
-        return;
       case "like":
         if (s.likes.has(i)) s.likes.delete(i);
         else s.likes.add(i);
@@ -681,10 +1592,6 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
           return;
         }
         break;
-      case "project":
-        s.project = i;
-        location.hash = href("project-details");
-        return;
       case "view":
         modal(
           `<h2>${l(db.designs[i].name)}</h2>${pic(db.designs[i])}<div class="d-line">${btn("edit:" + i, t("requestChanges"))}${btn("compare:" + i, title("comparison"), "d-text")}</div>`,
@@ -699,46 +1606,12 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         s.pair = [i, i === 0 ? 1 : 0];
         location.hash = href("comparison");
         return;
-      case "prev":
-        s.step--;
-        break;
-      case "pick":
-        s[s.step ? "style" : "room"] = i;
-        break;
-      case "next":
-        if (s.step < 2) s.step++;
-        else {
-          s.results = ids
-            .filter((j) => db.designs[j].room === s.room)
-            .sort(
-              (a, b) =>
-                Number(db.designs[b].style === s.style) -
-                Number(db.designs[a].style === s.style),
-            );
-          s.pair = [s.results[0], s.results[1] ?? (s.results[0] === 0 ? 1 : 0)];
-          s.step = 0;
-          notify("design", "results", "yourSampleDesignsAreReady");
-          location.hash = href("results");
-          return;
-        }
-        break;
       case "annual":
         s.annual = !s.annual;
         break;
       case "remove":
         s[k] = null;
         break;
-      case "delete":
-        s.uploads.splice(i, 1);
-        break;
-      case "download": {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(s.uploads[i]);
-        a.download = s.uploads[i].name;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-        return;
-      }
       case "sample":
         s.tour = null;
         break;
@@ -746,12 +1619,23 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
     draw();
   };
   root.oninput = (e) => {
+    if (e.target.closest?.("[data-client-questionnaire],[data-client-project-files],[data-client-ai]")) return;
     if (e.target.type === "range")
       e.target.parentElement.style.setProperty("--pos", e.target.value + "%");
   };
   root.onchange = async (e) => {
+    if (e.target.closest?.("[data-client-questionnaire],[data-client-project-files],[data-client-ai]")) return;
     const input = e.target,
       key = input.dataset.file;
+    if (input.name === "live-project-filter") {
+      if (tab !== "projects" || pending || loading) return;
+      const value = input.value;
+      if (value && !PROJECT_STATUSES.includes(value)) return;
+      projectFilter = value;
+      projectPage = 1;
+      await loadLive();
+      return;
+    }
     if (input.name === "project") {
       s.project = +input.value;
       if (!input.closest("dialog")) {
@@ -771,7 +1655,7 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
       file.size > 20 * 1024 * 1024 ||
       !(
         ["image/jpeg", "image/webp", "image/png"].includes(file.type) ||
-        (["files", "plan"].includes(key) && file.type === "application/pdf")
+        (key === "plan" && file.type === "application/pdf")
       )
     ) {
       feedback(
@@ -798,68 +1682,133 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
         );
         return;
       }
-    } else if (key === "files") s.uploads.push(file);
-    else s[key] = file;
+    } else s[key] = file;
     draw();
   };
-  root.onsubmit = (e) => {
+  async function saveSettings(form,f){
+    if(tab!=="settings"||pending||loading||liveError||!active())return;
+    const locale=f.get("locale");
+    if(!["fa","en"].includes(locale)){feedback(ui("Choose a language.","زبان را انتخاب کنید."));return;}
+    pending=true;
+    const button=form.querySelector('[type="submit"]');
+    if(button)button.disabled=true;
+    try{
+      account=await saveAccountLocale(locale,signal);
+      if(!active())return;
+      draw();
+      feedback(account.locale===locale?ui("Account language saved.","زبان حساب ذخیره شد."):ui("The server did not confirm this language. Please check your profile.","سرور این زبان را تأیید نکرد؛ پروفایل را بررسی کنید."));
+    }catch(error){
+      if(!handleSessionError(error))feedback(error?.status===422?ui("The server rejected the selected language or profile details.","سرور زبان انتخاب‌شده یا اطلاعات پروفایل را نپذیرفت."):ui("Could not confirm the saved language. Reload settings and check before retrying.","ذخیره زبان تأیید نشد؛ قبل از تلاش مجدد، تنظیمات را دوباره دریافت کنید."));
+    }finally{pending=false;if(button?.isConnected)button.disabled=false;}
+  }
+  function passwordFeedback(message){
+    const el=root.querySelector("[data-password-status]");
+    if(el)el.textContent=message;else feedback(message);
+  }
+  async function changePassword(form,f){
+    if(tab!=="change-password"||pending||loading||liveError||!active())return;
+    const fields={current_password:f.get("current_password"),password:f.get("password"),password_confirmation:f.get("password_confirmation")};
+    const problem=validatePasswordChange(fields);
+    if(problem){
+      passwordFeedback({
+        required:ui("Fill in all password fields.","همه فیلدهای رمز عبور را پر کنید."),
+        short:ui("Use at least 8 characters for the new password.","رمز عبور جدید حداقل ۸ کاراکتر باشد."),
+        mismatch:ui("The new passwords do not match.","رمز عبور جدید و تکرار آن یکسان نیستند."),
+        same:ui("Choose a password different from your current password.","رمز عبور جدید باید با رمز عبور فعلی متفاوت باشد."),
+      }[problem]);
+      return;
+    }
+    pending=true;
+    const controls=[...form.querySelectorAll("input,button")];
+    const previouslyDisabled=controls.map(el=>el.disabled);
+    controls.forEach(el=>{el.disabled=true;});
+    passwordFeedback(ui("Changing password…","در حال تغییر رمز عبور…"));
+    try{
+      await changeClientPassword(fields);
+      // No secret values in status messages, state, storage, URLs, or logs.
+      form.reset();
+      completePasswordChange();
+    }catch(error){
+      if(!active())return;
+      if(error?.status===401){
+        // A wrong password and an expired JWT can look identical. Verify the
+        // current session with a GET, but never resend the password POST.
+        try{await getCurrentClient(signal);}
+        catch(checkError){
+          if(handleSessionError(checkError))return;
+          if(active())passwordFeedback(ui("Unable to verify your session. Sign in again before retrying.","بررسی نشست ممکن نبود؛ پیش از تلاش مجدد دوباره وارد حساب شوید."));
+          return;
+        }
+        if(active())passwordFeedback(ui("Password change was not accepted. Check your current password and retry.","تغییر رمز عبور پذیرفته نشد؛ رمز فعلی را بررسی و دوباره تلاش کنید."));
+      }else if(handleSessionError(error))return;
+      else if([400,422].includes(error?.status)){
+        const currentInvalid=Object.hasOwn(error.errors || {},"current_password");
+        passwordFeedback(currentInvalid?ui("Check your current password.","رمز عبور فعلی را بررسی کنید."):ui("The server rejected the password details. Check the current password and new password requirements.","سرور اطلاعات رمز عبور را نپذیرفت؛ رمز فعلی و شرایط رمز جدید را بررسی کنید."));
+      }else if(error?.status===0||error?.status>=500){
+        passwordFeedback(ui("The result could not be confirmed. Before retrying, check whether you can sign in with the new password.","نتیجه تغییر رمز تأیید نشد؛ قبل از تلاش مجدد بررسی کنید که آیا با رمز جدید می‌توانید وارد شوید."));
+      }else passwordFeedback(fail(error));
+    }finally{
+      pending=false;
+      controls.forEach((el,i)=>{if(el.isConnected)el.disabled=previouslyDisabled[i];});
+    }
+  }
+  root.onsubmit = async (e) => {
     e.preventDefault();
+    if (e.target.closest?.("[data-client-questionnaire],[data-client-project-files],[data-client-ai]")) return;
     const form = e.target,
       f = new FormData(form);
-    if (form.dataset.form === "project") {
-      const name = esc(f.get("name").trim());
-      if (!name) return;
-      s.project = db.projects.length;
-      db.projects.push({
-        name: [name, name],
-        image: db.projects[0].image,
-        size: Number(f.get("size")),
-        stage: 0,
-        sampleCover: true,
+    if (form.dataset.form === "live-settings") {
+      await saveSettings(form,f);
+      return;
+    }
+    if (form.dataset.form === "live-password") {
+      await changePassword(form,f);
+      return;
+    }
+    if (form.dataset.form === "live-consultation-request") {
+      if (form.dataset.completed !== "true") await sendConsultation(form,f);
+      return;
+    }
+    if (["live-project-create", "live-project-edit"].includes(form.dataset.form)) {
+      await projectMutation(form.dataset.form === "live-project-create" ? "create" : "edit", {
+        title: String(f.get("title") ?? "").trim(),
+        description: String(f.get("description") ?? "").trim(),
       });
-    } else if (form.dataset.form === "book") {
-      const date = f.get("date"),
-        time = f.get("time");
-      if (
-        s.sessions.some(
-          (v, i) =>
-            !v.cancelled &&
-            i !== s.editing &&
-            v.date === date &&
-            v.time === time,
-        )
-      ) {
-        feedback(t("timeAlreadyBooked"));
-        return;
-      }
-      s.sessions[s.editing ?? s.sessions.length] = { date, time };
-      s.editing = null;
-      notify("meeting", "my-consultations", "appointmentSaved");
-      location.hash = href("my-consultations");
       return;
-    } else if (
-      form.dataset.form === "profile" ||
-      form.dataset.form === "prefs"
-    ) {
-      if (form.dataset.form === "profile")
-        for (const k in s.profile) s.profile[k] = f.get(k).trim();
-      else for (const k in s.prefs) s.prefs[k] = f.has(k);
-      draw();
-      feedback(t("savedForThisDemo"));
-      return;
-    } else if (form.dataset.form === "password") {
-      if (f.get("next") !== f.get("confirm"))
-        feedback(t("passwordsDoNotMatch"));
-      else if (f.get("next") === f.get("current"))
-        feedback(t("chooseADifferentPassword"));
-      else {
-        form.reset();
-        feedback(
-          t("validFormatPasswordUnchanged"),
-        );
+    }
+    if (form.dataset.form === "live-profile") {
+      if (pending || !active()) return;
+      const name = String(f.get("name") ?? "").trim();
+      if (!name) { feedback(ui("Enter your name.", "نام خود را وارد کنید.")); return; }
+      pending = true;
+      const submitButton = form.querySelector('[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        await updateClientProfile({ name, phone: String(f.get("phone") ?? "").trim(), locale: f.get("locale") }, signal);
+        if (!active()) return;
+        try {
+          account = await getClientProfile(signal);
+          if (!active()) return;
+          draw();
+          feedback(ui("Profile saved.", "پروفایل با موفقیت ذخیره شد."));
+        } catch (error) {
+          if (handleSessionError(error)) return;
+          liveError = ui("Profile was saved, but the updated data could not be loaded.", "پروفایل ذخیره شد اما دریافت اطلاعات جدید ممکن نبود.");
+          draw();
+        }
+      } catch (error) {
+        if (!handleSessionError(error)) {
+          feedback(error?.status === 422
+            ? ui("Check your name, phone number and language.", "نام، شماره تماس و زبان را بررسی کنید.")
+            : fail(error));
+        }
+      } finally {
+        pending = false;
+        if (submitButton.isConnected) submitButton.disabled = false;
       }
       return;
-    } else if (form.dataset.form === "coupon") {
+    }
+    if (form.dataset.form === "coupon") {
       const valid = f.get("coupon").trim().toUpperCase() === db.coupon.code;
       s.discount = valid ? db.coupon.percent : 0;
       draw();
@@ -885,6 +1834,9 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
     }
     draw();
   };
+  root.addEventListener("cancel", event => {
+    if (pending && event.target.tagName === "DIALOG") event.preventDefault();
+  }, true);
   root.onkeydown = e => {
     if (!root.classList.contains("ax-open")) return;
     if(e.key==="Escape")drawer(false);
@@ -895,8 +1847,10 @@ ${input("city", t("city"))}${save}</form><div class="d-sidecards">${balance()}<d
       if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus()}
     }
   };
-  draw();
+  void loadLive();
   return () => {
+    controller.abort();
+    context.signal?.removeEventListener("abort", abort);
     if(root.classList.contains("ax-open"))drawer(false,false);
     observer.disconnect();
     small.removeEventListener("change",breakpoint);
