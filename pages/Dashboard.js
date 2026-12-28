@@ -35,6 +35,10 @@ import {
   mountClientAiStudio,
   aiStudioHref,
 } from "../components/clientAiStudio.js";
+import { mountClientBilling } from "../components/clientBilling.js";
+import {
+  mountClientBillingHistory,
+} from "../components/clientBillingHistory.js";
 const db = dashboardData();
 
 const labels = (key) => ["en", "fa"].map(lang => dictionary(lang).ui.dashboard[key]);
@@ -236,6 +240,13 @@ const liveTabs = new Set([
   "tour",
   "change-password",
   "studio",
+
+  // Phase 5 — Billing
+  "pricing",
+  "checkout",
+  "payment-result",
+  "transactions",
+"invoices",
 ]);
   const liveTab = liveTabs.has(tab);
   const controller = new AbortController();
@@ -881,6 +892,11 @@ const liveTabs = new Set([
     if (loading) return `<div class="d-box" role="status">${ui("Loading…", "در حال دریافت اطلاعات…")}</div>`;
     if (liveError) return `<div class="d-box"><p role="alert">${esc(liveError)}</p>${btn("reload-live",ui("Try again", "تلاش مجدد"))} ${tab === "project-details" ? link("projects", ui("Back to projects", "بازگشت به پروژه‌ها"), "d-text") : tab === "my-consultations" && consultationId ? link("my-consultations",ui("Back to consultations","بازگشت به مشاوره‌ها"),"d-text") : tab === "consultation" && linkedProjectId ? link("consultation",ui("General consultation","مشاوره عمومی"),"d-text") : ""}</div>`;
     if (liveTab) {
+      if (
+  ["pricing", "checkout", "payment-result"].includes(tab)
+) {
+  return '<div data-client-billing></div>';
+}
       if (tab === "overview") return overview();
       if (tab === "profile") return profileContent();
       if (tab === "notifications") return notificationContent();
@@ -890,6 +906,12 @@ const liveTabs = new Set([
       if (tab === "my-consultations") return consultationsContent();
       if (tab === "comparison") {
   return `<div data-client-ai-comparison></div>`;
+}
+if (
+  tab === "transactions" ||
+  tab === "invoices"
+) {
+  return '<div data-client-billing-history></div>';
 }
       if (tab === "questionnaire") return '<div data-client-questionnaire></div>';
       if (tab === "files") return '<div data-client-project-files></div>';
@@ -1083,6 +1105,44 @@ function draw() {
 
       break;
     }
+    case "pricing":
+case "checkout":
+case "payment-result": {
+
+  const host = root.querySelector(
+    "[data-client-billing]"
+  );
+
+  if (host) {
+    stop = mountClientBilling(host, {
+      lang,
+      signal,
+      tab: tab === "payment-result"
+        ? "checkout"
+        : tab,
+    });
+  }
+
+  break;
+}
+case "transactions":
+case "invoices": {
+
+  const host = root.querySelector(
+    "[data-client-billing-history]"
+  );
+
+  if (host) {
+
+    stop = mountClientBillingHistory(host, {
+      lang,
+      signal,
+      tab,
+    });
+  }
+
+  break;
+}
 
     case "tour": {
 

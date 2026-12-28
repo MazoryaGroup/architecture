@@ -8,7 +8,8 @@ import {
 
 import {
   AI_TYPES,
-  getAiQuota,
+  getAiAvailability,
+canUseAiOperation,
   listAiJobs,
   getAiJob,
   newAiRequestKey,
@@ -158,7 +159,14 @@ export function mountClientAiStudio(
     }
 
     message =
-      error?.status === 429
+  error?.status === 402
+
+    ? t(
+        "Your subscription is inactive or its allowance is exhausted. Check your subscription plans.",
+        "اشتراک شما فعال نیست یا سهمیه آن به پایان رسیده است. پلن‌های اشتراک را بررسی کنید."
+      )
+
+    : error?.status === 429
         ? t(
             "Request limit reached. Please check your remaining quota.",
             "محدودیت درخواست یا سهمیه مصرف به پایان رسیده است."
@@ -193,68 +201,167 @@ export function mountClientAiStudio(
     ].join(":");
   }
 
-  function canRequest(type) {
-    if (
-      busy ||
-      !project ||
-      project.status === "cancelled" ||
-      !quota
-    ) {
-      return false;
-    }
+ function canRequest(type) {
 
-    if (type !== "analysis" && !analysis) {
-      return false;
-    }
-
-    // A previous unresolved request may safely reuse its UUID,
-    // even if the quota has since been exhausted.
-    if (pendingKeys.has(intentKey(type))) {
-      return true;
-    }
-
-    return quota.limits[type].remaining > 0 &&
-      !jobs.some(
-        job =>
-          job.type === type && isAiProcessing(job)
-      );
+  if (
+    !AI_TYPES.includes(type) ||
+    busy ||
+    !project ||
+    project.status === "cancelled" ||
+    !quota
+  ) {
+    return false;
   }
+
+  if (type !== "analysis" && !analysis) {
+    return false;
+  }
+
+  // Recover an unresolved request using the same UUID.
+  if (pendingKeys.has(intentKey(type))) {
+    return true;
+  }
+
+  return canUseAiOperation(quota, type) &&
+
+    !jobs.some(
+      job =>
+        job.type === type &&
+        isAiProcessing(job)
+    );
+}
 
   function quotaHTML() {
-    if (!quota) return "";
+
+  const billingLink = `
+    <a class="d-text" href="#/dashboard/pricing">
+      ${t("Manage subscription", "مدیریت اشتراک")}
+    </a>
+  `;
+
+  if (!quota) {
 
     return `
-      <div class="d-grid d-sub">
-        ${AI_TYPES.map(type => {
-          const item = quota.limits[type];
+      <section class="d-box">
 
-          return `
-            <section class="d-box">
-              <h3>${names[type]}</h3>
-              <strong>
-                ${numbers(item.remaining)}
-                /
-                ${numbers(item.limit)}
-              </strong>
+        <p>
+          ${t(
+            "Subscription quota is unavailable.",
+            "اطلاعات سهمیه اشتراک در دسترس نیست."
+          )}
+        </p>
 
-              <progress
-                max="${Math.max(1, item.limit)}"
-                value="${item.remaining}"
-                aria-label="${names[type]}"
-              ></progress>
+        ${billingLink}
 
-              <small>
-                ${t(
-                  "Remaining in the last 24 hours",
-                  "سهمیه باقی‌مانده در ۲۴ ساعت"
-                )}
-              </small>
-            </section>
-          `;
-        }).join("")}
-      </div>
+      </section>
     `;
   }
+
+  return `
+
+    <section class="d-box">
+
+      <div class="d-line">
+
+        <div>
+
+          <h2>
+            ${t("Your subscription", "اشتراک شما")}
+          </h2>
+
+          ${
+            quota.hasActiveSubscription
+
+              ? `<strong>
+                  ${escape(quota.subscription.title)}
+                </strong>`
+
+              : `<p>
+                  ${t(
+                    "An active subscription is required.",
+                    "برای تولید طرح به اشتراک فعال نیاز دارید."
+                  )}
+                </p>`
+          }
+
+        </div>
+
+        ${billingLink}
+
+      </div>
+
+    </section>
+
+    <div class="d-grid d-sub">
+
+      ${AI_TYPES.map(type => {
+
+        const item = quota.operations[type];
+
+        return `
+
+          <section class="d-box">
+
+            <h3>${names[type]}</h3>
+
+            <strong>
+              ${numbers(item.available)}
+            </strong>
+
+            <p>
+              ${t(
+                "Available now",
+                "سهمیه قابل استفاده"
+              )}
+            </p>
+
+            <progress
+              max="${Math.max(1, item.subscriptionLimit)}"
+              value="${item.subscriptionRemaining}"
+              aria-label="${names[type]} — ${t(
+                "Subscription allowance",
+                "سهمیه اشتراک"
+              )}"
+            ></progress>
+
+            <div class="d-row">
+
+              <span>
+                ${t("Subscription", "سهمیه اشتراک")}
+              </span>
+
+              <strong>
+                ${numbers(item.subscriptionRemaining)}
+                /
+                ${numbers(item.subscriptionLimit)}
+              </strong>
+
+            </div>
+
+            <div class="d-row">
+
+              <span>
+                ${t("Last 24 hours", "سهمیه ۲۴ساعته")}
+              </span>
+
+              <strong>
+                ${numbers(item.dailyRemaining)}
+                /
+                ${numbers(item.dailyLimit)}
+              </strong>
+
+            </div>
+
+          </section>
+
+        `;
+
+      }).join("")}
+
+    </div>
+
+  `;
+}
 
   function generatorForm(type) {
     const labels = {
@@ -608,7 +715,7 @@ export function mountClientAiStudio(
 
     try {
       const [nextQuota, history] = await Promise.all([
-        getAiQuota(signal),
+        getAiAvailability(lang, signal),
         listAiJobs(project.id, {
           page: jobPage,
           signal,
@@ -662,8 +769,12 @@ export function mountClientAiStudio(
       }
 
     } catch (error) {
-      handleError(error);
-    } finally {
+
+  quota = null;
+
+  handleError(error);
+
+} finally {
       busy = false;
 
       if (active()) {
@@ -723,6 +834,7 @@ export function mountClientAiStudio(
     }
 
     const intent = intentKey(type);
+    const wasPending = pendingKeys.has(intent);
 
     const requestKey =
       pendingKeys.get(intent) || newAiRequestKey();
@@ -747,6 +859,7 @@ export function mountClientAiStudio(
     render();
 
     let accepted = false;
+    let recheckQuota = false;
 
     try {
       let job;
@@ -798,14 +911,32 @@ export function mountClientAiStudio(
       accepted = true;
 
     } catch (error) {
-      // Preserve the request key if the response was lost.
-      handleError(error);
-    } finally {
-      busy = false;
-      render();
-    }
 
-    if (accepted && active()) {
+  if (
+    error?.status === 402 ||
+    (
+      !wasPending &&
+      [403, 404, 409, 422, 429].includes(error?.status)
+    )
+  ) {
+
+    pendingKeys.delete(intent);
+  }
+
+  recheckQuota =
+    error?.status === 402 ||
+    error?.status === 429;
+
+  handleError(error);
+
+} finally {
+
+  busy = false;
+
+  render();
+}
+
+   if ((accepted || recheckQuota) && active()) {
       await refresh();
     } else {
       schedule();

@@ -3,14 +3,17 @@ import {
   requestAiPanorama,
   waitForAiJob,
   isAiProcessing,
+  getAiAvailability,
+  canUseAiOperation,
 } from "../code/aiDesignApi.js";
 
+import { clearAccessToken } from "../code/api.js";
 import { projectId } from "../code/clientProjectsApi.js";
 import { aiTourHref } from "./clientAiTour.js";
 
-// =============================================
-// REQUEST MANAGEMENT
-// =============================================
+/* =============================================
+   REQUEST MANAGEMENT
+============================================= */
 
 const requests = new Map();
 
@@ -20,9 +23,18 @@ window.addEventListener("duna:auth-changed", event => {
   }
 });
 
-// =============================================
-// IMAGE TO PANORAMA
-// =============================================
+const esc = value =>
+  String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[ch]);
+
+/* =============================================
+   IMAGE TO PANORAMA
+============================================= */
 
 export function mountClientAiImageToPano(
   host,
@@ -33,12 +45,12 @@ export function mountClientAiImageToPano(
     project,
     job,
     result,
-  } = {}
+  } = {},
 ) {
 
   const fa = lang === "fa";
 
-  const t = (en, faText) => fa ? faText : en;
+  const t = (en, persian) => fa ? persian : en;
 
   const projectID = projectId(project?.id);
   const analysisID = projectId(job?.parent_job_id);
@@ -58,15 +70,18 @@ export function mountClientAiImageToPano(
   }
 
   const controller = new AbortController();
+
   const signal = controller.signal;
 
   const abort = () => controller.abort();
 
-  parentSignal?.addEventListener("abort", abort, {
-    once: true,
-  });
-
   if (parentSignal?.aborted) abort();
+
+  else parentSignal?.addEventListener(
+    "abort",
+    abort,
+    { once: true, signal },
+  );
 
   const identity = JSON.stringify([
     String(owner),
@@ -79,9 +94,20 @@ export function mountClientAiImageToPano(
 
   let busy = false;
   let polling = false;
+
   let message = "";
 
-  const active = () => !signal.aborted;
+  let availability = null;
+  let quotaLoading = false;
+  let quotaError = "";
+
+  const active = () =>
+    !signal.aborted && host.isConnected;
+
+  const number = value =>
+    Number(value).toLocaleString(
+      fa ? "fa-IR" : "en-US",
+    );
 
   const statuses = {
     queued: t("Queued", "در صف انتظار"),
@@ -91,9 +117,150 @@ export function mountClientAiImageToPano(
     cancelled: t("Cancelled", "لغو شده"),
   };
 
-  // =============================================
-  // RENDER
-  // =============================================
+  /* =============================================
+     QUOTA GUARD
+  ============================================= */
+
+  function canGenerate() {
+
+    if (
+      !active() ||
+      busy ||
+      polling ||
+      quotaLoading ||
+      !availability ||
+      request?.job ||
+      project.status === "cancelled"
+    ) {
+      return false;
+    }
+
+    // An unresolved request can retry its existing UUID.
+    if (request?.key) {
+      return true;
+    }
+
+    return canUseAiOperation(
+      availability,
+      "panorama",
+    );
+  }
+
+  function quotaHTML() {
+
+    const pricing = `
+      <a class="d-text" href="#/dashboard/pricing">
+        ${t("Manage subscription", "مدیریت اشتراک")}
+      </a>
+    `;
+
+    const refresh = `
+      <button
+        type="button"
+        class="d-text"
+        data-i2p-action="quota"
+        ${quotaLoading || busy ? "disabled" : ""}
+      >
+        ${t("Refresh quota", "بروزرسانی سهمیه")}
+      </button>
+    `;
+
+    if (quotaLoading) {
+
+      return `
+        <p role="status">
+          ${t(
+            "Checking generation allowance…",
+            "در حال بررسی سهمیه تولید…",
+          )}
+        </p>
+      `;
+    }
+
+    if (!availability) {
+
+      return `
+        <p>${esc(quotaError || t(
+          "Quota information is unavailable.",
+          "اطلاعات سهمیه در دسترس نیست.",
+        ))}</p>
+
+        ${refresh}
+
+        ${pricing}
+      `;
+    }
+
+    const quota = availability.operations.panorama;
+
+    return `
+      <div class="d-sub">
+
+        ${
+          !availability.hasActiveSubscription
+
+            ? `<p>
+                ${t(
+                  "An active subscription is required.",
+                  "برای تولید پانوراما به اشتراک فعال نیاز دارید.",
+                )}
+              </p>`
+
+            : ""
+        }
+
+        <div class="d-row">
+
+          <span>
+            ${t("Available panoramas", "پانورامای قابل تولید")}
+          </span>
+
+          <strong>
+            ${number(quota.available)}
+          </strong>
+
+        </div>
+
+        <div class="d-row">
+
+          <span>
+            ${t("Subscription quota", "سهمیه اشتراک")}
+          </span>
+
+          <strong>
+            ${number(quota.subscriptionRemaining)}
+            /
+            ${number(quota.subscriptionLimit)}
+          </strong>
+
+        </div>
+
+        <div class="d-row">
+
+          <span>
+            ${t("24-hour quota", "سهمیه ۲۴ساعته")}
+          </span>
+
+          <strong>
+            ${number(quota.dailyRemaining)}
+            /
+            ${number(quota.dailyLimit)}
+          </strong>
+
+        </div>
+
+        <div class="d-line d-sub">
+          ${pricing}
+          ${refresh}
+        </div>
+
+      </div>
+    `;
+  }
+
+  /* =============================================
+     RENDER
+  ============================================= */
 
   function render() {
 
@@ -108,182 +275,239 @@ export function mountClientAiImageToPano(
         <h2>
           ${t(
             "Create 360° panorama",
-            "ساخت پانورامای ۳۶۰ درجه"
+            "ساخت پانورامای ۳۶۰ درجه",
           )}
         </h2>
 
         <p>
           ${t(
             "Create an interactive panoramic view using this generated design as the reference image.",
-            "با استفاده از این تصویر طراحی‌شده، یک نمای پانورامای تعاملی تولید کنید."
+            "با استفاده از این تصویر طراحی‌شده، یک نمای پانورامای تعاملی تولید کنید.",
           )}
         </p>
 
-        ${message ? `
-          <p role="status" aria-live="polite">
-            ${message}
-          </p>
-        ` : ""}
+        ${quotaHTML()}
 
-        ${current ? `
+        ${
+          message
 
-          <div class="d-line d-sub">
+            ? `<p role="status" aria-live="polite">
+                ${esc(message)}
+              </p>`
 
-            <strong dir="ltr">#${current.id}</strong>
+            : ""
+        }
 
-            <span class="d-tag">
-              ${statuses[current.status]}
-            </span>
+        ${
+          current
 
-          </div>
+            ? `
 
-          ${current.status === "completed" ? `
+              <div class="d-line d-sub">
 
-            <a
-              class="d-btn"
-              href="${aiTourHref(projectID, current.id)}"
-            >
-              ${t(
-                "Explore 360° panorama",
-                "مشاهده پانورامای ۳۶۰ درجه"
-              )}
-            </a>
+                <strong dir="ltr">#${current.id}</strong>
 
-          ` : ""}
+                <span class="d-tag">
+                  ${statuses[current.status]}
+                </span>
 
-          ${isAiProcessing(current) ? `
+              </div>
 
-            <p role="status">
-              ${t(
-                "Your panorama is being generated.",
-                "پانورامای شما در حال تولید است."
-              )}
-            </p>
+              ${
+                current.status === "completed"
 
-            <button
-              type="button"
-              class="d-text"
-              data-i2p-action="check"
-              ${polling || busy ? "disabled" : ""}
-            >
-              ${polling
-                ? t("Checking status…", "در حال بررسی وضعیت…")
-                : t("Check status", "بررسی وضعیت")
+                  ? `<a
+                      class="d-btn"
+                      href="${aiTourHref(projectID, current.id)}"
+                    >
+                      ${t(
+                        "Explore 360° panorama",
+                        "مشاهده پانورامای ۳۶۰ درجه",
+                      )}
+                    </a>`
+
+                  : ""
               }
-            </button>
 
-          ` : ""}
+              ${
+                isAiProcessing(current)
 
-          ${["failed", "cancelled"].includes(
-            current.status
-          ) ? `
+                  ? `
+                    <p role="status">
+                      ${t(
+                        "Your panorama is being generated.",
+                        "پانورامای شما در حال تولید است.",
+                      )}
+                    </p>
 
-            <button
-              type="button"
-              class="d-text"
-              data-i2p-action="retry"
-            >
-              ${t(
-                "Start a new request",
-                "ایجاد درخواست جدید"
-              )}
-            </button>
+                    <button
+                      type="button"
+                      class="d-text"
+                      data-i2p-action="check"
+                      ${polling || busy ? "disabled" : ""}
+                    >
+                      ${
+                        polling
+                          ? t(
+                              "Checking status…",
+                              "در حال بررسی وضعیت…",
+                            )
+                          : t("Check status", "بررسی وضعیت")
+                      }
+                    </button>
+                  `
 
-          ` : ""}
+                  : ""
+              }
 
-        ` : `
+              ${
+                ["failed", "cancelled"].includes(current.status)
 
-          <form data-i2p-form>
+                  ? `
+                    <button
+                      type="button"
+                      class="d-text"
+                      data-i2p-action="retry"
+                      ${busy || polling ? "disabled" : ""}
+                    >
+                      ${t(
+                        "Start a new request",
+                        "ایجاد درخواست جدید",
+                      )}
+                    </button>
+                  `
 
-            <fieldset ${busy ? "disabled" : ""}>
+                  : ""
+              }
 
-              <div class="d-sub">
+            `
 
-                <label>
+            : `
 
-                  <input
-                    type="checkbox"
-                    name="consent"
-                    required
-                  >
+              <form data-i2p-form>
 
-                  ${t(
-                    "I consent to AI panorama generation and the use of my available generation quota.",
-                    "با تولید پانوراما توسط هوش مصنوعی و مصرف سهمیه تولید خود موافقم."
-                  )}
+                <fieldset ${canGenerate() ? "" : "disabled"}>
 
-                </label>
+                  <div class="d-sub">
 
-              </div>
+                    <label>
 
-              <div class="d-sub">
+                      <input
+                        type="checkbox"
+                        name="consent"
+                        required
+                      >
 
-                <label>
+                      ${t(
+                        "I consent to AI panorama generation and the use of my available generation quota.",
+                        "با تولید پانوراما توسط هوش مصنوعی و مصرف سهمیه تولید خود موافقم.",
+                      )}
 
-                  <input
-                    type="checkbox"
-                    name="share_reference_image"
-                    required
-                  >
+                    </label>
 
-                  ${t(
-                    "I consent to sending this generated image to Skybox AI as a reference.",
-                    "با ارسال این تصویر طراحی‌شده به سرویس Skybox AI به‌عنوان تصویر مرجع موافقم."
-                  )}
+                  </div>
 
-                </label>
+                  <div class="d-sub">
 
-              </div>
+                    <label>
 
-              <div class="d-sub">
+                      <input
+                        type="checkbox"
+                        name="share_reference_image"
+                        required
+                      >
 
-                <button
-                  type="submit"
-                  class="d-btn"
-                  ${busy ? "disabled" : ""}
-                >
+                      ${t(
+                        "I consent to sending this generated image to Skybox AI as a reference.",
+                        "با ارسال این تصویر طراحی‌شده به سرویس Skybox AI به‌عنوان تصویر مرجع موافقم.",
+                      )}
 
-                  ${busy
-                    ? t(
-                        "Submitting request…",
-                        "در حال ارسال درخواست…"
-                      )
-                    : t(
-                        "Generate 360° panorama",
-                        "تولید پانورامای ۳۶۰ درجه"
-                      )
-                  }
+                    </label>
 
-                </button>
+                  </div>
 
-              </div>
+                  <div class="d-sub">
 
-            </fieldset>
+                    <button
+                      type="submit"
+                      class="d-btn"
+                      ${canGenerate() ? "" : "disabled"}
+                    >
 
-          </form>
+                      ${
+                        busy
 
-        `}
+                          ? t(
+                              "Submitting request…",
+                              "در حال ارسال درخواست…",
+                            )
+
+                          : request?.key
+
+                            ? t(
+                                "Retry previous request",
+                                "تلاش مجدد درخواست قبلی",
+                              )
+
+                            : t(
+                                "Generate 360° panorama",
+                                "تولید پانورامای ۳۶۰ درجه",
+                              )
+                      }
+
+                    </button>
+
+                  </div>
+
+                </fieldset>
+
+              </form>
+
+            `
+        }
 
       </section>
-
     `;
   }
 
-  // =============================================
-  // ERROR HANDLING
-  // =============================================
+  /* =============================================
+     ERROR HANDLING
+  ============================================= */
 
   function handleError(error) {
 
     if (!active()) return;
 
+    if (
+      error?.status === 401 ||
+
+      (
+        error?.status === 403 &&
+        /inactive/i.test(error.message ?? "")
+      )
+    ) {
+
+      clearAccessToken();
+
+      return;
+    }
+
     switch (error?.status) {
+
+      case 402:
+
+        message = t(
+          "An active subscription and sufficient quota are required.",
+          "اشتراک فعال و سهمیه کافی برای تولید پانوراما لازم است.",
+        );
+
+        break;
 
       case 429:
 
         message = t(
           "Your generation limit has been reached. Please try again later.",
-          "محدودیت درخواست تولید شما تکمیل شده است. بعداً دوباره تلاش کنید."
+          "محدودیت درخواست تولید شما تکمیل شده است. بعداً دوباره تلاش کنید.",
         );
 
         break;
@@ -291,8 +515,8 @@ export function mountClientAiImageToPano(
       case 422:
 
         message = t(
-          "The request is not available. Check the reference image and Skybox Model 4 configuration.",
-          "درخواست قابل انجام نیست. تصویر مرجع و تنظیمات Skybox Model 4 باید بررسی شوند."
+          "Check the reference image and Skybox Model 4 configuration.",
+          "تصویر مرجع و تنظیمات Skybox Model 4 باید بررسی شوند.",
         );
 
         break;
@@ -301,7 +525,7 @@ export function mountClientAiImageToPano(
 
         message = t(
           "The panorama service is currently unavailable.",
-          "سرویس تولید پانوراما فعلاً در دسترس نیست."
+          "سرویس تولید پانوراما فعلاً در دسترس نیست.",
         );
 
         break;
@@ -310,7 +534,7 @@ export function mountClientAiImageToPano(
 
         message = t(
           "Status monitoring stopped. Your generation may still be running.",
-          "بررسی وضعیت متوقف شد؛ ممکن است تولید پانوراما همچنان ادامه داشته باشد."
+          "بررسی وضعیت متوقف شد؛ ممکن است تولید پانوراما همچنان ادامه داشته باشد.",
         );
 
         break;
@@ -319,16 +543,65 @@ export function mountClientAiImageToPano(
 
         message = t(
           "Unable to complete the request. Please check the status or try again.",
-          "انجام درخواست امکان‌پذیر نبود. وضعیت را بررسی کنید یا دوباره تلاش کنید."
+          "انجام درخواست امکان‌پذیر نبود. وضعیت را بررسی کنید یا دوباره تلاش کنید.",
         );
 
         break;
     }
   }
 
-  // =============================================
-  // MONITOR PANORAMA JOB
-  // =============================================
+  /* =============================================
+     REFRESH SUBSCRIPTION QUOTA
+  ============================================= */
+
+  async function refreshAvailability() {
+
+    if (
+      !active() ||
+      busy ||
+      quotaLoading
+    ) return;
+
+    quotaLoading = true;
+
+    quotaError = "";
+    availability = null;
+
+    render();
+
+    try {
+
+      const current = await getAiAvailability(
+        lang,
+        signal,
+      );
+
+      if (!active()) return;
+
+      availability = current;
+
+    } catch (error) {
+
+      if (!active()) return;
+
+      quotaError = t(
+        "Unable to load your generation allowance.",
+        "دریافت سهمیه تولید امکان‌پذیر نیست.",
+      );
+
+      handleError(error);
+
+    } finally {
+
+      quotaLoading = false;
+
+      render();
+    }
+  }
+
+  /* =============================================
+     MONITOR PANORAMA JOB
+  ============================================= */
 
   async function monitor() {
 
@@ -340,6 +613,7 @@ export function mountClientAiImageToPano(
     ) return;
 
     polling = true;
+
     message = "";
 
     render();
@@ -362,14 +636,16 @@ export function mountClientAiImageToPano(
               updated.type !== "panorama" ||
               updated.parent_job_id !== analysisID
             ) {
-              throw new Error("Unexpected panorama job.");
+              throw new Error(
+                "Unexpected panorama job.",
+              );
             }
 
             currentRequest.job = updated;
 
             render();
           },
-        }
+        },
       );
 
     } catch (error) {
@@ -380,27 +656,37 @@ export function mountClientAiImageToPano(
 
       polling = false;
 
-      if (active()) render();
+      if (active()) {
+
+        render();
+
+        if (!isAiProcessing(currentRequest.job)) {
+
+          void refreshAvailability();
+        }
+      }
     }
   }
 
-  // =============================================
-  // GENERATE IMAGE TO PANORAMA
-  // =============================================
+  /* =============================================
+     GENERATE IMAGE TO PANORAMA
+  ============================================= */
 
   async function generate() {
 
-    if (!active() || busy || request?.job) return;
+    if (!canGenerate()) return;
+
+    const wasPending = Boolean(request?.key);
+
+    let recheckQuota = false;
 
     busy = true;
+
     message = "";
 
     render();
 
     try {
-
-      // Use the same key if an earlier request
-      // was interrupted or its response was lost.
 
       if (!request) {
 
@@ -427,14 +713,38 @@ export function mountClientAiImageToPano(
           shareReferenceImage: true,
 
           signal,
-        }
+        },
       );
 
       if (!active()) return;
 
       request.job = panorama;
 
+      recheckQuota = true;
+
     } catch (error) {
+
+      if (!active()) return;
+
+      if (
+        error?.status === 402 ||
+
+        (
+          !wasPending &&
+          [403, 404, 409, 422, 429].includes(
+            error?.status,
+          )
+        )
+      ) {
+
+        requests.delete(identity);
+
+        request = null;
+      }
+
+      recheckQuota =
+        error?.status === 402 ||
+        error?.status === 429;
 
       handleError(error);
 
@@ -442,7 +752,12 @@ export function mountClientAiImageToPano(
 
       busy = false;
 
-      if (active()) render();
+      render();
+    }
+
+    if (active() && recheckQuota) {
+
+      void refreshAvailability();
     }
 
     if (request?.job && active()) {
@@ -451,14 +766,14 @@ export function mountClientAiImageToPano(
     }
   }
 
-  // =============================================
-  // FORM EVENTS
-  // =============================================
+  /* =============================================
+     FORM EVENTS
+  ============================================= */
 
   host.addEventListener("submit", event => {
 
     const form = event.target.closest(
-      "[data-i2p-form]"
+      "[data-i2p-form]",
     );
 
     if (!form) return;
@@ -466,7 +781,10 @@ export function mountClientAiImageToPano(
     event.preventDefault();
     event.stopPropagation();
 
-    if (busy || !form.reportValidity()) return;
+    if (
+      !canGenerate() ||
+      !form.reportValidity()
+    ) return;
 
     const consent = form.elements
       .namedItem("consent").checked;
@@ -480,31 +798,38 @@ export function mountClientAiImageToPano(
 
   }, { signal });
 
-  // =============================================
-  // ACTION EVENTS
-  // =============================================
+  /* =============================================
+     ACTION EVENTS
+  ============================================= */
 
   host.addEventListener("click", event => {
 
     const button = event.target.closest(
-      "[data-i2p-action]"
+      "[data-i2p-action]",
     );
 
-    if (!button) return;
+    if (
+      !button ||
+      !host.contains(button) ||
+      button.disabled
+    ) return;
 
     const action = button.dataset.i2pAction;
 
-    if (action === "check") {
+    if (action === "quota") {
+
+      void refreshAvailability();
+
+    } else if (action === "check") {
 
       void monitor();
-    }
 
-    if (
+    } else if (
       action === "retry" &&
       !busy &&
       !polling &&
       ["failed", "cancelled"].includes(
-        request?.job?.status
+        request?.job?.status,
       )
     ) {
 
@@ -514,34 +839,27 @@ export function mountClientAiImageToPano(
 
       message = "";
 
-      render();
+      void refreshAvailability();
     }
 
   }, { signal });
 
-  // =============================================
-  // INITIALIZATION
-  // =============================================
+  /* =============================================
+     INITIALIZATION
+  ============================================= */
 
   render();
+
+  void refreshAvailability();
 
   if (isAiProcessing(request?.job)) {
 
     void monitor();
   }
 
-  // =============================================
-  // CLEANUP
-  // =============================================
+  /* =============================================
+     CLEANUP
+  ============================================= */
 
-  return () => {
-
-    controller.abort();
-
-    parentSignal?.removeEventListener(
-      "abort",
-      abort
-    );
-
-  };
+  return abort;
 }

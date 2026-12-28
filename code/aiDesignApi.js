@@ -1,5 +1,6 @@
 import { apiRequest, ApiError } from "./api.js";
 import { projectId } from "./clientProjectsApi.js";
+import { getCurrentSubscription } from "./billingApi.js";
 
 export const AI_TYPES = Object.freeze([
   "analysis",
@@ -241,6 +242,94 @@ export async function requestAiAnalysis(
   }
 
   return job;
+}
+/* =============================================
+   SUBSCRIPTION + DAILY AI AVAILABILITY
+============================================= */
+
+export async function getAiAvailability(
+  lang = "en",
+  signal,
+) {
+
+  const [daily, current] = await Promise.all([
+
+    getAiQuota(signal),
+
+    getCurrentSubscription(lang, signal),
+
+  ]);
+
+  signal?.throwIfAborted();
+
+  const hasActiveSubscription =
+    current.has_active_subscription === true &&
+    current.subscription?.is_active === true &&
+    current.subscription?.status === "active";
+
+  const subscription = hasActiveSubscription
+
+    ? current.subscription
+
+    : null;
+
+  const operations = {};
+
+  for (const type of AI_TYPES) {
+
+    const dailyQuota = daily.limits[type];
+
+    const subscriptionQuota =
+      subscription?.quotas?.[type] ?? null;
+
+    const subscriptionRemaining =
+      subscriptionQuota?.remaining ?? 0;
+
+    operations[type] = {
+
+      dailyLimit: dailyQuota.limit,
+
+      dailyRemaining: dailyQuota.remaining,
+
+      subscriptionLimit:
+        subscriptionQuota?.limit ?? 0,
+
+      subscriptionRemaining,
+
+      available: Math.min(
+        dailyQuota.remaining,
+        subscriptionRemaining,
+      ),
+
+    };
+  }
+
+  return {
+
+    hasActiveSubscription,
+
+    subscription,
+
+    daily,
+
+    operations,
+
+  };
+}
+
+export function canUseAiOperation(
+  availability,
+  type,
+) {
+
+  return (
+    AI_TYPES.includes(type) &&
+    availability?.hasActiveSubscription === true &&
+    Number.isSafeInteger(
+      availability.operations?.[type]?.available,
+    ) &&
+    availability.operations[type].available > 0
+  );
 }
 
 /* =============================================

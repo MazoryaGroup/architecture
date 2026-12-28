@@ -31,17 +31,32 @@ export function projectIdFromHash(hash, parameter = "id") {
 export function safeDashboardTarget(target) {
   if (typeof target !== "string") return "dashboard";
 
+  // Standard dashboard routes
   if (/^dashboard(?:\/[a-z0-9-]+)?$/.test(target)) {
     return target;
   }
 
+  // Subscription checkout / Zarinpal callback
+  const checkout =
+    /^dashboard\/checkout\?order_id=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i
+      .exec(target);
+
+  if (checkout) {
+    return "dashboard/checkout?order_id=" +
+      checkout[1].toLowerCase();
+  }
+
+  // Project and consultation details
   const match =
     /^(dashboard\/(?:project-details|my-consultations))\?id=([1-9]\d*)$/
       .exec(target);
 
+  // Project-linked dashboard routes
   const linked =
-  /^(dashboard\/(?:consultation|questionnaire|files|studio|results|tour|comparison))\?project_id=([1-9]\d*)$/.exec(target);
+    /^(dashboard\/(?:consultation|questionnaire|files|studio|results|tour|comparison))\?project_id=([1-9]\d*)$/
+      .exec(target);
 
+  // AI virtual tour
   const tour =
     /^dashboard\/tour\?project_id=([1-9]\d*)&job_id=([1-9]\d*)$/
       .exec(target);
@@ -50,18 +65,25 @@ export function safeDashboardTarget(target) {
 
   const linkedId = linked && projectId(linked[2]);
 
-  if (id) return match[1] + "?id=" + id;
+  if (id) {
+    return match[1] + "?id=" + id;
+  }
 
-  if (linkedId) return linked[1] + "?project_id=" + linkedId;
+  if (linkedId) {
+    return linked[1] + "?project_id=" + linkedId;
+  }
 
-  if (tour && projectId(tour[1]) && projectId(tour[2])) {
+  if (
+    tour &&
+    projectId(tour[1]) &&
+    projectId(tour[2])
+  ) {
     return "dashboard/tour?project_id=" + tour[1] +
       "&job_id=" + tour[2];
   }
 
   return "dashboard";
 }
-
 function label(value, key, lang) {
   return string(value?.[key + "_" + lang]) ||
     localized(value?.[key], lang) || string(value?.[key + "_" + (lang === "fa" ? "en" : "fa")]);
