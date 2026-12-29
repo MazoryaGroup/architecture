@@ -224,13 +224,23 @@ export async function getAiQuota(signal) {
 
 export async function requestAiAnalysis(
   project,
-  { requestKey, consent, signal } = {}
+  {
+    requestKey,
+    consent,
+    shareProjectMedia = false,
+    signal,
+  } = {}
 ) {
   const body = await apiRequest(
     `${projectPath(project)}/analysis`,
     {
       method: "POST",
-      data: validateRequest(requestKey, consent),
+
+      data: {
+        ...validateRequest(requestKey, consent),
+        share_project_media: shareProjectMedia === true,
+      },
+
       signal,
     }
   );
@@ -397,18 +407,25 @@ export async function getAiJob(project, job, signal) {
 /* =============================================
    GENERATE CONCEPT IMAGE
 ============================================= */
-
 export async function requestAiImage(
   project,
   analysis,
-  { requestKey, consent, signal } = {}
+  {
+    requestKey,
+    consent,
+    shareProjectMedia = false,
+    signal,
+  } = {}
 ) {
   const body = await apiRequest(
     `${jobPath(project, analysis)}/image`,
     {
       method: "POST",
 
-      data: validateRequest(requestKey, consent),
+      data: {
+        ...validateRequest(requestKey, consent),
+        share_project_media: shareProjectMedia === true,
+      },
 
       signal,
     }

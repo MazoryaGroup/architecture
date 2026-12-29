@@ -1,7 +1,3 @@
-/* =============================================
-   DUNA DESIGN — BILLING
-============================================= */
-
 .dbill {
   display: grid;
   gap: 20px;
@@ -41,16 +37,12 @@
   align-items: center;
   gap: 16px;
   padding-block: 12px;
-  border-bottom: 1px solid var(--line, #E4DFD5);
+  border-bottom: 1px solid var(--line, #e4dfd5);
 }
-
-/* =============================================
-   BUTTONS
-============================================= */
 
 .dbill-button {
   background: var(--primary, #362706);
-  color: var(--surface, #FFFDF8);
+  color: var(--surface, #fffdf8);
   border: 1px solid transparent;
   border-radius: 8px;
   padding: 12px 20px;
@@ -82,22 +74,17 @@
   gap: 16px;
 }
 
-/* =============================================
-   PAYMENT STATUS
-============================================= */
-
 .dbill-status {
   display: inline-block;
   border-radius: 6px;
   padding: 6px 12px;
-  background: var(--warm, #EEE4D3);
-  color: var(--primary, #362706);
+  background: #f4ead8;
 }
 
 .dbill-status[data-status="paid"],
 .dbill-success {
   color: #236342;
-  background: #E5EFE6;
+  background: #e6f2e7;
 }
 
 .dbill-success,
@@ -108,13 +95,13 @@
 }
 
 .dbill-error {
-  color: #8C2525;
-  background: #FBE8E8;
+  color: #8c2525;
+  background: #fbe8e8;
 }
 
 .dbill-sandbox {
-  color: #795B14;
-  background: #F6EDDA;
+  color: #795b14;
+  background: #fff3cd;
 }
 
 .dbill-muted {
@@ -125,10 +112,6 @@
 .dbill-details {
   overflow-wrap: anywhere;
 }
-
-/* =============================================
-   CHECKOUT
-============================================= */
 
 .dbill-checkout {
   display: grid;
@@ -144,18 +127,13 @@
     grid-template-columns: 1fr;
   }
 }
-
-/* =============================================
-   TRANSACTION HISTORY
-============================================= */
-
 .dbill-history-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
   padding-block: 22px;
-  border-bottom: 1px solid var(--line, #E4DFD5);
+  border-bottom: 1px solid var(--line, #e4dfd5);
 }
 
 .dbill-history-row:last-child {
@@ -182,21 +160,13 @@
   gap: 10px;
 }
 
-/* =============================================
-   PAYMENT MODE
-============================================= */
-
 .dbill-mode {
-  background: #F6EDDA;
-  color: #795B14;
+  background: #fff3cd;
+  color: #795b14;
   padding: 4px 10px;
   border-radius: 5px;
   font-size: .8em;
 }
-
-/* =============================================
-   PAGINATION
-============================================= */
 
 .dbill-pagination {
   display: flex;
@@ -208,10 +178,6 @@
 .dbill-invoice-detail {
   overflow-wrap: anywhere;
 }
-
-/* =============================================
-   MOBILE
-============================================= */
 
 @media (max-width: 640px) {
 
@@ -226,5 +192,4 @@
   .dbill-pagination {
     gap: 8px;
   }
-
 }

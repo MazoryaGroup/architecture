@@ -367,20 +367,20 @@ export function mountClientAiStudio(
     const labels = {
 
       analysis: [
-        t("Analyze questionnaire", "تحلیل پرسشنامه"),
-        t(
-          "I agree to send my questionnaire answers to OpenAI for analysis.",
-          "با ارسال پاسخ‌های پرسشنامه به OpenAI برای تحلیل موافقم."
-        ),
-      ],
+  t("Analyze questionnaire", "تحلیل پرسشنامه"),
+  t(
+    "I agree to send my questionnaire answers, uploaded property photos and design reference images (if provided) to OpenAI for design analysis.",
+    "با ارسال پاسخ‌های پرسشنامه، تصاویر محیط فعلی و تصاویر مرجع طراحی (در صورت بارگذاری) به OpenAI برای تحلیل طراحی موافقم."
+  ),
+],
 
       image: [
-        t("Generate image", "تولید تصویر"),
-        t(
-          "I agree to use OpenAI to generate a concept image.",
-          "با استفاده از OpenAI برای تولید تصویر پیشنهادی موافقم."
-        ),
-      ],
+  t("Generate image", "تولید تصویر"),
+  t(
+    "I agree to send the design prompt, uploaded property photos and design reference images (if provided) to OpenAI to generate a personalized redesign.",
+    "با ارسال پرامپت طراحی، تصاویر محیط فعلی و تصاویر مرجع طراحی (در صورت بارگذاری) به OpenAI برای تولید طرح اختصاصی موافقم."
+  ),
+],
 
       panorama: [
         t("Generate panorama", "تولید پانوراما"),
@@ -842,10 +842,18 @@ export function mountClientAiStudio(
     pendingKeys.set(intent, requestKey);
 
     const options = {
-      requestKey,
-      consent: true,
-      signal,
-    };
+  requestKey,
+  consent: true,
+  signal,
+
+  ...(
+    type === "analysis" || type === "image"
+      ? {
+          shareProjectMedia: true,
+        }
+      : {}
+  ),
+};
 
     busy = true;
 

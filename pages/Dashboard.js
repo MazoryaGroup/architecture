@@ -343,9 +343,9 @@ const liveTabs = new Set([
       ${item("overview")}
       ${group("projects",title("projects"),["projects","designs"])}
       ${group("studio",title("studio"),["studio","questionnaire","results","comparison","tour"])}
-      ${item("favorites")}${item("files")}<hr>
+      
       ${group("consultation",t("consultations"),["consultation","my-consultations"])}
-      ${item("messages")}<hr>
+      
       ${group("pricing",t("billing"),["pricing","transactions","invoices"])}
       ${item("referral")}
       ${group("settings",title("settings"),["profile","settings","change-password"])}
