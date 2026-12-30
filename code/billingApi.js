@@ -359,17 +359,90 @@ function normalizePayment(payment) {
   };
 }
 
+export function referralDiscountQuote(
+  originalToman,
+  discountPercent
+) {
+  const original = integer(originalToman);
+  const percent = integer(discountPercent);
+
+  if (percent > 99) throw invalid();
+
+  const discount = Number(
+    BigInt(original) * BigInt(percent) / 100n
+  );
+
+  return {
+    original_price_toman: original,
+    discount_toman: discount,
+    price_toman: original - discount,
+  };
+}
+
 function normalizeOrder(order) {
   record(order);
 
+  const original = money(
+    order.original_price_rial,
+    order.original_price_toman
+  );
+
+  const discount = money(
+    order.discount_rial,
+    order.discount_toman
+  );
+
+  const final = money(
+    order.price_rial,
+    order.price_toman
+  );
+
+  const percent = integer(order.discount_percent);
+
+  const rewardId = order.referral_reward_id === null
+    ? null
+    : integer(order.referral_reward_id, 1);
+
+  const quote = referralDiscountQuote(
+    original.price_toman,
+    percent
+  );
+
+  if (
+    final.price_rial < 10 ||
+    original.price_rial - discount.price_rial !== final.price_rial ||
+    quote.discount_toman !== discount.price_toman ||
+    quote.price_toman !== final.price_toman ||
+    (
+      rewardId === null &&
+      (percent !== 0 || discount.price_rial !== 0)
+    ) ||
+    (
+      rewardId !== null &&
+      (percent < 1 || discount.price_rial < 10)
+    )
+  ) {
+    throw invalid();
+  }
+
   const result = {
+
     id: responseUuid(order.id),
     plan_id: integer(order.plan_id, 1),
 
     title_fa: string(order.title_fa),
     title_en: string(order.title_en),
 
-    ...money(order.price_rial, order.price_toman),
+    ...final,
+
+    original_price_rial: original.price_rial,
+    original_price_toman: original.price_toman,
+
+    discount_percent: percent,
+    discount_rial: discount.price_rial,
+    discount_toman: discount.price_toman,
+
+    referral_reward_id: rewardId,
 
     duration_days: integer(order.duration_days, 1),
 
@@ -381,12 +454,35 @@ function normalizeOrder(order) {
 
     limits: limits(order.limits),
 
+    replaces_subscription_id:
+      order.replaces_subscription_id === null
+        ? null
+        : integer(order.replaces_subscription_id, 1),
+
+    carryover: limits(order.carryover),
+
     payment: normalizePayment(order.payment),
 
     expires_at: date(order.expires_at),
     paid_at: date(order.paid_at, true),
     created_at: date(order.created_at),
   };
+
+  if (
+    (
+      result.replaces_subscription_id !== null &&
+      result.replaces_subscription_id === result.subscription_id
+    ) ||
+    (
+      (
+        result.status !== "paid" ||
+        result.replaces_subscription_id === null
+      ) &&
+      OPERATIONS.some(key => result.carryover[key] !== 0)
+    )
+  ) {
+    throw invalid();
+  }
 
   if (
     result.status === "paid" &&
@@ -415,7 +511,12 @@ export async function createSubscriptionOrder(
   planId,
   requestKey,
   signal,
+  referralRewardId = null,
 ) {
+  const selectedReward = referralRewardId === null
+    ? null
+    : integer(referralRewardId, 1);
+
   const data = unwrap(
     await apiRequest("/client/subscription-orders", {
       method: "POST",
@@ -425,11 +526,21 @@ export async function createSubscriptionOrder(
       data: {
         plan_id: integer(planId, 1),
         request_key: requiredUuid(requestKey),
+        referral_reward_id: selectedReward,
       },
     }),
   );
 
-  return normalizeOrder(data.order ?? data);
+  const order = normalizeOrder(data.order ?? data);
+
+  if (
+    order.plan_id !== integer(planId, 1) ||
+    order.referral_reward_id !== selectedReward
+  ) {
+    throw invalid();
+  }
+
+  return order;
 }
 
 export async function getSubscriptionOrder(

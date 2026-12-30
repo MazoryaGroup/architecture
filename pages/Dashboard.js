@@ -20,6 +20,7 @@ import { mountClientQuestionnaire } from "../components/clientQuestionnaire.js";
 import { mountClientProjectFiles } from "../components/clientProjectFiles.js";
 import { filesHref } from "../code/projectFilesApi.js";
 import { saveAccountLocale,validatePasswordChange,changeClientPassword,completePasswordChange } from "../code/accountApi.js";
+import { mountClientReferral } from "../components/clientReferral.js";
 import {
   mountClientAiComparison,
 } from "../components/clientAiComparison.js";
@@ -233,6 +234,7 @@ const liveTabs = new Set([
   "consultation",
   "my-consultations",
   "questionnaire",
+  "referral",
   "files",
   "settings",
   "comparison",
@@ -902,6 +904,9 @@ const liveTabs = new Set([
       if (tab === "notifications") return notificationContent();
       if (tab === "projects") return projectsContent();
       if (tab === "project-details") return projectDetailsContent();
+      if (tab === "referral") {
+  return '<div data-client-referral></div>';
+}
       if (tab === "consultation") return consultationFormContent();
       if (tab === "my-consultations") return consultationsContent();
       if (tab === "comparison") {
@@ -1105,6 +1110,7 @@ function draw() {
 
       break;
     }
+    
     case "pricing":
 case "checkout":
 case "payment-result": {
@@ -1207,6 +1213,21 @@ case "invoices": {
       owner: account?.id ?? account?.email,
     });
 
+  }
+
+  break;
+}
+case "referral": {
+
+  const host = root.querySelector(
+    "[data-client-referral]"
+  );
+
+  if (host) {
+    stop = mountClientReferral(host, {
+      lang,
+      signal,
+    });
   }
 
   break;

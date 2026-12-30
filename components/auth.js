@@ -19,6 +19,8 @@ const words = {
     mismatch: "Passwords do not match.",
     submitting: "Please wait…",
     requestFailed: "Something went wrong. Please try again.",
+    referral_code: "Referral code (optional)",
+invalidReferral: "Enter a valid 12-character referral code.",
   },
   fa: {
     name: "نام و نام خانوادگی",
@@ -38,6 +40,8 @@ const words = {
     mismatch: "رمز عبور و تکرار آن یکسان نیستند.",
     submitting: "لطفاً کمی صبر کنید…",
     requestFailed: "خطایی رخ داد. دوباره تلاش کنید.",
+    referral_code: "کد معرفی (اختیاری)",
+invalidReferral: "کد معرفی ۱۲ کاراکتری معتبر وارد کنید.",
   },
 };
 const icon = (path, size = 20) =>
@@ -53,22 +57,75 @@ const globe = icon(
 
 function field(key, mode, w) {
   const secret = key === "password" || key === "confirm";
-  const type = secret ? "password" : key === "email" ? "email" : key === "phone" ? "tel" : "text";
-  const autocomplete = secret
-    ? mode === "login"
-      ? "current-password"
-      : "new-password"
-    : key === "email" && mode === "login"
-      ? "username"
-      : key;
-  const hint = key === "password" && (mode === "register" || mode === "resetPassword");
+
+  const referral = key === "referral_code";
+
+  const type = secret
+    ? "password"
+    : key === "email"
+      ? "email"
+      : key === "phone"
+        ? "tel"
+        : "text";
+
+  const autocomplete = referral
+    ? "off"
+    : secret
+      ? mode === "login"
+        ? "current-password"
+        : "new-password"
+      : key === "email" && mode === "login"
+        ? "username"
+        : key === "phone"
+          ? "tel"
+          : key;
+
+  const hint =
+    key === "password" &&
+    (mode === "register" || mode === "resetPassword");
+
+  const attributes = key === "phone"
+    ? 'maxlength="20"'
+    : referral
+      ? 'maxlength="12" autocapitalize="characters" spellcheck="false"'
+      : "required";
+
   return `<div class="auth-field">
-    <label for="auth-${key}">${w[key]}${hint ? `<small>${w.hint}</small>` : ""}</label>
+
+    <label for="auth-${key}">
+      ${w[key]}
+      ${hint ? `<small>${w.hint}</small>` : ""}
+    </label>
+
     <div class="auth-control">
-      <input id="auth-${key}" name="${key}" type="${type}" dir="${key === "name" ? "auto" : "ltr"}" autocomplete="${key === "phone" ? "tel" : autocomplete}" aria-describedby="error-${key}" ${key === "phone" ? 'maxlength="20"' : "required"} ${hint ? 'minlength="8"' : ""}>
-      ${secret ? `<button type="button" class="auth-eye" aria-label="${w.show} · ${w[key]}" aria-controls="auth-${key}" aria-pressed="false">${eye}</button>` : ""}
+
+      <input
+        id="auth-${key}"
+        name="${key}"
+        type="${type}"
+        dir="${key === "name" ? "auto" : "ltr"}"
+        autocomplete="${autocomplete}"
+        aria-describedby="error-${key}"
+        ${attributes}
+        ${hint ? 'minlength="8"' : ""}
+      >
+
+      ${
+        secret
+          ? `<button
+              type="button"
+              class="auth-eye"
+              aria-label="${w.show} · ${w[key]}"
+              aria-controls="auth-${key}"
+              aria-pressed="false"
+            >${eye}</button>`
+          : ""
+      }
+
     </div>
+
     <small id="error-${key}" class="auth-error" hidden></small>
+
   </div>`;
 }
 
@@ -118,27 +175,55 @@ export function bindAuth(root, lang, result, onSubmit) {
   const isConnectedForm = typeof onSubmit === "function";
   let pending = false;
 
-  function validate(input) {
-    const value = input.value;
-    let message = "";
-    if (input.required && !value.trim()) message = w.required;
-    else if (input.type === "email" && input.validity.typeMismatch)
-      message = w.invalid;
-    else if (register && input.name === "password" && value.length < 8)
-      message = w.short;
-    else if (
-      input.name === "confirm" &&
-      value !== form.elements.namedItem("password").value
-    )
-      message = w.mismatch;
-    input.setAttribute("aria-invalid", String(!!message));
-    const error = form.querySelector("#error-" + input.name);
-    if (error) {
-      error.textContent = message;
-      error.hidden = !message;
-    }
-    return !message;
+function validate(input) {
+  const value = input.value;
+  let message = "";
+
+  if (input.required && !value.trim()) {
+    message = w.required;
   }
+
+  else if (
+    input.type === "email" &&
+    input.validity.typeMismatch
+  ) {
+    message = w.invalid;
+  }
+
+  else if (
+    input.name === "referral_code" &&
+    value.trim() &&
+    !/^[A-F0-9]{12}$/i.test(value.trim())
+  ) {
+    message = w.invalidReferral;
+  }
+
+  else if (
+    register &&
+    input.name === "password" &&
+    value.length < 8
+  ) {
+    message = w.short;
+  }
+
+  else if (
+    input.name === "confirm" &&
+    value !== form.elements.namedItem("password").value
+  ) {
+    message = w.mismatch;
+  }
+
+  input.setAttribute("aria-invalid", String(!!message));
+
+  const error = form.querySelector("#error-" + input.name);
+
+  if (error) {
+    error.textContent = message;
+    error.hidden = !message;
+  }
+
+  return !message;
+}
   form.addEventListener("click", (event) => {
     const button = event.target.closest(".auth-eye");
     if (!button) return;

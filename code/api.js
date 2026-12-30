@@ -319,10 +319,23 @@ export async function logoutClient() {
 // CLIENT REGISTRATION AND PASSWORD RECOVERY
 // =============================================
 
-export function registerClient({ name, email, phone, password, password_confirmation, locale }) {
+export function registerClient({
+  name,
+  email,
+  phone,
+  password,
+  password_confirmation,
+  locale,
+  referral_code = "",
+}) {
+  const code = String(referral_code ?? "")
+    .trim()
+    .toUpperCase();
+
   return apiRequest("/auth/register", {
     method: "POST",
     auth: false,
+
     data: {
       name,
       email,
@@ -330,6 +343,8 @@ export function registerClient({ name, email, phone, password, password_confirma
       password,
       password_confirmation,
       locale: locale === "fa" ? "fa" : "en",
+
+      ...(code ? { referral_code: code } : {}),
     },
   });
 }

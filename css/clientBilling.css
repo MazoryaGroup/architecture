@@ -193,3 +193,56 @@
     gap: 8px;
   }
 }
+
+/* DUNA REFERRAL DISCOUNT */
+
+.dbill .dbill-referral-discount {
+  display: grid;
+  gap: 12px;
+}
+
+.dbill .dbill-referral-discount select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  font: inherit;
+  color: var(--primary, #362706);
+  background: var(--surface, #fffdf8);
+  border: 1px solid rgba(54, 39, 6, .22);
+  border-radius: 8px;
+}
+
+.dbill .dbill-price-breakdown {
+  display: grid;
+  gap: 8px;
+}
+
+.dbill .dbill-price-breakdown del {
+  opacity: .6;
+}
+
+.dbill .dbill-discount-value {
+  color: #48510a;
+  font-weight: 600;
+}
+
+.dbill .dbill-discount-summary {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid rgba(54, 39, 6, .16);
+  border-radius: 10px;
+}
+
+.dbill .dbill-discount-summary > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dbill .dbill-final-price {
+  padding-block-start: 14px;
+  border-top: 1px solid rgba(54, 39, 6, .16);
+}

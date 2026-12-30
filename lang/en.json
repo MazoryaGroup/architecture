@@ -1,7 +1,7 @@
 {
   "home": {
     "intro": "From concept to styling to complete interiors",
-    "brand": "ASMA",
+    "brand": "DunaDesing",
     "categories": "Bedroom interior * Office space interior * Kitchen interior",
     "headline": "Architecture shaped by your imagination",
     "design": "Start designing",
@@ -1257,7 +1257,7 @@
       "postsLabel": "Blog posts",
       "postsTitle": "Stay updated with our latest posts",
       "journal": {
-  "title": "ASMA Journal",
+  "title": "Duna Desing Journal",
   "search": "Search the journal",
   "featured": "Editor’s pick",
   "read": "Read article",
@@ -1267,7 +1267,7 @@
   "interior": "Interiors",
   "architecture": "Architecture",
   "materials": "Materials",
-  "newsletter": "Letters from ASMA",
+  "newsletter": "Letters from DunaDesing",
   "intro": "Selected stories on architecture and interiors, delivered to your inbox.",
   "email": "Your email",
   "join": "Subscribe",
@@ -1406,7 +1406,7 @@
       "years": 25,
       "projects": 1450,
       "satisfaction": 98,
-      "heroLabel": "ASMA Services",
+      "heroLabel": "DunaDesing Services",
       "lineOne": "Design for",
       "lineTwo": "the way you live",
       "consult": "Request a consultation",
@@ -1526,7 +1526,7 @@
       "title": "Welcome back",
       "intro": "Sign in to view your projects and saved designs.",
       "submit": "Sign in",
-      "prompt": "New to ASMA?",
+      "prompt": "New to DunaDesing?",
       "link": "Create an account",
       "forgot": "Forgot password?",
       "result": "Preview only. You have not been signed in."
@@ -1560,7 +1560,7 @@
       "viewGallery": "View gallery",
       "years": 25,
       "projects": 1450,
-      "intro1": "ASMA is an architecture and interior design studio. We start each project by listening to what you want and learning how you live.",
+      "intro1": "DunaDesing is an architecture and interior design studio. We start each project by listening to what you want and learning how you live.",
       "intro2": "From planning the layout and lighting to choosing materials and overseeing the finishing touches, we work with you to create a home that fits your taste and daily routine.",
       "whyHeading": "Thoughtful details bring comfort and beauty together",
       "satisfaction": 98
@@ -1834,7 +1834,7 @@
       "selectAJpgPngOrWebp": "Select a JPG, PNG or WebP under 10 MB"
     },
     "footer": {
-      "asmaHome": "ASMA home",
+      "asmaHome": "DunaDesing home",
       "letSCreateSpacesElegantTimeless": "Let’s create spaces elegant, timeless, and designed to inspire living",
       "getInTouch": "Get in touch",
       "address": "Address",
@@ -1844,7 +1844,7 @@
       "1000Am0700Pm": "10:00 AM – 07:00 PM",
       "getInTouch2": "Get in touch",
       "followUs": "Follow us",
-      "asmaArchitecture": "© ASMA Architecture"
+      "asmaArchitecture": "© DunaDesing Architecture"
     },
     "auth": {
       "label": "فارسی"
@@ -1869,7 +1869,7 @@
       "profile": "Profile",
       "settings": "Settings",
       "startDesigning": "AI Studio",
-      "asmaHome": "ASMA Home",
+      "asmaHome": "DunaDesing Home",
       "menu": "Main menu",
       "mainNavigation": "Main navigation",
       "switchToPersian": "Switch to Persian",
