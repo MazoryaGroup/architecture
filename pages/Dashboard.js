@@ -22,6 +22,9 @@ import { filesHref } from "../code/projectFilesApi.js";
 import { saveAccountLocale,validatePasswordChange,changeClientPassword,completePasswordChange } from "../code/accountApi.js";
 import { mountClientReferral } from "../components/clientReferral.js";
 import {
+  mountClientAiHistory,
+} from "../components/clientAiHistory.js";
+import {
   mountClientAiComparison,
 } from "../components/clientAiComparison.js";
 import "../css/dashboard.css";
@@ -171,6 +174,8 @@ const paths = {
   fold: "M3 4h18v16H3zM15 4v16M8 9l3 3-3 3",
   down: "M5 9l7 7 7-7",
   "change-password":"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3",
+  "design-history":
+  "M3 12a9 9 0 1 0 3-7M3 3v5h5M12 7v5l4 2",
 
   profile: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
   settings: "M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z",
@@ -213,7 +218,12 @@ const panelPhotos = new Map(db.designs.slice(0,3).map((design,i) =>
 panelPhotos.set(db.projects[0], "/images/asma-panel/wide-1.webp");
 const img = d => panelPhotos.get(d) || originalImage(d);
 const href = (k) => "#/dashboard" + (k === "overview" ? "" : "/" + k);
-const navKeys = Object.keys(db.nav);
+const navKeys = [
+  ...new Set([
+    ...Object.keys(db.nav),
+    "design-history",
+  ]),
+];
 export default function Dashboard({ tab = "overview" } = {}) {
   if (!navKeys.includes(tab))
     throw Object.assign(new Error("Unknown dashboard page"), { status: 404 });
@@ -239,6 +249,8 @@ const liveTabs = new Set([
   "settings",
   "comparison",
   "results",
+"design-history",
+"tour",
   "tour",
   "change-password",
   "studio",
@@ -297,8 +309,15 @@ const liveTabs = new Set([
   const t = translator(lang, "dashboard"),
     l = (pair) => pair[+fa],
     n = (v) => Number(v).toLocaleString(fa ? "fa" : "en"),
-    title = (k) => l(db.nav[k]);
-  const link = (k, label = title(k), cls = "d-btn") =>
+title = (k) =>
+  k === "design-history"
+
+    ? ui(
+        "Design History",
+        "تاریخچه طرح‌ها"
+      )
+
+    : l(db.nav[k]);  const link = (k, label = title(k), cls = "d-btn") =>
     `<a class="${cls}" href="${href(k)}">${label}${icon("arrow")}</a>`;
   const btn = (act, text, cls = "d-btn") =>
     `<button type="button" class="${cls}" data-action="${act}">${text}</button>`;
@@ -343,8 +362,19 @@ const liveTabs = new Set([
         <button type="button" class="ax-hide" data-action="menu" aria-label="${t("close")}">${icon("close")}</button>
       </div>
       ${item("overview")}
-      ${group("projects",title("projects"),["projects","designs"])}
-      ${group("studio",title("studio"),["studio","questionnaire","results","comparison","tour"])}
+      ${item("projects",title("projects"))}
+     ${group(
+  "studio",
+  title("studio"),
+  [
+    "studio",
+    "questionnaire",
+    "results",
+    "design-history",
+    "comparison",
+    "tour"
+  ]
+)}
       
       ${group("consultation",t("consultations"),["consultation","my-consultations"])}
       
@@ -924,8 +954,16 @@ if (
       if (tab === "tour") {
   return '<div data-client-ai-tour></div>';
 }
-      if (tab === "results") {
+   if (tab === "design-history") {
+
+  return '<div data-client-ai-history></div>';
+
+}
+
+if (tab === "results") {
+
   return '<div data-client-ai-results></div>';
+
 }
       if (tab === "change-password") return passwordContent();
       if (tab === "studio") {
@@ -1198,6 +1236,26 @@ case "invoices": {
 
       break;
     }
+    case "design-history": {
+
+  const host = root.querySelector(
+    "[data-client-ai-history]"
+  );
+
+  if (host) {
+
+    stop = mountClientAiHistory(host, {
+
+      lang,
+
+      signal,
+
+    });
+
+  }
+
+  break;
+}
 
     case "results": {
 

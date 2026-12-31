@@ -1,0 +1,278 @@
+.dh-wrap {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: var(--primary, #362706);
+}
+
+.dh-wrap[hidden],
+.dh-wrap [hidden] {
+  display: none !important;
+}
+
+.dh-intro {
+  margin: 0;
+  line-height: 1.7;
+  opacity: 0.82;
+}
+
+.dh-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.dh-filters label {
+  display: grid;
+  gap: 7px;
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+.dh-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d8d0c0;
+  border-radius: 8px;
+  background: var(--surface, #FFFDF8);
+  color: inherit;
+  font: inherit;
+}
+
+.dh-wrap button {
+  font-family: inherit;
+}
+
+.dh-wrap button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dh-meta,
+.dh-pages,
+.dh-card-top,
+.dh-dialog-top,
+.dh-details-meta,
+.dh-media-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dh-meta,
+.dh-date,
+.dh-project-note {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.dh-project-note,
+.dh-meta {
+  margin: 0;
+}
+
+.dh-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 245px), 1fr)
+  );
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dh-grid:empty {
+  display: none;
+}
+
+.dh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.dh-card h3,
+.dh-output h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.dh-icon {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+}
+
+.dh-card-top {
+  align-items: flex-start;
+}
+
+.dh-type,
+.dh-summary {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.dh-type {
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+
+.dh-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.dh-card .dh-view {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.dh-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: #ece7dc;
+  color: #47381b;
+  white-space: nowrap;
+}
+
+.dh-completed {
+  background: #e5ebd5;
+  color: #35400b;
+}
+
+.dh-processing,
+.dh-queued {
+  background: #f3e6c8;
+  color: #684a13;
+}
+
+.dh-failed {
+  background: #f4e1dd;
+  color: #8a302b;
+}
+
+.dh-empty {
+  text-align: center;
+  padding: 24px;
+  line-height: 1.7;
+}
+
+.dh-pages {
+  justify-content: center;
+}
+
+.dh-dialog {
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 28px));
+  max-height: 85dvh;
+  padding: 22px;
+  border: 1px solid #d8d0c0;
+  border-radius: 16px;
+  background: var(--surface, #FFFDF8);
+  color: var(--primary, #362706);
+  overflow: auto;
+}
+
+.dh-dialog::backdrop {
+  background: rgba(28, 22, 10, 0.54);
+}
+
+.dh-dialog-top {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6dfd1;
+  margin-bottom: 14px;
+}
+
+.dh-dialog-top h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.dh-details-meta {
+  justify-content: flex-start;
+  font-size: 0.86rem;
+  margin-bottom: 18px;
+}
+
+.dh-output {
+  padding: 16px 0;
+  border-top: 1px solid #e6dfd1;
+  display: grid;
+  gap: 12px;
+}
+
+.dh-analysis {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.dh-analysis dt {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.dh-analysis dd {
+  margin: 5px 0 0;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dh-media-buttons {
+  justify-content: flex-start;
+}
+
+.dh-output img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ece7dc;
+}
+
+.dh-wrap :focus-visible {
+  outline: 2px solid #48510a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 820px) {
+
+  .dh-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .dh-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .dh-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dh-dialog {
+    padding: 16px;
+  }
+
+}
