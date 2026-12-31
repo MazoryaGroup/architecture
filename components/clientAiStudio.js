@@ -23,6 +23,8 @@ import { clearAccessToken } from "../code/api.js";
 
 import { questionnaireHref } from "../code/questionnaireApi.js";
 
+import "../css/clientAiProgress.css";
+
 const escape = value =>
   String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
@@ -109,6 +111,16 @@ export function mountClientAiStudio(
   let timer = null;
   let message = "";
 
+  const liveJobs = new Map();
+  const finishedJobs = new Map();
+
+  let submittingType = null;
+  let progressStale = false;
+  let preferredAnalysisId = null;
+
+  const trackedType = type =>
+    type === "analysis" || type === "image";
+
   const consent = {
     analysis: false,
     image: false,
@@ -131,6 +143,253 @@ export function mountClientAiStudio(
 
   const numbers = value =>
     Number(value).toLocaleString(fa ? "fa" : "en");
+
+  const clockNumber = new Intl.NumberFormat(
+    fa ? "fa-IR" : "en-US",
+    {
+      minimumIntegerDigits: 2,
+      useGrouping: false,
+    }
+  );
+
+  function elapsedLabel(start) {
+
+    if (!Number.isFinite(start)) return "—";
+
+    const seconds = Math.max(
+      0,
+      Math.floor((Date.now() - start) / 1000)
+    );
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60;
+    const remainder = seconds % 60;
+
+    return [
+      ...(hours ? [hours] : []),
+      minutes,
+      remainder,
+    ].map(value => clockNumber.format(value)).join(":");
+  }
+
+  function updateElapsed() {
+
+    if (!active()) return;
+
+    host.querySelectorAll("[data-ai-elapsed]")
+      .forEach(element => {
+
+        element.textContent = elapsedLabel(
+          Number(element.dataset.aiElapsed)
+        );
+
+      });
+  }
+
+  function rememberJob(job, requested = false) {
+
+    if (!trackedType(job.type)) return;
+
+    if (isAiProcessing(job)) {
+
+      if (finishedJobs.get(job.type)?.id === job.id) {
+        return;
+      }
+
+      liveJobs.set(job.id, job);
+
+      const previous = finishedJobs.get(job.type);
+
+      if (previous && previous.id < job.id) {
+        finishedJobs.delete(job.type);
+      }
+
+      return;
+    }
+
+    const wasLive = liveJobs.delete(job.id);
+
+    if (wasLive || requested) {
+
+      const previous = finishedJobs.get(job.type);
+
+      if (!previous || previous.id <= job.id) {
+        finishedJobs.set(job.type, job);
+      }
+
+      if (
+        job.type === "analysis" &&
+        job.status === "completed"
+      ) {
+        preferredAnalysisId = job.id;
+      }
+    }
+  }
+
+  function progressCard(job) {
+
+    const created = typeof job.created_at === "string"
+      ? Date.parse(job.created_at)
+      : NaN;
+
+    return `
+      <section class="d-box d-ai-live-card">
+
+        <div class="d-ai-live-header">
+
+          <div>
+
+            <h3>${names[job.type]}</h3>
+
+            <span class="d-ai-live-id" dir="ltr">
+              #${job.id}
+            </span>
+
+          </div>
+
+          <span class="d-tag">
+            ${statuses[job.status]}
+          </span>
+
+        </div>
+
+        <p>
+          ${
+            job.status === "queued"
+              ? t(
+                  "Request received. Waiting for the AI worker.",
+                  "درخواست ثبت شد و در صف پردازش قرار دارد."
+                )
+              : t(
+                  "Your design is being processed.",
+                  "هوش مصنوعی در حال پردازش طرح شماست."
+                )
+          }
+        </p>
+
+        <div class="d-ai-live-track" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <div class="d-ai-live-time">
+
+          <span>
+            ${t("Elapsed time", "زمان سپری‌شده")}
+          </span>
+
+          <strong
+            dir="ltr"
+            aria-live="off"
+            ${
+              Number.isFinite(created)
+                ? `data-ai-elapsed="${created}"`
+                : ""
+            }
+          >
+            ${elapsedLabel(created)}
+          </strong>
+
+        </div>
+
+        <small class="d-ai-live-hint">
+          ${t(
+            "You may leave this page. Processing continues on the server.",
+            "می‌توانید از این صفحه خارج شوید؛ پردازش در سرور ادامه دارد."
+          )}
+        </small>
+
+      </section>
+    `;
+  }
+
+  function progressHTML() {
+
+    const running = [...liveJobs.values()]
+      .sort((a, b) => b.id - a.id);
+
+    const finished = [...finishedJobs.values()]
+      .sort((a, b) => b.id - a.id);
+
+    if (
+      !submittingType &&
+      !running.length &&
+      !finished.length
+    ) return "";
+
+    return `
+      <div class="d-ai-live">
+
+        ${submittingType ? `
+          <section class="d-box d-ai-live-card">
+
+            <h3>${names[submittingType]}</h3>
+
+            <p role="status">
+              ${t(
+                "Submitting your request…",
+                "در حال ارسال درخواست به سرور…"
+              )}
+            </p>
+
+            <div class="d-ai-live-track" aria-hidden="true">
+              <span></span>
+            </div>
+
+          </section>
+        ` : ""}
+
+        ${running.map(progressCard).join("")}
+
+        ${progressStale && running.length ? `
+          <p class="d-ai-live-hint" role="status">
+            ${t(
+              "Status temporarily unavailable. Reconnecting…",
+              "دریافت وضعیت موقتاً ناموفق بود؛ در حال تلاش مجدد."
+            )}
+          </p>
+        ` : ""}
+
+        ${finished.map(job => `
+          <section
+            class="d-box d-ai-live-result"
+            data-status="${escape(job.status)}"
+          >
+
+            <div class="d-ai-live-header">
+
+              <strong>${names[job.type]}</strong>
+
+              <span class="d-tag">
+                ${statuses[job.status]}
+              </span>
+
+            </div>
+
+            <p role="status">
+              ${
+                job.status === "completed"
+                  ? t(
+                      "Processing completed. Your result is ready.",
+                      "پردازش تکمیل شد و نتیجه طراحی شما آماده است."
+                    )
+                  : job.status === "cancelled"
+                    ? t(
+                        "This request was cancelled.",
+                        "این درخواست لغو شده است."
+                      )
+                    : t(
+                        "Processing failed. Check your allowance before retrying.",
+                        "پردازش ناموفق بود. قبل از تلاش مجدد سهمیه خود را بررسی کنید."
+                      )
+              }
+            </p>
+
+          </section>
+        `).join("")}
+
+      </div>
+    `;
+  }
 
   function localized(value) {
     if (typeof value === "string") return value;
@@ -214,6 +473,13 @@ export function mountClientAiStudio(
   }
 
   if (type !== "analysis" && !analysis) {
+    return false;
+  }
+
+  if (
+    trackedType(type) &&
+    [...liveJobs.values()].some(job => job.type === type)
+  ) {
     return false;
   }
 
@@ -679,6 +945,8 @@ export function mountClientAiStudio(
 
       ${notice}
 
+      ${progressHTML()}
+
       ${quotaHTML()}
 
       ${generatorForm("analysis")}
@@ -695,7 +963,10 @@ export function mountClientAiStudio(
 
     if (
       active() &&
-      jobs.some(isAiProcessing)
+      (
+        liveJobs.size > 0 ||
+        jobs.some(isAiProcessing)
+      )
     ) {
       timer = setTimeout(() => {
         if (busy) schedule();
@@ -714,12 +985,18 @@ export function mountClientAiStudio(
     render();
 
     try {
-      const [nextQuota, history] = await Promise.all([
+      const [nextQuota, history, latest] = await Promise.all([
         getAiAvailability(lang, signal),
         listAiJobs(project.id, {
           page: jobPage,
           signal,
         }),
+        jobPage === 1
+          ? Promise.resolve(null)
+          : listAiJobs(project.id, {
+              page: 1,
+              signal,
+            }),
       ]);
 
       if (!active()) return;
@@ -732,7 +1009,68 @@ export function mountClientAiStudio(
 
       lastJobPage = history.lastPage;
 
-      const selected = jobs.find(
+      const observed = new Map();
+
+      for (const job of [
+        ...jobs,
+        ...(latest?.items ?? []),
+      ]) {
+
+        const previous = observed.get(job.id);
+
+        if (
+          !previous ||
+          isAiProcessing(previous) ||
+          !isAiProcessing(job)
+        ) {
+          observed.set(job.id, job);
+        }
+      }
+
+      for (const job of observed.values()) {
+        rememberJob(job);
+      }
+
+      const missing = [...liveJobs.values()]
+        .filter(job => !observed.has(job.id));
+
+      const checked = await Promise.allSettled(
+        missing.map(job =>
+          getAiJob(project.id, job.id, signal)
+        )
+      );
+
+      if (!active()) return;
+
+      const wasStale = progressStale;
+      progressStale = false;
+
+      for (const result of checked) {
+
+        if (result.status === "fulfilled") {
+          rememberJob(result.value);
+        } else {
+          progressStale = true;
+          handleError(result.reason);
+        }
+      }
+
+      if (wasStale && !progressStale) {
+        message = "";
+      }
+
+      const preferred = jobs.find(
+        job =>
+          job.id === preferredAnalysisId &&
+          job.type === "analysis" &&
+          job.status === "completed"
+      );
+
+      if (preferred) {
+        preferredAnalysisId = null;
+      }
+
+      const selected = preferred || jobs.find(
         job =>
           job.id === analysis?.id &&
           job.type === "analysis" &&
@@ -771,6 +1109,8 @@ export function mountClientAiStudio(
     } catch (error) {
 
   quota = null;
+
+  progressStale = liveJobs.size > 0;
 
   handleError(error);
 
@@ -859,10 +1199,19 @@ export function mountClientAiStudio(
 
     clearTimeout(timer);
 
-    message = t(
-      "Submitting your request…",
-      "در حال ثبت درخواست…"
-    );
+    if (trackedType(type)) {
+
+      submittingType = type;
+      finishedJobs.delete(type);
+      message = "";
+
+    } else {
+
+      message = t(
+        "Submitting your request…",
+        "در حال ثبت درخواست…"
+      );
+    }
 
     render();
 
@@ -911,10 +1260,20 @@ export function mountClientAiStudio(
         ...jobs.filter(item => item.id !== job.id),
       ];
 
-      message = t(
-        "Request registered. Check its processing status.",
-        "درخواست ثبت شد. وضعیت پردازش را بررسی کنید."
-      );
+      if (trackedType(type)) {
+
+        rememberJob(job, true);
+
+        progressStale = false;
+        message = "";
+
+      } else {
+
+        message = t(
+          "Request registered. Check its processing status.",
+          "درخواست ثبت شد. وضعیت پردازش را بررسی کنید."
+        );
+      }
 
       accepted = true;
 
@@ -939,6 +1298,7 @@ export function mountClientAiStudio(
 
 } finally {
 
+  submittingType = null;
   busy = false;
 
   render();
@@ -1121,10 +1481,29 @@ export function mountClientAiStudio(
     }
   }
 
+  const elapsedClock = signal.aborted
+    ? null
+    : window.setInterval(() => {
+
+        if (!active()) {
+          window.clearInterval(elapsedClock);
+          return;
+        }
+
+        updateElapsed();
+
+      }, 1000);
+
+  signal.addEventListener("abort", () => {
+    window.clearInterval(elapsedClock);
+    clearTimeout(timer);
+  }, { once: true });
+
   void init();
 
   return () => {
     controller.abort();
+    window.clearInterval(elapsedClock);
     clearTimeout(timer);
 
     parentSignal?.removeEventListener("abort", abort);

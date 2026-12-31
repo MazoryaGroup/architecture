@@ -222,7 +222,7 @@
 }
 
 .dbill .dbill-discount-value {
-  color: #48510a;
+  color: #C4A67C;
   font-weight: 600;
 }
 
@@ -246,3 +246,154 @@
   padding-block-start: 14px;
   border-top: 1px solid rgba(54, 39, 6, .16);
 }
+
+/* =============================================
+   DUNA BILLING UI FIX
+============================================= */
+
+.dbill .dbill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 48px;
+  padding: 12px 24px;
+
+  background: var(--primary, #362706);
+  color: #FFFDF8 !important;
+  -webkit-text-fill-color: #FFFDF8 !important;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color .2s ease,
+    opacity .2s ease,
+    border-color .2s ease;
+}
+
+.dbill .dbill-button:not(:disabled):hover {
+  background: #C4A67C;
+  color: #FFFDF8 !important;
+}
+
+.dbill .dbill-button:focus-visible {
+  outline: 2px solid #C4A67C;
+  outline-offset: 3px;
+}
+
+.dbill .dbill-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* Subscription plan buttons */
+
+.dbill .dbill-plan > .dbill-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Checkout buttons */
+
+.dbill .dbill-checkout > .dbill-button {
+  min-width: 180px;
+  justify-self: start;
+}
+
+/* Secondary links */
+
+.dbill .dbill-link {
+  color: var(--primary, #362706);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.dbill .dbill-link:hover {
+  color: #C4A67C;
+}
+
+.dbill .dbill-nav {
+  align-items: center;
+  gap: 14px;
+}
+
+/* Subscription replacement */
+
+.dbill .dbill-replacement-notice {
+  display: grid;
+  gap: 12px;
+  border-inline-start: 3px solid #F6F3EB;
+}
+
+.dbill .dbill-replacement-preview,
+.dbill .dbill-replacement-details {
+  display: grid;
+  gap: 10px;
+
+  padding: 16px;
+  background: #F6F3EB;
+  border: 1px solid #E4DFD5;
+  border-radius: 10px;
+}
+
+.dbill .dbill-replacement-preview > strong {
+  color: #C4A67C;
+  font-size: .9em;
+  font-weight: 600;
+}
+
+.dbill .dbill-replacement-preview .dbill-quotas,
+.dbill .dbill-replacement-details .dbill-quotas {
+  margin: 0;
+}
+
+.dbill .dbill-replacement-preview .dbill-quotas > div:last-child,
+.dbill .dbill-replacement-details .dbill-quotas > div:last-child {
+  border-bottom: 0;
+}
+
+.dbill .dbill-activation-waiting {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+
+  background: #F4EAD8;
+  color: #362706;
+
+  border-inline-start: 3px solid #C4A67C;
+  border-radius: 8px;
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+
+  .dbill .dbill-checkout > .dbill-button,
+  .dbill .dbill-nav > .dbill-button,
+  .dbill .dbill-history-actions > .dbill-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dbill .dbill-plan {
+    gap: 12px;
+  }
+
+  .dbill .dbill-replacement-preview,
+  .dbill .dbill-replacement-details {
+    padding: 12px;
+  }
+
+}
+
